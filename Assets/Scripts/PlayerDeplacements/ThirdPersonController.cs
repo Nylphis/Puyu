@@ -12,6 +12,7 @@ public class ThirdPersonController : MonoBehaviour
 
     //movement fields
     private Rigidbody rb;
+    [Header("Movement values")]
     [SerializeField]
     private float movementForce = 1f;
     [SerializeField]
@@ -22,6 +23,8 @@ public class ThirdPersonController : MonoBehaviour
     private float fallSpeed = 5f;
     private Vector3 forceDirection = Vector3.zero;
 
+    // camera fields
+    [Header("Cinemachine Camera Reference")]
     [SerializeField]
     private Camera playerCamera;
 
@@ -31,6 +34,7 @@ public class ThirdPersonController : MonoBehaviour
         playerActionsAsset = new ThirdPersonActionsAsset();
     }
 
+    //Enable or disable the PlayerAction input map
     private void OnEnable() 
     {
         playerActionsAsset.PlayerAction.Jump.started += Dojump;
@@ -45,27 +49,31 @@ public class ThirdPersonController : MonoBehaviour
 
     private void FixedUpdate() 
     {
+        //add velocity to the rigidbody
         forceDirection += move.ReadValue<Vector2>().x * GetCameraRight(playerCamera) * movementForce;
         forceDirection += move.ReadValue<Vector2>().y * GetCameraForward(playerCamera) * movementForce;
 
         rb.AddForce(forceDirection, ForceMode.Impulse);
         forceDirection = Vector3.zero;
 
+        //make the player fall faster
         if(rb.velocity.y < 0f)
         {
-            //make the player fall faster
             rb.velocity -= Vector3.down * Physics.gravity.y * fallSpeed * Time.fixedDeltaTime;
         }
 
+        //regulate max speed
         Vector3 horizontalVelocity = rb.velocity;
         horizontalVelocity.y = 0;
         if(horizontalVelocity.sqrMagnitude > maxSpeed * maxSpeed)
         {
             rb.velocity = horizontalVelocity.normalized * maxSpeed + Vector3.up * rb.velocity.y;
         }
+
         LookAt();
     }
 
+    //make the player always look in the opposite direction of the camera
     private void LookAt()
     {
         Vector3 direction = rb.velocity;
@@ -81,6 +89,7 @@ public class ThirdPersonController : MonoBehaviour
         }
     }
 
+    //move camera based on mouse or right stick inputs
     private Vector3 GetCameraRight(Camera playerCamera)
     {
         Vector3 right = playerCamera.transform.right;
@@ -95,6 +104,7 @@ public class ThirdPersonController : MonoBehaviour
         return forward.normalized;
     }
 
+    //jump if the player is on the ground
     private void Dojump(InputAction.CallbackContext obj)
     {
         if(IsGrounded())
@@ -104,6 +114,7 @@ public class ThirdPersonController : MonoBehaviour
         Debug.Log(IsGrounded());
     }
 
+    //check if the player is on the ground, the float value in the "if" method depends of the size of the object
     private bool IsGrounded()
     {
         Ray ray = new Ray(this.transform.position + Vector3.up * 0.25f, Vector3.down);
