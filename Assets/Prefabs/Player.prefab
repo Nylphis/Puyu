@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1230084423385290501}
   - component: {fileID: 1230084423385290500}
   - component: {fileID: 1230084423385290503}
+  - component: {fileID: 4463076863391880790}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -83,6 +84,18 @@ MonoBehaviour:
   maxSpeed: 10
   fallSpeed: 2
   playerCamera: {fileID: 0}
+--- !u!114 &4463076863391880790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230084423385290496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e43a6de63a6ad46aaaea6c7f3e1fb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1230084424636015653
 GameObject:
   m_ObjectHideFlags: 0
