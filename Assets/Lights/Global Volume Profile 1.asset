@@ -78,25 +78,25 @@ MonoBehaviour:
   active: 1
   threshold:
     m_OverrideState: 1
-    m_Value: 0.25
+    m_Value: 0.15
   intensity:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 4
   scatter:
     m_OverrideState: 1
-    m_Value: 0.75
+    m_Value: 0.25
   clamp:
     m_OverrideState: 0
     m_Value: 65472
   tint:
-    m_OverrideState: 1
-    m_Value: {r: 1, g: 0.5117957, b: 0, a: 1}
+    m_OverrideState: 0
+    m_Value: {r: 1, g: 0.40945286, b: 0, a: 1}
   highQualityFiltering:
     m_OverrideState: 1
     m_Value: 1
   skipIterations:
-    m_OverrideState: 0
-    m_Value: 1
+    m_OverrideState: 1
+    m_Value: 3
   dirtTexture:
     m_OverrideState: 0
     m_Value: {fileID: 0}
