@@ -87,7 +87,7 @@ ModelImporter:
     swapUVChannels: 0
     generateSecondaryUV: 1
     useFileUnits: 1
-    keepQuads: 0
+    keepQuads: 1
     weldVertices: 1
     bakeAxisConversion: 0
     preserveHierarchy: 0
@@ -96,13 +96,13 @@ ModelImporter:
     minBoneWeight: 0.001
     optimizeBones: 1
     meshOptimizationFlags: -1
-    indexFormat: 0
-    secondaryUVAngleDistortion: 8
-    secondaryUVAreaDistortion: 15
+    indexFormat: 2
+    secondaryUVAngleDistortion: 1
+    secondaryUVAreaDistortion: 1
     secondaryUVHardAngle: 88
     secondaryUVMarginMethod: 1
     secondaryUVMinLightmapResolution: 10
-    secondaryUVMinObjectScale: 1
+    secondaryUVMinObjectScale: 1.5
     secondaryUVPackMargin: 4
     useFileScale: 1
   tangentSpace:

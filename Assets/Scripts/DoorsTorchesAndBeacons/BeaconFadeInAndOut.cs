@@ -57,5 +57,6 @@ public class BeaconFadeInAndOut : MonoBehaviour
         }
 
         beacon.transform.localScale = new Vector3(intensity * gurth, intensity * 1000, intensity * gurth);
+        beacon.transform.position = new Vector3(beacon.transform.position.x, intensity * 1000, beacon.transform.position.z);
     }
 }

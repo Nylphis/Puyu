@@ -6,6 +6,7 @@ public class KeyCodeBlackDoor : MonoBehaviour
 {
 
     public GameObject BlackTorch;
+    public GameObject FogDome;
 
     public GameObject purpleTorch;
     public GameObject greenTorch;
@@ -42,7 +43,7 @@ public class KeyCodeBlackDoor : MonoBehaviour
             blueTorch.activeInHierarchy == isBlueActive)
         {
             BlackTorch.SetActive(false);
-
+            FogDome.SetActive(true);
             if(RenderSettings.fogDensity < 0.1f)
             {
                 RenderSettings.fogDensity += Time.deltaTime * speed * 0.01f;
@@ -61,6 +62,7 @@ public class KeyCodeBlackDoor : MonoBehaviour
             else
             {
                 RenderSettings.fogDensity = 0;
+                FogDome.SetActive(false);
             }
         }
     }
