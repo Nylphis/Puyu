@@ -40,6 +40,7 @@ public class TwitchChannelConnector : MonoBehaviour
 
     private void Awake()
     {
+        Debug.Log("connecting to Channel");
         ConnectToTwitch();
     }
 
@@ -57,6 +58,8 @@ public class TwitchChannelConnector : MonoBehaviour
         if(twitch.Available > 0)
         {
             message = reader.ReadLine();
+
+            Debug.Log("Connected");
 
             if (message.Contains("PRIVMSG"))
             {
