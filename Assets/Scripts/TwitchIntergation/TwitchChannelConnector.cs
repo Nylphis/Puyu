@@ -44,6 +44,11 @@ public class TwitchChannelConnector : MonoBehaviour
         ConnectToTwitch();
     }
 
+    private void OnEnable()
+    {
+        ConnectToTwitch();
+    }
+
     void Update()
     {
         ping += Time.deltaTime;

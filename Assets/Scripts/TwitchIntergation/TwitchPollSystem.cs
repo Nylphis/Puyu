@@ -2,9 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TwitchPollSystem : MonoBehaviour
 {
+    public GameObject TextPlacement;
+    public List<Text> votePlacementText = new List<Text>();
+
     public List<int> voteValue = new List<int>();
     public List<int> voteCount = new List<int>();
     public List<int> votePlace = new List<int>();
@@ -13,7 +17,13 @@ public class TwitchPollSystem : MonoBehaviour
 
     public void Awake()
     {
-        votePlace= new List<int>(5) { 0, 0, 0, 0, 0 };
+        votePlace = new List<int>() {};
+
+        for(int i = 0;i < 5; i++)
+        {
+            votePlacementText.Add(TextPlacement.transform.GetChild(i).GetComponent<Text>());
+        }
+
     }
 
     public void OnPollCodeMessage(int voteGotten)
@@ -45,6 +55,25 @@ public class TwitchPollSystem : MonoBehaviour
         Debug.Log("PollingVote");
         voteIndex = voteValue.IndexOf(voteGotten);
 
+
+
+        if (votePlace.Count < 5)
+        {
+            Debug.Log("PlacesLeft");
+
+            if (votePlace.Count == 0)
+            {
+                votePlace.Add(voteIndex);
+            }
+
+            if (!votePlace.Contains(voteIndex))
+            {
+                Debug.Log("Isn't Taken");
+                votePlace.Add(voteIndex);
+                UIUpdate();
+            }
+        }
+
         for (int j = votePlace.Count - 1; j >= 0; j--)
         {
             Debug.Log(j);
@@ -53,7 +82,7 @@ public class TwitchPollSystem : MonoBehaviour
             {
                 Debug.Log("Count isn't bigger");
 
-                if(j + 1 < votePlace.Count)
+                if (j < votePlace.Count && voteValue[voteIndex] != voteValue[votePlace[j + 1]])
                 {
                     PollUpdate(j + 1);
                 }
@@ -64,13 +93,15 @@ public class TwitchPollSystem : MonoBehaviour
             if (voteCount[voteIndex] >= voteCount[votePlace[j]])
             {
                 Debug.Log("Count goes forward");
-                if (j == 0)
+                if (j == 0 && voteValue[voteIndex] != voteValue[votePlace[j]])
                 {
                     Debug.Log("Count is first");
                     PollUpdate(j);
                 }
             }
         }
+
+        UIUpdate();
     }
 
     public void PollUpdate(int j)
@@ -88,5 +119,14 @@ public class TwitchPollSystem : MonoBehaviour
             }
         }
         votePlace[j] = voteIndex;
+        UIUpdate();
+    }
+
+    public void UIUpdate()
+    {
+        for(int i = 0; i < 5; i++)
+        {
+            votePlacementText[i].text = i + 1 + ".Code : " + voteValue[votePlace[i]] + " (" + voteCount[votePlace[i]] + ")";
+        }
     }
 }
