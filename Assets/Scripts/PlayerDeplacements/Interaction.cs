@@ -11,6 +11,7 @@ public class Interaction : MonoBehaviour
 
     public float interactionMaxDistance;
     public LayerMask layerMask;
+    public bool inTrigger;
 
     private void Awake()
     {
@@ -38,12 +39,16 @@ public class Interaction : MonoBehaviour
         if (Physics.Raycast(ray, out hitObject, interactionMaxDistance, layerMask))
         {
             // The Ray hit something!
-            Debug.Log("Hit!");
-
-            if(hitObject.transform.tag == "Torch")
+            if (hitObject.transform.tag == "PollTrigger")
             {
-                Debug.Log("Torch HIT!");
+                if(inTrigger)
+                {
+                    this.gameObject.tag = "PollTrigger";
+                }
+            }
 
+            if (hitObject.transform.tag == "Torch")
+            {
                 if(hitObject.transform.GetChild(0).gameObject.activeInHierarchy == true)
                 {
                     hitObject.transform.GetChild(0).gameObject.SetActive(false);
@@ -56,5 +61,17 @@ public class Interaction : MonoBehaviour
                 }
             }
         }
+    }
+
+    public void OnTriggerStay(Collider other)
+    {
+        if(other.gameObject.tag == "PollTrigger")
+        {
+            inTrigger = true;
+        }
+    }
+    public void OnTriggerExit(Collider other)
+    {
+        inTrigger = false;
     }
 }

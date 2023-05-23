@@ -9,13 +9,12 @@ public class Commands : MonoBehaviour
 {
     public UnityEvent<int> OnPollCodeMessage;
 
+    public GameObject ChatMessageUI;
     public GameObject TextUI;
-
+    public GameObject ChatTextMessageUI;
+    public GameObject beaconTutorial;
     public GameObject player;
-    public GameObject cubePrefab;
-    public GameObject cubeSpawned;
-
-    float y;
+    public GameObject door;
 
     public int codeValue;
 
@@ -26,28 +25,24 @@ public class Commands : MonoBehaviour
 
     public void OnChatMessage(string pChatter, string pMessage)
     {
-        TextUI.transform.GetComponent<Text>().text = pChatter + " : " + pMessage;
-        y = 127;
+        ChatTextMessageUI = Instantiate(TextUI, ChatMessageUI.transform);
+        ChatTextMessageUI.transform.GetComponent<Text>().text = pChatter + " : " + pMessage;
 
-        if (pMessage.Contains("!Cube"))
+        if (player.tag == "PollTrigger")
         {
-            cubeSpawned = Instantiate(cubePrefab, player.transform);
-            print(pChatter);
-            print(pMessage);
+            //-------------------------------------------------------------------
+            if (pMessage.Contains("!Code"))
+            {
+                codeValue = int.Parse(Regex.Match(pMessage, @"\d+").Value);
+
+                OnPollCodeMessage?.Invoke(codeValue);
+                print(codeValue);
+            }
+            //--------------------------------------------------------------------
+            if (pMessage.Contains("!LightUp"))
+            {
+                door.GetComponent<TutorialDoor>().doorUp = true;
+            }
         }
-
-        if (pMessage.Contains("!Code"))
-        {
-            codeValue = int.Parse(Regex.Match(pMessage, @"\d+").Value);
-
-            OnPollCodeMessage?.Invoke(codeValue);
-            print(codeValue);
-        }
-    }
-
-    public void Update()
-    {
-        TextUI.transform.GetComponent<Text>().color = new Color(255 / 255, 200 / 255, 200 / 255, y/255);
-        y -= Time.deltaTime * 50;
     }
 }

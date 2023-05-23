@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1120385461}
   - component: {fileID: 1120385463}
   - component: {fileID: 1120385462}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: FogDome
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -96,9 +96,10 @@ GameObject:
   - component: {fileID: 1230084423385290500}
   - component: {fileID: 1230084423385290503}
   - component: {fileID: 4463076863391880790}
-  m_Layer: 0
+  - component: {fileID: 714278446868275252}
+  m_Layer: 2
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -180,6 +181,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8e43a6de63a6ad46aaaea6c7f3e1fb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactionMaxDistance: 15
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 1
+--- !u!114 &714278446868275252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230084423385290496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d775fb9316fdf0439d3d39cd310c1d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1230084424636015653
 GameObject:
   m_ObjectHideFlags: 0
@@ -189,7 +206,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1230084424636015658}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Orientation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -222,7 +239,7 @@ GameObject:
   - component: {fileID: 1230084424810135997}
   - component: {fileID: 1230084424810135971}
   - component: {fileID: 1230084424810135970}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Nose
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -305,7 +322,7 @@ GameObject:
   - component: {fileID: 1230084424941552596}
   - component: {fileID: 1230084424941552603}
   - component: {fileID: 1230084424941552602}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: PlayerMesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
