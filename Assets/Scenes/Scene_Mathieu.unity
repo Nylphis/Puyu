@@ -1587,6 +1587,7 @@ RectTransform:
   - {fileID: 463289555}
   - {fileID: 1072429354}
   - {fileID: 1400142968}
+  - {fileID: 1145772751}
   m_Father: {fileID: 827038567}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2376,6 +2377,7 @@ Transform:
   - {fileID: 964627278}
   - {fileID: 1955961949}
   - {fileID: 1099756563}
+  - {fileID: 1136316367}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2411,7 +2413,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 745677429}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2497,7 +2499,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 2, y: 50}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &747510362
 MonoBehaviour:
@@ -2512,14 +2514,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0.017761707, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 59e18a1ae742b9b4994ad337eb73011a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3602,7 +3604,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1099756563}
   - component: {fileID: 1099756562}
-  - component: {fileID: 1099756564}
   m_Layer: 0
   m_Name: PollEvent
   m_TagString: Untagged
@@ -3622,12 +3623,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ab7fd8d034838944b79f57c525fd2ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  HasChatWon:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1136316368}
+        m_TargetAssemblyTypeName: TwitchPollUI, Assembly-CSharp
+        m_MethodName: HasChatWon
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   TextPlacement: {fileID: 463289554}
   votePlacementText: []
   voteValue: 
   voteCount: 
   votePlace: 
+  namePodium: []
   voteIndex: 0
+  pollAnswer: 555
+  isTimerGoing: 0
 --- !u!4 &1099756563
 Transform:
   m_ObjectHideFlags: 0
@@ -3643,29 +3662,6 @@ Transform:
   m_Father: {fileID: 531687120}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1099756564
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1099756561}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8fb2871516a7c548b3eef9b1fd2e950, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: 162707942}
-  UI: {fileID: 301988965}
-  pollSticker: {fileID: 745677429}
-  pollTimerUI: {fileID: 1342230070}
-  pollTimerNeedleUI: {fileID: 747510360}
-  baseColor: {r: 0, g: 0, b: 0, a: 0}
-  pollBaseTime: 20
-  pollTimer: 0
-  pollTimerSpeed: 0
-  pollIsUp: 0
-  pollTimerIsUp: 0
 --- !u!1 &1110515598
 GameObject:
   m_ObjectHideFlags: 0
@@ -3896,6 +3892,164 @@ Transform:
   m_Father: {fileID: 231085451}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1136316366
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1136316367}
+  - component: {fileID: 1136316368}
+  m_Layer: 0
+  m_Name: PollUIManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1136316367
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1136316366}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -9.43, z: -91.25}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 531687120}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1136316368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1136316366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8fb2871516a7c548b3eef9b1fd2e950, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnPollTimerGoing:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1099756562}
+        m_TargetAssemblyTypeName: TwitchPollSystem, Assembly-CSharp
+        m_MethodName: OnPollTimerGoing
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  player: {fileID: 162707942}
+  UI: {fileID: 301988965}
+  ChatMessageUI: {fileID: 1400142967}
+  TextUI: {fileID: 3480154794472411493, guid: 87151d3504ab6eb49bd4e7b987d4fcad, type: 3}
+  ChatTextMessageUI: {fileID: 0}
+  pollSticker: {fileID: 745677429}
+  pollTimerUI: {fileID: 1342230070}
+  pollTimerNeedleUI: {fileID: 747510360}
+  winnersUsernameUI: {fileID: 1145772750}
+  baseColor: {r: 0, g: 0, b: 0, a: 0}
+  pollBaseTime: 20
+  pollTimer: 0
+  pollTimerSpeed: 0
+  pollIsUp: 0
+  pollTimerIsUp: 0
+  winnersBaseTimeOnUI: 5
+  winnersTimeOnUI: 0
+--- !u!1 &1145772750
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1145772751}
+  - component: {fileID: 1145772753}
+  - component: {fileID: 1145772752}
+  m_Layer: 5
+  m_Name: WinnersUsername
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1145772751
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145772750}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 301988964}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 800, y: 600}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1145772752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145772750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 14
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: 'winners! winners! winners! winners! winners! winners! winners! winners!
+    winners! winners! winners! winners! winners! winners! winners! winners! winners!
+    winners! '
+--- !u!222 &1145772753
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145772750}
+  m_CullTransparentMesh: 1
 --- !u!1 &1146530803
 GameObject:
   m_ObjectHideFlags: 0
@@ -5088,14 +5242,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.4716981, g: 0.4716981, b: 0.4716981, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2d37708ad7aeff741aa09cf77637c6e5, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7153,9 +7307,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  ChatMessageUI: {fileID: 1400142967}
-  TextUI: {fileID: 3480154794472411493, guid: 87151d3504ab6eb49bd4e7b987d4fcad, type: 3}
-  ChatTextMessageUI: {fileID: 0}
+  OnChatPollMessage:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1136316368}
+        m_TargetAssemblyTypeName: TwitchPollUI, Assembly-CSharp
+        m_MethodName: OnChatPollMessage
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   beaconTutorial: {fileID: 909532073}
   player: {fileID: 0}
   door: {fileID: 1110515598}

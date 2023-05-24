@@ -1,11 +1,16 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 public class TwitchPollSystem : MonoBehaviour
 {
+    public UnityEvent<bool, List<string>> HasChatWon;
+
     public GameObject TextPlacement;
     public List<Text> votePlacementText = new List<Text>();
 
@@ -13,27 +18,36 @@ public class TwitchPollSystem : MonoBehaviour
     public List<int> voteCount = new List<int>();
     public List<int> votePlace = new List<int>();
 
+    public List<string> namePodium = new List<string>();
+
     public int voteIndex;
+
+    public int pollAnswer;
+    public bool isTimerGoing;
 
     public void Awake()
     {
         votePlace = new List<int>() {};
 
-        for(int i = 0;i < 5; i++)
+        for(int i = 0; i < 5; i++)
         {
             votePlacementText.Add(TextPlacement.transform.GetChild(i).GetComponent<Text>());
         }
-
+        UIUpdate();
     }
 
-    public void OnPollCodeMessage(int voteGotten)
+    public void OnPollCodeMessage(int voteGotten, string pChatter)
     {
         Debug.Log(voteGotten);
-        RegisterVote(voteGotten);
-        PollSystem(voteGotten);
+
+        if (isTimerGoing)
+        {
+            RegisterVote(voteGotten, pChatter);
+            PollSystem(voteGotten);
+        }
     }
 
-    public void RegisterVote(int voteGotten)
+    public void RegisterVote(int voteGotten, string pChatter)
     {
         if (voteValue.Contains(voteGotten))
         {
@@ -47,15 +61,20 @@ public class TwitchPollSystem : MonoBehaviour
             voteValue.Add(voteGotten);
             voteCount.Add(1);
         }
+
+        if(voteGotten == pollAnswer)
+        {
+            if(!namePodium.Contains(pChatter))
+            {
+                namePodium.Add(pChatter);
+            }
+        }
     }
 
     public void PollSystem(int voteGotten)
     {
-
         Debug.Log("PollingVote");
         voteIndex = voteValue.IndexOf(voteGotten);
-
-
 
         if (votePlace.Count < 5)
         {
@@ -100,7 +119,6 @@ public class TwitchPollSystem : MonoBehaviour
                 }
             }
         }
-
         UIUpdate();
     }
 
@@ -122,11 +140,40 @@ public class TwitchPollSystem : MonoBehaviour
         UIUpdate();
     }
 
+    public void OnPollTimerGoing(bool timer)
+    {
+        isTimerGoing = timer;
+
+        if (!isTimerGoing)
+        {
+            try
+            {
+                if (voteValue[votePlace[0]] == pollAnswer)
+                {
+                    HasChatWon?.Invoke(true, namePodium);
+                }
+
+                if (voteValue[votePlace[0]] != pollAnswer)
+                {
+                    HasChatWon?.Invoke(false, namePodium);
+                }
+            }
+            catch (ArgumentOutOfRangeException) { }
+        }
+    }
+
     public void UIUpdate()
     {
         for(int i = 0; i < 5; i++)
         {
-            votePlacementText[i].text = i + 1 + ".Code : " + voteValue[votePlace[i]] + " (" + voteCount[votePlace[i]] + ")";
-        }
+            try
+            {
+                votePlacementText[i].text = i + 1 + ".Code : " + voteValue[votePlace[i]] + " (" + voteCount[votePlace[i]] + ")";
+            }
+            catch(ArgumentOutOfRangeException)
+            {
+                votePlacementText[i].text = i + 1 + ".              ";
+            }
+        }     
     }
 }

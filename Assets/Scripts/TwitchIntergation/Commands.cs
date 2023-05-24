@@ -7,11 +7,9 @@ using UnityEngine.Events;
 
 public class Commands : MonoBehaviour
 {
-    public UnityEvent<int> OnPollCodeMessage;
+    public UnityEvent<int, string> OnPollCodeMessage;
+    public UnityEvent<string, string> OnChatPollMessage;
 
-    public GameObject ChatMessageUI;
-    public GameObject TextUI;
-    public GameObject ChatTextMessageUI;
     public GameObject beaconTutorial;
     public GameObject player;
     public GameObject door;
@@ -25,24 +23,19 @@ public class Commands : MonoBehaviour
 
     public void OnChatMessage(string pChatter, string pMessage)
     {
-        ChatTextMessageUI = Instantiate(TextUI, ChatMessageUI.transform);
-        ChatTextMessageUI.transform.GetComponent<Text>().text = pChatter + " : " + pMessage;
-
-        if (player.tag == "PollTrigger")
+        OnChatPollMessage?.Invoke(pChatter, pMessage);
+        //-------------------------------------------------------------------
+        if (pMessage.Contains("!Code"))
         {
-            //-------------------------------------------------------------------
-            if (pMessage.Contains("!Code"))
-            {
-                codeValue = int.Parse(Regex.Match(pMessage, @"\d+").Value);
+            codeValue = int.Parse(Regex.Match(pMessage, @"\d+").Value);
 
-                OnPollCodeMessage?.Invoke(codeValue);
-                print(codeValue);
-            }
-            //--------------------------------------------------------------------
-            if (pMessage.Contains("!LightUp"))
-            {
-                door.GetComponent<TutorialDoor>().doorUp = true;
-            }
+            OnPollCodeMessage?.Invoke(codeValue, pChatter);
+            print(codeValue);
+        }
+        //--------------------------------------------------------------------
+        if (pMessage.Contains("!LightUp"))
+        {
+            door.GetComponent<TutorialDoor>().doorUp = true;
         }
     }
 }
