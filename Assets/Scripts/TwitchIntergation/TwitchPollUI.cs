@@ -20,6 +20,8 @@ public class TwitchPollUI : MonoBehaviour
     public GameObject pollTimerUI;
     public GameObject pollTimerNeedleUI;
 
+    public GameObject winnerPrompt;
+    public GameObject UsernameTextUI;
     public GameObject winnersUsernameUI;
 
     public Color baseColor;
@@ -33,6 +35,8 @@ public class TwitchPollUI : MonoBehaviour
 
     public float winnersBaseTimeOnUI;
     public float winnersTimeOnUI;
+
+    public int j;
 
     public void Start()
     {
@@ -52,7 +56,8 @@ public class TwitchPollUI : MonoBehaviour
         pollSticker.GetComponent<Image>().material.SetColor("_EmissionColor", baseColor * intensity);
         StartTimer();
         winnersTimeOnUI = winnersBaseTimeOnUI;
-        winnersUsernameUI.SetActive(false);
+        winnerPrompt.SetActive(false);
+        j = 0;
     }
 
     public void OnChatPollMessage(string pChatter, string pMessage)
@@ -157,24 +162,33 @@ public class TwitchPollUI : MonoBehaviour
         }
     }
 
-    public void HasChatWon(bool hasWon, List<string> namesOfWinners)
+    public void HasChatWon(bool hasWon, List<string> namesOfWinners, int codeWinner, float percentageOfVotes)
     {
+        winnerPrompt.SetActive(true);
         if (!hasWon)
         {
-            winnersUsernameUI.SetActive(true);
-
-            winnersUsernameUI.GetComponent<Text>().text = "Sadly, you didn't manage to find the solution" + "\n" + "Better luck next time!";
+            winnerPrompt.GetComponent<Text>().text = (int)percentageOfVotes + "% of the chat has voted for the Code :" + codeWinner + "\n"
+                                                        + "Sadly, you didn't manage to find the solution" + "\n"
+                                                        + "Better luck next time!";
         }
 
         if (hasWon)
         {
-            winnersUsernameUI.SetActive(true);
-
-            winnersUsernameUI.GetComponent<Text>().text = "Congratulations for finding the solution!" + "\n" + "Here are the winners:" + "\n";
+            winnerPrompt.GetComponent<Text>().text = (int)percentageOfVotes + "% of the chat has voted for the Code :" + codeWinner + "\n"
+                                                        + "Congratulations for finding the solution!" + "\n"
+                                                        + "Here are the " + namesOfWinners.Count +" winners who voted for the right answer:" + "\n";
 
             for (int i = 0; i < namesOfWinners.Count; i++)
             {
-                winnersUsernameUI.GetComponent<Text>().text += " | " + namesOfWinners[i];
+                winnersUsernameUI = Instantiate(UsernameTextUI, winnerPrompt.transform);
+                winnersUsernameUI.GetComponent<Text>().text = namesOfWinners[i] +" [n°" + (i + 1) + "]";
+                winnersUsernameUI.GetComponent<WinnerUsernameMessage>().speed = namesOfWinners.Count + 10;
+                if ( i < 7)
+                {
+                    j = 6 - i;
+                }
+
+                winnersUsernameUI.GetComponent<Text>().fontSize = 12 + j;
             }
         }
     }

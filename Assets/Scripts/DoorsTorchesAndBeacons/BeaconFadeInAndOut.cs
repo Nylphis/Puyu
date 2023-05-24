@@ -22,7 +22,6 @@ public class BeaconFadeInAndOut : MonoBehaviour
         beaconBaseColor = beaconMaterial.GetColor("_EmissionColor");
         beaconColor = new Vector4(beaconBaseColor.r, beaconBaseColor.g, beaconBaseColor.b);
         targetTrigger = targetTrigger.transform.GetChild(0).gameObject;
-
     }
 
     // Update is called once per frame

@@ -62,7 +62,7 @@ public class TextChatMessage : MonoBehaviour
         randomForceSet = new Vector3(randomForceSet.x * (originalForceSet.x + 1),
                                      randomForceSet.y * (originalForceSet.y + 1),
                                      randomForceSet.z * (originalForceSet.z + 1))
-                             + originalForceSet;
+                                   + originalForceSet;
 
     }
 }

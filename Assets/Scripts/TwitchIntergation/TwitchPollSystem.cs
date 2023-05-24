@@ -9,7 +9,7 @@ using UnityEngine.Events;
 
 public class TwitchPollSystem : MonoBehaviour
 {
-    public UnityEvent<bool, List<string>> HasChatWon;
+    public UnityEvent<bool, List<string>, int, float> HasChatWon;
 
     public GameObject TextPlacement;
     public List<Text> votePlacementText = new List<Text>();
@@ -25,6 +25,8 @@ public class TwitchPollSystem : MonoBehaviour
     public int pollAnswer;
     public bool isTimerGoing;
 
+    public int numberOfMessagesGotten;
+
     public void Awake()
     {
         votePlace = new List<int>() {};
@@ -36,12 +38,24 @@ public class TwitchPollSystem : MonoBehaviour
         UIUpdate();
     }
 
+    public void OnPollActivation()
+    {
+        votePlacementText = new List<Text>();
+
+        voteValue = new List<int>();
+        voteCount = new List<int>();
+        votePlace = new List<int>();
+
+        namePodium = new List<string>();
+    }
+
     public void OnPollCodeMessage(int voteGotten, string pChatter)
     {
         Debug.Log(voteGotten);
 
         if (isTimerGoing)
         {
+            numberOfMessagesGotten++;
             RegisterVote(voteGotten, pChatter);
             PollSystem(voteGotten);
         }
@@ -150,12 +164,14 @@ public class TwitchPollSystem : MonoBehaviour
             {
                 if (voteValue[votePlace[0]] == pollAnswer)
                 {
-                    HasChatWon?.Invoke(true, namePodium);
+                    HasChatWon?.Invoke(true, namePodium, voteValue[votePlace[0]], voteCount[votePlace[0]] / numberOfMessagesGotten * 100);
+                    OnPollActivation();
                 }
 
                 if (voteValue[votePlace[0]] != pollAnswer)
                 {
-                    HasChatWon?.Invoke(false, namePodium);
+                    HasChatWon?.Invoke(false, namePodium, voteValue[votePlace[0]], voteCount[votePlace[0]] / numberOfMessagesGotten * 100);
+                    OnPollActivation();
                 }
             }
             catch (ArgumentOutOfRangeException) { }
