@@ -124,12 +124,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &44252 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4003043839806414103, guid: d666f9915b1e0b84bbb9b8d077d294fc,
-    type: 3}
-  m_PrefabInstance: {fileID: 1722947177}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &45491555
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -497,12 +491,6 @@ MonoBehaviour:
   m_DeselectOnBackgroundClick: 1
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
---- !u!1 &282700059 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4003043839806414103, guid: d666f9915b1e0b84bbb9b8d077d294fc,
-    type: 3}
-  m_PrefabInstance: {fileID: 1581692374}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &301988960
 GameObject:
   m_ObjectHideFlags: 0
@@ -2142,12 +2130,6 @@ Transform:
   m_Father: {fileID: 1223741306}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1120385460 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1120385460, guid: 4c3a9113dcd98f94cbece6b046b49d2d,
-    type: 3}
-  m_PrefabInstance: {fileID: 1864800595}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1125602816
 GameObject:
   m_ObjectHideFlags: 0
@@ -2366,14 +2348,16 @@ MonoBehaviour:
   UsernameTextUI: {fileID: 6095024002994675006, guid: cab96c2b37a3a3c428cd6c08aded533a,
     type: 3}
   winnersUsernameUI: {fileID: 0}
+  bridge: {fileID: 0}
   baseColor: {r: 0, g: 0, b: 0, a: 0}
   pollBaseTime: 20
   pollTimer: 0
   pollTimerSpeed: 0
   pollIsUp: 0
   pollTimerIsUp: 0
-  winnersBaseTimeOnUI: 500
+  winnersBaseTimeOnUI: 30
   winnersTimeOnUI: 0
+  bridgeRotation: 0
   j: 0
 --- !u!1 &1145772750
 GameObject:
@@ -2585,12 +2569,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4001416396526809837, guid: d666f9915b1e0b84bbb9b8d077d294fc,
     type: 3}
   m_PrefabInstance: {fileID: 1159277496}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1184951243 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4003043839806414103, guid: d666f9915b1e0b84bbb9b8d077d294fc,
-    type: 3}
-  m_PrefabInstance: {fileID: 1515802103}
   m_PrefabAsset: {fileID: 0}
 --- !u!224 &1203346774 stripped
 RectTransform:
@@ -3083,12 +3061,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4315287027980304, guid: 2d0f20d11945dcf40bc89cbe6339221c,
     type: 3}
   m_PrefabInstance: {fileID: 1355360451}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1358978433 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4003043839806414103, guid: d666f9915b1e0b84bbb9b8d077d294fc,
-    type: 3}
-  m_PrefabInstance: {fileID: 1159277496}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1400142967
 GameObject:
@@ -3676,19 +3648,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4169a6850fd718c4cb318f1368d63acd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BlackTorch: {fileID: 1689602809}
-  FogDome: {fileID: 1120385460}
-  purpleTorch: {fileID: 0}
-  greenTorch: {fileID: 44252}
-  redTorch: {fileID: 1358978433}
-  orangeTorch: {fileID: 1184951243}
-  blueTorch: {fileID: 282700059}
-  isPurpleActive: 0
-  isGreenActive: 0
-  isRedActive: 1
-  isOrangeActive: 0
-  isBlueActive: 1
-  speed: 1
 --- !u!1001 &1581692374
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4238,12 +4197,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 87151d3504ab6eb49bd4e7b987d4fcad, type: 3}
---- !u!1 &1689602809 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4003043839806414103, guid: d666f9915b1e0b84bbb9b8d077d294fc,
-    type: 3}
-  m_PrefabInstance: {fileID: 45491555}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1722947177
 PrefabInstance:
   m_ObjectHideFlags: 0

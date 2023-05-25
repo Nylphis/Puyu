@@ -39,7 +39,7 @@ public class TwitchPollUI : MonoBehaviour
     public float winnersBaseTimeOnUI;
     public float winnersTimeOnUI;
 
-    public float rotation;
+    public float bridgeRotation;
 
     public int j;
 
@@ -114,7 +114,7 @@ public class TwitchPollUI : MonoBehaviour
         if (pollTimerIsUp && winnersTimeOnUI > 0)
         {
             winnersTimeOnUI -= Time.deltaTime;
-            bridge.transform.rotation = Quaternion.RotateTowards(bridge.transform.rotation, Quaternion.Euler(0, rotation, 0), 5);
+            bridge.transform.rotation = Quaternion.RotateTowards(bridge.transform.rotation, Quaternion.Euler(0, bridgeRotation, 0), 5);
         }
 
         if (pollTimerIsUp && winnersTimeOnUI <= 0)
@@ -204,7 +204,7 @@ public class TwitchPollUI : MonoBehaviour
         }
 
         bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
-        rotation = bridge.transform.rotation.y - 90;
+        bridgeRotation = (int)(bridge.transform.rotation.y * 127) - 90;
 
     }
 }
