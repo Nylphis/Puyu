@@ -192,4 +192,9 @@ public class TwitchPollSystem : MonoBehaviour
             }
         }     
     }
+
+    public void pollAnswerReceiver(int answer)
+    {
+        pollAnswer = answer;
+    }
 }

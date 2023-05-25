@@ -32,10 +32,5 @@ public class Commands : MonoBehaviour
             OnPollCodeMessage?.Invoke(codeValue, pChatter);
             print(codeValue);
         }
-        //--------------------------------------------------------------------
-        if (pMessage.Contains("!LightUp"))
-        {
-            door.GetComponent<TutorialDoor>().doorUp = true;
-        }
     }
 }

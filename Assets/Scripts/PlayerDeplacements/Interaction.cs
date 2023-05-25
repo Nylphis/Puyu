@@ -12,6 +12,7 @@ public class Interaction : MonoBehaviour
     public float interactionMaxDistance;
     public LayerMask layerMask;
     public bool inTrigger;
+    public int pollAnswer;
 
     private void Awake()
     {
@@ -43,22 +44,15 @@ public class Interaction : MonoBehaviour
             {
                 if(inTrigger)
                 {
+                    pollAnswer =  int.Parse(hitObject.transform.name);
                     this.gameObject.tag = "PollTrigger";
                 }
             }
 
             if (hitObject.transform.tag == "Torch")
             {
-                if(hitObject.transform.GetChild(0).gameObject.activeInHierarchy == true)
-                {
-                    hitObject.transform.GetChild(0).gameObject.SetActive(false);
-                    hitObject.transform.GetChild(1).gameObject.SetActive(false);
-                }
-                else
-                {
-                    hitObject.transform.GetChild(0).gameObject.SetActive(true);
-                    hitObject.transform.GetChild(1).gameObject.SetActive(true);
-                }
+                hitObject.transform.GetChild(0).gameObject.SetActive(true);
+                hitObject.transform.GetChild(1).gameObject.SetActive(true);
             }
         }
     }

@@ -8,6 +8,7 @@ using UnityEngine.Events;
 public class TwitchPollUI : MonoBehaviour
 {
     public UnityEvent<bool> OnPollTimerGoing;
+    public UnityEvent<int> pollAnwerReceiver;
 
     public GameObject player;
     public CanvasGroup UI;
@@ -73,6 +74,11 @@ public class TwitchPollUI : MonoBehaviour
     {
         if(player.tag == "PollTrigger")
         {
+            if (pollIsUp)
+            {
+                pollAnwerReceiver?.Invoke(player.GetComponent<Interaction>().pollAnswer);
+            }
+
             pollIsUp = false;
 
             if (UI.alpha < 1f)
