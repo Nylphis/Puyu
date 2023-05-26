@@ -17,6 +17,8 @@ public class TextChatMessage : MonoBehaviour
 
     public void Start()
     {
+        this.gameObject.transform.GetChild(0).gameObject.GetComponent<RectTransform>().sizeDelta = new Vector2(this.gameObject.GetComponent<Text>().text.Length * 10, 30);
+
         this.gameObject.transform.position = this.gameObject.transform.parent.transform.position;
 
         y = 127;

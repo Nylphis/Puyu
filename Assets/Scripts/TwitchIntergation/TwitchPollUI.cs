@@ -136,12 +136,13 @@ public class TwitchPollUI : MonoBehaviour
             alpha += 0.15f * Time.deltaTime;
         }
 
+        baseColor = new Color(alpha + 127f / 255f, alpha + 127f / 255f, alpha + 127f / 255f, alpha);
+        pollSticker.GetComponent<Image>().color = baseColor;
+
         if (alpha > 0.5f && intensity < 5)
         {
             intensity += 0.25f * Time.deltaTime;
 
-            baseColor = new Color(alpha + 127f / 255f, alpha + 127f / 255f, alpha + 127f / 255f, alpha);
-            pollSticker.GetComponent<Image>().color = baseColor;
             pollSticker.GetComponent<Image>().material.SetColor("_EmissionColor", baseColor * intensity);
         }
     }

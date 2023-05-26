@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Torch
   - PollTrigger
+  - Mirror
+  - DialogueBox
   layers:
   - Default
   - TransparentFX
