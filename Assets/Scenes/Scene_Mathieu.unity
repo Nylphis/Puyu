@@ -10406,7 +10406,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh34032
+  m_Name: pb_Mesh37622
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -10893,7 +10893,7 @@ PrefabInstance:
     - target: {fileID: 97187600959078733, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_Name
-      value: 1234 (2)
+      value: 73903
       objectReference: {fileID: 0}
     - target: {fileID: 4975670458588526706, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
@@ -23048,7 +23048,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &802192601
 Transform:
   m_ObjectHideFlags: 0
@@ -45789,7 +45789,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1074879753}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -26.9, y: -3.4300003, z: -98.5}
+  m_LocalPosition: {x: -5.0699997, y: 6.59, z: -98.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -47344,7 +47344,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh34076
+  m_Name: pb_Mesh37668
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -48781,7 +48781,7 @@ PrefabInstance:
     - target: {fileID: 97187600959078733, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_Name
-      value: 1234
+      value: 56893
       objectReference: {fileID: 0}
     - target: {fileID: 4975670458588526706, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
@@ -49537,7 +49537,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1683952942}
   m_LocalRotation: {x: 0.04763198, y: 0.0000000021483566, z: -1.02446746e-10, w: 0.99886495}
-  m_LocalPosition: {x: -26.9, y: -3.4300003, z: -98.5}
+  m_LocalPosition: {x: -5.0699997, y: 6.59, z: -98.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -50508,7 +50508,7 @@ MonoBehaviour:
   - {fileID: 957822457}
   - {fileID: 70177680}
   order: 00000000000000000000000000000000
-  rightOrder: 02000000030000000400000001000000
+  rightOrder: 01000000020000000400000003000000
   door: {fileID: 1853574148}
   activationOrder: 0
   rightOrderCheck: 0
@@ -50538,12 +50538,12 @@ PrefabInstance:
     - target: {fileID: 1230084423385290502, guid: 4c3a9113dcd98f94cbece6b046b49d2d,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -26.9
+      value: -5.0699997
       objectReference: {fileID: 0}
     - target: {fileID: 1230084423385290502, guid: 4c3a9113dcd98f94cbece6b046b49d2d,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.4300003
+      value: 4.59
       objectReference: {fileID: 0}
     - target: {fileID: 1230084423385290502, guid: 4c3a9113dcd98f94cbece6b046b49d2d,
         type: 3}
@@ -60600,7 +60600,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1973551969}
-  m_LocalRotation: {x: 0.09252102, y: 0.000000017659854, z: -0.0000000016409462, w: 0.99571073}
+  m_LocalRotation: {x: 0.09252102, y: -0.000000017659858, z: 0.0000000016409465, w: 0.99571073}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -60977,7 +60977,7 @@ PrefabInstance:
     - target: {fileID: 97187600959078733, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_Name
-      value: 1234 (3)
+      value: 94721
       objectReference: {fileID: 0}
     - target: {fileID: 4975670458588526706, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
@@ -61192,7 +61192,7 @@ PrefabInstance:
     - target: {fileID: 97187600959078733, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_Name
-      value: 1234 (1)
+      value: 29832
       objectReference: {fileID: 0}
     - target: {fileID: 4975670458588526706, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
