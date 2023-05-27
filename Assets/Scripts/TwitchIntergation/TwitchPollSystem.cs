@@ -35,23 +35,32 @@ public class TwitchPollSystem : MonoBehaviour
         {
             votePlacementText.Add(TextPlacement.transform.GetChild(i).GetComponent<Text>());
         }
-        UIUpdate();
     }
 
     public void OnPollActivation()
     {
-        votePlacementText = new List<Text>();
+        votePlacementText[0].gameObject.GetComponent<RectTransform>().anchoredPosition += Vector2.right * 190;
+        votePlacementText[1].gameObject.GetComponent<RectTransform>().anchoredPosition += Vector2.right * 210;
+        votePlacementText[2].gameObject.GetComponent<RectTransform>().anchoredPosition += Vector2.right * 220;
+        votePlacementText[3].gameObject.GetComponent<RectTransform>().anchoredPosition += Vector2.right * 230;
+        votePlacementText[4].gameObject.GetComponent<RectTransform>().anchoredPosition += Vector2.right * 240;
 
         voteValue = new List<int>();
         voteCount = new List<int>();
         votePlace = new List<int>();
 
         namePodium = new List<string>();
+        UIUpdate();
     }
 
     public void OnPollCodeMessage(int voteGotten, string pChatter)
     {
         Debug.Log(voteGotten);
+
+        if(!isTimerGoing)
+        {
+            OnPollActivation();
+        }
 
         if (isTimerGoing)
         {
@@ -143,6 +152,8 @@ public class TwitchPollSystem : MonoBehaviour
             if (voteValue[votePlace[i]] != voteValue[voteIndex])
             {
                 votePlace[i + 1] = votePlace[i];
+                votePlacementText[i].gameObject.GetComponent<RectTransform>().anchoredPosition -= Vector2.up * 5;
+                votePlacementText[i].gameObject.GetComponent<RectTransform>().localRotation = Quaternion.Euler(15, 0, 0);
             }
 
             if (voteValue[votePlace[i]] == voteValue[voteIndex])
@@ -164,14 +175,12 @@ public class TwitchPollSystem : MonoBehaviour
             {
                 if (voteValue[votePlace[0]] == pollAnswer)
                 {
-                    HasChatWon?.Invoke(true, namePodium, voteValue[votePlace[0]], voteCount[votePlace[0]] / numberOfMessagesGotten * 100);
-                    OnPollActivation();
+                    HasChatWon?.Invoke(true, namePodium, voteValue[votePlace[0]], (float)(voteCount[votePlace[0]] / (float)numberOfMessagesGotten) * 100);
                 }
 
                 if (voteValue[votePlace[0]] != pollAnswer)
                 {
-                    HasChatWon?.Invoke(false, namePodium, voteValue[votePlace[0]], voteCount[votePlace[0]] / numberOfMessagesGotten * 100);
-                    OnPollActivation();
+                    HasChatWon?.Invoke(false, namePodium, voteValue[votePlace[0]], (float)(voteCount[votePlace[0]] / (float)numberOfMessagesGotten) * 100);
                 }
             }
             catch (ArgumentOutOfRangeException) { }
@@ -184,6 +193,7 @@ public class TwitchPollSystem : MonoBehaviour
         {
             try
             {
+                votePlacementText[i].gameObject.GetComponent<RectTransform>().localRotation *= Quaternion.Euler(1, 1, 5);
                 votePlacementText[i].text = i + 1 + ".Code : " + voteValue[votePlace[i]] + " (" + voteCount[votePlace[i]] + ")";
             }
             catch(ArgumentOutOfRangeException)
@@ -196,5 +206,6 @@ public class TwitchPollSystem : MonoBehaviour
     public void pollAnswerReceiver(int answer)
     {
         pollAnswer = answer;
+        OnPollActivation();
     }
 }

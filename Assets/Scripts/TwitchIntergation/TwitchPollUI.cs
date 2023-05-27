@@ -4,6 +4,8 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
+using System;
+using UnityEditor.U2D;
 
 public class TwitchPollUI : MonoBehaviour
 {
@@ -70,13 +72,13 @@ public class TwitchPollUI : MonoBehaviour
         if (player.tag == "PollTrigger" && !pollTimerIsUp)
         {
             ChatTextMessageUI = Instantiate(TextUI, ChatMessageUI.transform);
-            ChatTextMessageUI.transform.GetComponent<Text>().text = pChatter + " : " + pMessage;
+            ChatTextMessageUI.transform.GetComponent<Text>().text = pChatter.Substring(0, pChatter.Length - 1) + " : " + pMessage;
         }
     }
 
     public void Update()
     {
-        if(player.tag == "PollTrigger")
+        if (player.tag == "PollTrigger")
         {
             if (pollIsUp)
             {
@@ -88,7 +90,6 @@ public class TwitchPollUI : MonoBehaviour
             if (UI.alpha < 1f)
             {
                 UI.alpha += 0.05f * Time.deltaTime;
-                winnersTimeOnUI = winnersBaseTimeOnUI;
             }
 
             if (alpha >= 1f)
@@ -111,16 +112,29 @@ public class TwitchPollUI : MonoBehaviour
             PollSticker();
         }
 
-        if (pollTimerIsUp && winnersTimeOnUI > 0)
+        try
         {
-            winnersTimeOnUI -= Time.deltaTime;
             bridge.transform.rotation = Quaternion.RotateTowards(bridge.transform.rotation, Quaternion.Euler(0, bridgeRotation, 0), 5);
         }
+        catch (UnassignedReferenceException) { }
 
-        if (pollTimerIsUp && winnersTimeOnUI <= 0)
+        if (player.tag == "Player" && pollIsUp)
         {
-            player.tag = "Player";
-            InitializePoll();
+            if (winnersTimeOnUI >= 0)
+            {
+                winnersTimeOnUI -= Time.deltaTime;
+
+            }
+
+            if (winnersTimeOnUI <= 0 && UI.alpha > 0.1f)
+            {
+                UI.alpha -= 0.1f * Time.deltaTime;
+            }
+
+            if (UI.alpha <= 0.15f && UI.alpha > 0)
+            {
+                InitializePoll();
+            }
         }
     }
 
@@ -176,12 +190,15 @@ public class TwitchPollUI : MonoBehaviour
 
     public void HasChatWon(bool hasWon, List<string> namesOfWinners, int codeWinner, float percentageOfVotes)
     {
+        player.tag = "Player";
+        pollIsUp = true;
         winnerPrompt.SetActive(true);
         if (!hasWon)
         {
             winnerPrompt.GetComponent<Text>().text = (int)percentageOfVotes + "% of the chat has voted for the Code :" + codeWinner + "\n"
                                                         + "Sadly, you didn't manage to find the solution" + "\n"
                                                         + "Better luck next time!";
+            winnersTimeOnUI = winnersBaseTimeOnUI;
         }
 
         if (hasWon)
@@ -193,7 +210,7 @@ public class TwitchPollUI : MonoBehaviour
             for (int i = 0; i < namesOfWinners.Count; i++)
             {
                 winnersUsernameUI = Instantiate(UsernameTextUI, winnerPrompt.transform);
-                winnersUsernameUI.GetComponent<Text>().text = namesOfWinners[i] +" [n°" + (i + 1) + "]";
+                winnersUsernameUI.GetComponent<Text>().text = namesOfWinners[i].Substring(0, namesOfWinners[i].Length - 1) +" [n°" + (i + 1) + "]";
                 winnersUsernameUI.GetComponent<WinnerUsernameMessage>().speed = namesOfWinners.Count + 10;
                 if ( i < 7)
                 {
@@ -202,10 +219,10 @@ public class TwitchPollUI : MonoBehaviour
 
                 winnersUsernameUI.GetComponent<Text>().fontSize = 12 + j;
             }
+            bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
+            bridgeRotation = bridge.transform.rotation.y * 127 - 90;
+
+            winnersTimeOnUI = winnersBaseTimeOnUI + (2 * namesOfWinners.Count / (namesOfWinners.Count + 10));
         }
-
-        bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
-        bridgeRotation = (int)(bridge.transform.rotation.y * 127) - 90;
-
     }
 }
