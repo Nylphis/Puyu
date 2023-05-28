@@ -21,6 +21,7 @@ public class TwitchPollSystem : MonoBehaviour
     public List<string> namePodium = new List<string>();
 
     public int voteIndex;
+    public int newVoteIndex;
 
     public int pollAnswer;
     public bool isTimerGoing;
@@ -55,8 +56,6 @@ public class TwitchPollSystem : MonoBehaviour
 
     public void OnPollCodeMessage(int voteGotten, string pChatter)
     {
-        Debug.Log(voteGotten);
-
         if(!isTimerGoing)
         {
             OnPollActivation();
@@ -96,50 +95,53 @@ public class TwitchPollSystem : MonoBehaviour
 
     public void PollSystem(int voteGotten)
     {
-        Debug.Log("PollingVote");
         voteIndex = voteValue.IndexOf(voteGotten);
 
         if (votePlace.Count < 5)
         {
-            Debug.Log("PlacesLeft");
-
             if (votePlace.Count == 0)
             {
                 votePlace.Add(voteIndex);
+                UIUpdate();
             }
 
             if (!votePlace.Contains(voteIndex))
             {
-                Debug.Log("Isn't Taken");
                 votePlace.Add(voteIndex);
                 UIUpdate();
             }
         }
-
+       //-------------------------------------------------------
         for (int j = votePlace.Count - 1; j >= 0; j--)
         {
-            Debug.Log(j);
-
-            if (voteCount[voteIndex] < voteCount[votePlace[j]])
+            if (j >= votePlace.Count) 
             {
-                Debug.Log("Count isn't bigger");
-
-                if (j < votePlace.Count && voteValue[voteIndex] != voteValue[votePlace[j + 1]])
-                {
-                    PollUpdate(j + 1);
-                }
-
-                j = -1;
+                UIUpdate();
+                break;
             }
 
-            if (voteCount[voteIndex] >= voteCount[votePlace[j]])
+            if (voteCount[voteIndex] > voteCount[votePlace[j]] || voteIndex == votePlace[j]) 
             {
-                Debug.Log("Count goes forward");
-                if (j == 0 && voteValue[voteIndex] != voteValue[votePlace[j]])
+                if(j == 0)
                 {
-                    Debug.Log("Count is first");
                     PollUpdate(j);
                 }
+
+            }  // moves forward
+
+            if (voteCount[voteIndex] <= voteCount[votePlace[j]] && voteIndex != votePlace[j])
+            {
+                //faire full update
+                for (int k = j + 1; k < votePlace.Count; k++)
+                {
+                    PollUpdate(k);
+                    if (voteIndex != votePlace[k])
+                    {
+
+                    }
+                }
+
+                break;
             }
         }
         UIUpdate();
@@ -147,21 +149,13 @@ public class TwitchPollSystem : MonoBehaviour
 
     public void PollUpdate(int j)
     {
-        for (int i = votePlace.Count - 2; i >= j; i--)
-        {
-            if (voteValue[votePlace[i]] != voteValue[voteIndex])
-            {
-                votePlace[i + 1] = votePlace[i];
-                votePlacementText[i].gameObject.GetComponent<RectTransform>().anchoredPosition -= Vector2.up * 5;
-                votePlacementText[i].gameObject.GetComponent<RectTransform>().localRotation = Quaternion.Euler(15, 0, 0);
-            }
-
-            if (voteValue[votePlace[i]] == voteValue[voteIndex])
-            {
-                Debug.Log("Same Value");
-            }
-        }
+        newVoteIndex = votePlace[j];
         votePlace[j] = voteIndex;
+        voteIndex = newVoteIndex;
+
+        votePlacementText[j].gameObject.GetComponent<RectTransform>().anchoredPosition -= Vector2.up * 5;
+        votePlacementText[j].gameObject.GetComponent<RectTransform>().localRotation = Quaternion.Euler(15, 0, 0);
+
         UIUpdate();
     }
 
@@ -178,12 +172,20 @@ public class TwitchPollSystem : MonoBehaviour
                     HasChatWon?.Invoke(true, namePodium, voteValue[votePlace[0]], (float)(voteCount[votePlace[0]] / (float)numberOfMessagesGotten) * 100);
                 }
 
-                if (voteValue[votePlace[0]] != pollAnswer)
+                if (voteValue[votePlace[0]] != pollAnswer) 
                 {
                     HasChatWon?.Invoke(false, namePodium, voteValue[votePlace[0]], (float)(voteCount[votePlace[0]] / (float)numberOfMessagesGotten) * 100);
                 }
             }
-            catch (ArgumentOutOfRangeException) { }
+            catch (ArgumentOutOfRangeException) 
+            {
+                numberOfMessagesGotten++;
+                voteValue.Add(-1);
+                voteCount.Add(0);
+                votePlace.Add(0);
+                namePodium.Add("");
+                OnPollTimerGoing(false);
+            }
         }
     }
 

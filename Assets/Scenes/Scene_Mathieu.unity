@@ -46059,6 +46059,7 @@ MonoBehaviour:
   votePlace: 
   namePodium: []
   voteIndex: 0
+  newVoteIndex: 0
   pollAnswer: 555
   isTimerGoing: 0
   numberOfMessagesGotten: 0
@@ -46534,10 +46535,16 @@ MonoBehaviour:
   pollTimerSpeed: 0
   pollIsUp: 0
   pollTimerIsUp: 0
-  winnersBaseTimeOnUI: 20
+  winnersBaseTimeOnUI: 10
   winnersTimeOnUI: 0
   bridgeRotation: 0
+  i: 0
   j: 0
+  w: 0
+  state: 0
+  chatWon: 0
+  waitTimeBetweenUsernames: 0
+  winnersUsernames: []
 --- !u!1 &1145772750
 GameObject:
   m_ObjectHideFlags: 0
@@ -48458,7 +48465,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1572599703
 RectTransform:
   m_ObjectHideFlags: 0
