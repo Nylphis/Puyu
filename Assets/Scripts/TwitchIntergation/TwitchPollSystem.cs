@@ -129,17 +129,21 @@ public class TwitchPollSystem : MonoBehaviour
 
             }  // moves forward
 
+            Debug.Log("VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV");
+
             if (voteCount[voteIndex] <= voteCount[votePlace[j]] && voteIndex != votePlace[j])
             {
                 //faire full update
-                for (int k = j + 1; k < votePlace.Count; k++)
-                {
-                    PollUpdate(k);
-                    if (voteIndex != votePlace[k])
-                    {
 
-                    }
+                //for (int k = j + 1; k < votePlace.Count; k++)
+                //{
+                PollUpdate(j + 1);
+
+                if (voteIndex != votePlace[j])
+                {
+
                 }
+                //}
 
                 break;
             }
@@ -149,9 +153,26 @@ public class TwitchPollSystem : MonoBehaviour
 
     public void PollUpdate(int j)
     {
+        Debug.Log("**********************************************");
+        Debug.Log(voteValue[newVoteIndex]);
+        Debug.Log(voteValue[votePlace[j]]);
         newVoteIndex = votePlace[j];
+        Debug.Log(voteValue[newVoteIndex]);
+
+        Debug.Log("------------------------------------");
+
+        Debug.Log(voteValue[votePlace[j]]);
+        Debug.Log(voteValue[voteIndex]);
         votePlace[j] = voteIndex;
+        Debug.Log(voteValue[votePlace[j]]);
+
+        Debug.Log("------------------------------------");
+
+        Debug.Log(voteValue[voteIndex]);
         voteIndex = newVoteIndex;
+        Debug.Log(voteValue[newVoteIndex]);
+
+
 
         votePlacementText[j].gameObject.GetComponent<RectTransform>().anchoredPosition -= Vector2.up * 5;
         votePlacementText[j].gameObject.GetComponent<RectTransform>().localRotation = Quaternion.Euler(15, 0, 0);
