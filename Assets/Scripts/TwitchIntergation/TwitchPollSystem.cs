@@ -6,6 +6,7 @@ using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
+using System.Net.Mail;
 
 public class TwitchPollSystem : MonoBehaviour
 {
@@ -27,6 +28,8 @@ public class TwitchPollSystem : MonoBehaviour
     public bool isTimerGoing;
 
     public int numberOfMessagesGotten;
+
+    public bool yes;
 
     public void Awake()
     {
@@ -134,16 +137,29 @@ public class TwitchPollSystem : MonoBehaviour
             if (voteCount[voteIndex] <= voteCount[votePlace[j]] && voteIndex != votePlace[j])
             {
                 //faire full update
+                // probleme concernant ajouter au 3 eme vote et qu il depasse le 2 eme, le 3 eme vote = 2 eme ce qui n est pas normal
 
-                //for (int k = j + 1; k < votePlace.Count; k++)
-                //{
+                if (!yes) // faire des test :)
+                {
+
+                    PollUpdate(j);
+
+                    voteIndex = votePlace[j];
+                }
+
                 PollUpdate(j + 1);
+
+                voteIndex = votePlace[j + 1];
+                PollUpdate(j + 1);
+
+                voteIndex = votePlace[j + 2];
+                PollUpdate(j + 2);
 
                 if (voteIndex != votePlace[j])
                 {
 
                 }
-                //}
+                
 
                 break;
             }
