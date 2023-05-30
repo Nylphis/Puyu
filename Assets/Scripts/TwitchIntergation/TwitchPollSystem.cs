@@ -29,7 +29,7 @@ public class TwitchPollSystem : MonoBehaviour
 
     public int numberOfMessagesGotten;
 
-    public bool yes;
+    public bool isInFirst;
 
     public void Awake()
     {
@@ -100,7 +100,8 @@ public class TwitchPollSystem : MonoBehaviour
     {
         voteIndex = voteValue.IndexOf(voteGotten);
         newVoteIndex = voteIndex;
-        yes = true;
+        isInFirst = false;
+
         if (votePlace.Count < 5)
         {
             if (votePlace.Count == 0)
@@ -134,7 +135,7 @@ public class TwitchPollSystem : MonoBehaviour
                 Debug.Log("more than");
                 if (j == 0)
                 {
-                    yes = false;
+                    isInFirst = true;
                     Debug.Log("top");
                     PollUpdate(j);
                     j++;
@@ -146,8 +147,20 @@ public class TwitchPollSystem : MonoBehaviour
                 Debug.Log("less than");
 
 
-                if (yes)
+                if (!isInFirst)
                 {
+                    j++;
+
+                    newVoteIndex = votePlace[j];
+                    votePlace[j] = voteIndex;
+                    voteIndex = newVoteIndex;
+
+                    for (int k = j; k < votePlace.Count - 1; k++)
+                    {
+                        j++;
+                        PollUpdate(j);
+                    }
+                    /*
                     j++;
                     Debug.Log(j);
 
@@ -156,17 +169,22 @@ public class TwitchPollSystem : MonoBehaviour
                     voteIndex = newVoteIndex;
 
                     j++;
-                    Debug.Log(j);
-                    PollUpdate(j);
+                    Debug.Log(j);*/
                 }
-
+                /*
                 if (voteCount[voteIndex] != voteCount[votePlace[j]])
                 {
                     PollUpdate(j);
-                }
+                }*/
 
-                if (!yes)
+                if (isInFirst)
                 {
+                    PollUpdate(j);
+                    for (int k = j; k < votePlace.Count - 1; k++)
+                    {
+                        j++;
+                        PollUpdate(j);
+                    }/*
                     //voteIndex = votePlace[j];
                     PollUpdate(j);
 
@@ -179,7 +197,7 @@ public class TwitchPollSystem : MonoBehaviour
                     j++;
                     Debug.Log(j);
                     //voteIndex = votePlace[j];//+2
-                    PollUpdate(j);
+                    PollUpdate(j);*/
                 }
 
 
