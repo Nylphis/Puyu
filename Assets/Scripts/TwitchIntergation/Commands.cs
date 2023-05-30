@@ -30,7 +30,6 @@ public class Commands : MonoBehaviour
             codeValue = int.Parse(Regex.Match(pMessage, @"\d+").Value);
 
             OnPollCodeMessage?.Invoke(codeValue, pChatter);
-            print(codeValue);
         }
     }
 }
