@@ -172,13 +172,13 @@ public class TwitchPollSystem : MonoBehaviour
 
                     j++;
                     Debug.Log(j);
-                    voteIndex = votePlace[j];//+2
+                    //voteIndex = votePlace[j];//+2
                     PollUpdate(j);
 
                     //----
                     j++;
                     Debug.Log(j);
-                    voteIndex = votePlace[j];//+2
+                    //voteIndex = votePlace[j];//+2
                     PollUpdate(j);
                 }
 
@@ -199,6 +199,7 @@ public class TwitchPollSystem : MonoBehaviour
             newVoteIndex = votePlace[j];
             votePlace[j] = voteIndex;
             voteIndex = newVoteIndex;
+            //superIndex = newVoteIndex;
 
             votePlacementText[j].gameObject.GetComponent<RectTransform>().anchoredPosition -= Vector2.up * 5;
             votePlacementText[j].gameObject.GetComponent<RectTransform>().localRotation = Quaternion.Euler(15, 0, 0);
