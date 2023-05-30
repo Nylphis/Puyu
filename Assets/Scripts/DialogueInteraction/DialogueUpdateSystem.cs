@@ -9,6 +9,8 @@ public class DialogueUpdateSystem : MonoBehaviour
 {
     public List<GameObject> DialoguesTriggered;
 
+    public GameObject player;
+
     public Image imageComponent;
     public Text textComponent;
 
@@ -32,6 +34,7 @@ public class DialogueUpdateSystem : MonoBehaviour
 
     public void Awake()
     {
+        player = GameObject.FindWithTag("Player").gameObject;
         imageComponent = this.transform.GetChild(0).GetComponent<Image>();
         textComponent = this.transform.GetChild(1).GetComponent<Text>();
         fluidTextComponent = this.transform.GetChild(2).GetComponent<Text>();
@@ -76,6 +79,7 @@ public class DialogueUpdateSystem : MonoBehaviour
             if (needEntry)
             {
                 Debug.Log("new INPUT Dialogue Triggered");
+                player.GetComponent<ThirdPersonController>().enabled = false;
                 imageComponent.gameObject.GetComponent<RectTransform>().sizeDelta = new Vector2(820, 615);
                 imageSymbol.gameObject.SetActive(true);
                 textTime = baseTextTime;
@@ -152,8 +156,13 @@ public class DialogueUpdateSystem : MonoBehaviour
 
                             if (c == '\n' || c == '\r')
                             {
-                                isDialogueUp = true;
-                                inputsSaved.Add(inputText.text);
+                                inputText.text = inputText.text.Substring(0, inputText.text.Length - 1);
+                                if (inputText.text.Length > 0)
+                                {
+                                    isDialogueUp = true;
+                                    inputsSaved.Add(inputText.text);
+                                    player.GetComponent<ThirdPersonController>().enabled = true;
+                                }
                             }
                         }
                     }

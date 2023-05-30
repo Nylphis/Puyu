@@ -23,13 +23,15 @@ public class Commands : MonoBehaviour
 
     public void OnChatMessage(string pChatter, string pMessage)
     {
-        OnChatPollMessage?.Invoke(pChatter, pMessage);
+
         //-------------------------------------------------------------------
         if (pMessage.Contains("!Code"))
         {
             codeValue = int.Parse(Regex.Match(pMessage, @"\d+").Value);
 
             OnPollCodeMessage?.Invoke(codeValue, pChatter);
+
+            OnChatPollMessage?.Invoke(pChatter, pMessage);
         }
     }
 }

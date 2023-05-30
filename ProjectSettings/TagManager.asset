@@ -8,6 +8,7 @@ TagManager:
   - PollTrigger
   - Mirror
   - DialogueBox
+  - EnigmaBox
   layers:
   - Default
   - TransparentFX

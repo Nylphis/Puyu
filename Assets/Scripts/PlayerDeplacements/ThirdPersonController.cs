@@ -37,13 +37,13 @@ public class ThirdPersonController : MonoBehaviour
     //Enable or disable the PlayerAction input map
     private void OnEnable() 
     {
-        playerActionsAsset.PlayerAction.Jump.started += Dojump;
+        //playerActionsAsset.PlayerAction.Jump.started += Dojump;
         move = playerActionsAsset.PlayerAction.Move;
         playerActionsAsset.PlayerAction.Enable();
     }
     private void OnDisable() 
     {
-        playerActionsAsset.PlayerAction.Jump.started -= Dojump;
+        //playerActionsAsset.PlayerAction.Jump.started -= Dojump;
         playerActionsAsset.PlayerAction.Disable();
     }
 

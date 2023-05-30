@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 public class Interaction : MonoBehaviour
@@ -13,6 +14,8 @@ public class Interaction : MonoBehaviour
     public LayerMask layerMask;
     public bool inTrigger;
     public int pollAnswer;
+    public RaycastHit objectHit;
+    public Text interactUI;
 
     private void Awake()
     {
@@ -30,36 +33,59 @@ public class Interaction : MonoBehaviour
         playerActionsAsset.PlayerAction.Interact.started -= Interact;
         playerActionsAsset.PlayerAction.Disable();
     }
-    private void Interact(InputAction.CallbackContext obj)
-    {
-        Debug.Log("Interact");
 
-        // Creates a Ray from the mouse position
+    public void Update()
+    {
+        interactUI.enabled = false;
+
         Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-        RaycastHit hitObject;
-        if (Physics.Raycast(ray, out hitObject, interactionMaxDistance, layerMask))
+        if (Physics.Raycast(ray, out objectHit, interactionMaxDistance, layerMask))
         {
-            // The Ray hit something!
-            if (hitObject.transform.tag == "PollTrigger")
+            if (objectHit.transform.tag == "PollTrigger" && inTrigger)
             {
-                if(inTrigger)
-                {
-                    pollAnswer =  int.Parse(hitObject.transform.name);
-                    this.gameObject.tag = "PollTrigger";
-                }
+                interactUI.enabled = true;
+                interactUI.text = "Interagir avec:" + "\n" +
+                                  "terminal de controle" + "\n" +
+                                  "(permet par vote chat de faire bouger la plateforme par commande)" + "\n" +
+                                  "[!Code *inserer code*]";
             }
 
-            if (hitObject.transform.tag == "Torch")
+            if (objectHit.transform.tag == "Torch")
             {
-                hitObject.transform.GetChild(0).gameObject.SetActive(true);
-                hitObject.transform.GetChild(1).gameObject.SetActive(true);
+                interactUI.enabled = true;
+                interactUI.text = "Interagir avec:" + "\n" +
+                                  "torche" + "\n" +
+                                  "(permet d'allumer la torche)" + "\n" +
+                                  "(allume les torches dans le bon ordre";
             }
         }
     }
 
+    private void Interact(InputAction.CallbackContext obj)
+    {
+        Debug.Log("Interact");
+
+
+        if (objectHit.transform.tag == "PollTrigger")
+        {
+            if (inTrigger)
+            {
+                pollAnswer = int.Parse(objectHit.transform.name);
+                this.gameObject.tag = "PollTrigger";
+            }
+        }
+
+        if (objectHit.transform.tag == "Torch")
+        {
+            objectHit.transform.GetChild(0).gameObject.SetActive(true);
+            objectHit.transform.GetChild(1).gameObject.SetActive(true);
+        }
+
+    }
+
     public void OnTriggerStay(Collider other)
     {
-        if(other.gameObject.tag == "PollTrigger")
+        if (other.gameObject.tag == "PollTrigger")
         {
             inTrigger = true;
         }

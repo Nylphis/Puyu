@@ -9,6 +9,8 @@ public class EnigmaScript : MonoBehaviour
     public List<int> order = new List<int>();
     public List<int> rightOrder = new List<int>();
 
+    public List<GameObject> enigmasAlreadyTriggered = new List<GameObject>();
+
     public GameObject door;
 
     public int activationOrder;
@@ -16,7 +18,15 @@ public class EnigmaScript : MonoBehaviour
 
     public void Start()
     {
-        for(int i = 0; i < torches.Count; i++)
+        this.gameObject.GetComponent<DoorSystem>().enabled = false;
+    }
+
+    public void Initialize()
+    {
+
+        this.gameObject.GetComponent<DoorSystem>().activate = false;
+
+        for (int i = 0; i < torches.Count; i++)
         {
             torches[i].transform.GetChild(1).gameObject.SetActive(false);
             torches[i].transform.GetChild(0).gameObject.SetActive(false);
@@ -24,6 +34,23 @@ public class EnigmaScript : MonoBehaviour
         }
 
         activationOrder = 1;
+    }
+
+    public void nextEnigmaHasTriggered(GameObject enigmaTrigger, List<GameObject> newTorches, List<int> newOrder, GameObject endDoor)
+    {
+        if (!enigmasAlreadyTriggered.Contains(enigmaTrigger) && rightOrderCheck == torches.Count)
+        {
+            enigmasAlreadyTriggered.Add(enigmaTrigger);
+            torches = newTorches;
+            rightOrder = newOrder;
+            door = endDoor;
+
+            this.gameObject.GetComponent<DoorSystem>().movingDoor = endDoor;
+            this.gameObject.GetComponent<DoorSystem>().enabled = true;
+            this.gameObject.GetComponent<DoorSystem>().Initialize();
+
+            Initialize();
+        }
     }
 
     public void Update()
@@ -37,10 +64,10 @@ public class EnigmaScript : MonoBehaviour
             }
         }
 
-        if(activationOrder > torches.Count)
+        if (activationOrder > torches.Count)
         {
             activationOrder = 0;
-            for(int j = 0; j < torches.Count; j++)
+            for (int j = 0; j < torches.Count; j++)
             {
                 if (order[j] == rightOrder[j])
                 {
@@ -48,9 +75,9 @@ public class EnigmaScript : MonoBehaviour
                 }
             }
 
-            if(rightOrderCheck == torches.Count)
+            if (rightOrderCheck == torches.Count)
             {
-                door.GetComponent<DoorSystem>().activate = true;
+                this.gameObject.GetComponent<DoorSystem>().activate = true;
             }
 
             if (rightOrderCheck != torches.Count)
@@ -60,10 +87,9 @@ public class EnigmaScript : MonoBehaviour
                     torches[k].transform.GetChild(0).gameObject.SetActive(false);
                     torches[k].transform.GetChild(1).gameObject.SetActive(false);
                     order[k] = 0;
+                    rightOrderCheck = 0;
                 }
             }
         }
     }
-
-    //purpleTorch = purpleTorch.transform.GetChild(0).gameObject;
 }

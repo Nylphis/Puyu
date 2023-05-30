@@ -119,7 +119,6 @@ public class TwitchPollSystem : MonoBehaviour
        //-------------------------------------------------------
         for (int j = votePlace.Count - 1; j >= 0; j--)
         {
-
             Debug.Log(j);
             Debug.Log(voteValue[voteIndex] + " " + voteCount[voteIndex]);
             Debug.Log(voteValue[votePlace[j]] + " " + voteCount[votePlace[j]]);
@@ -146,7 +145,6 @@ public class TwitchPollSystem : MonoBehaviour
             {
                 Debug.Log("less than");
 
-
                 if (!isInFirst)
                 {
                     j++;
@@ -160,22 +158,7 @@ public class TwitchPollSystem : MonoBehaviour
                         j++;
                         PollUpdate(j);
                     }
-                    /*
-                    j++;
-                    Debug.Log(j);
-
-                    newVoteIndex = votePlace[j];
-                    votePlace[j] = voteIndex;
-                    voteIndex = newVoteIndex;
-
-                    j++;
-                    Debug.Log(j);*/
                 }
-                /*
-                if (voteCount[voteIndex] != voteCount[votePlace[j]])
-                {
-                    PollUpdate(j);
-                }*/
 
                 if (isInFirst)
                 {
@@ -184,23 +167,8 @@ public class TwitchPollSystem : MonoBehaviour
                     {
                         j++;
                         PollUpdate(j);
-                    }/*
-                    //voteIndex = votePlace[j];
-                    PollUpdate(j);
-
-                    j++;
-                    Debug.Log(j);
-                    //voteIndex = votePlace[j];//+2
-                    PollUpdate(j);
-
-                    //----
-                    j++;
-                    Debug.Log(j);
-                    //voteIndex = votePlace[j];//+2
-                    PollUpdate(j);*/
+                    }
                 }
-
-
                 break;
             }
         }
@@ -217,7 +185,6 @@ public class TwitchPollSystem : MonoBehaviour
             newVoteIndex = votePlace[j];
             votePlace[j] = voteIndex;
             voteIndex = newVoteIndex;
-            //superIndex = newVoteIndex;
 
             votePlacementText[j].gameObject.GetComponent<RectTransform>().anchoredPosition -= Vector2.up * 5;
             votePlacementText[j].gameObject.GetComponent<RectTransform>().localRotation = Quaternion.Euler(15, 0, 0);

@@ -80,7 +80,7 @@ public class TwitchPollUI : MonoBehaviour
 
     public void OnChatPollMessage(string pChatter, string pMessage)
     {
-        if (player.tag == "PollTrigger" && !pollTimerIsUp)
+        if (player.tag == "PollTrigger" && !pollTimerIsUp && pMessage.Contains("!Code"))
         {
             ChatTextMessageUI = Instantiate(TextUI, ChatMessageUI.transform);
             ChatTextMessageUI.transform.GetComponent<Text>().text = pChatter.Substring(0, pChatter.Length - 1) + " : " + pMessage;
@@ -141,7 +141,7 @@ public class TwitchPollUI : MonoBehaviour
             case 4:
                 try
                 {
-                    bridge.transform.rotation = Quaternion.RotateTowards(bridge.transform.rotation, Quaternion.Euler(0, bridgeRotation, 0), 5);
+                    bridge.transform.localRotation = Quaternion.RotateTowards(bridge.transform.localRotation, Quaternion.Euler(0, bridgeRotation, 0), 5);
                 }
                 catch (UnassignedReferenceException) { }
 
@@ -235,29 +235,24 @@ public class TwitchPollUI : MonoBehaviour
 
         if (!hasWon)
         {
-            winnerPrompt.GetComponent<Text>().text = (int)percentageOfVotes + "% of the chat has voted for the Code :" + codeWinner + "\n"
-                                                        + "Sadly, you didn't manage to find the solution" + "\n"
-                                                        + "Better luck next time!";
+            winnerPrompt.GetComponent<Text>().text = (int)percentageOfVotes + "% du chat ont voté pour le !Code :" + codeWinner + "\n"
+                                                        + "Malheureusement, vous n'avez pas reussi a trouver la solution" + "\n"
+                                                        + "Essayer encore une fois!";
             winnersTimeOnUI = winnersBaseTimeOnUI;
         }
 
         if (hasWon)
         {
-            winnerPrompt.GetComponent<Text>().text = (int)percentageOfVotes + "% of the chat has voted for the Code :" + codeWinner + "\n"
-                                                        + "Congratulations for finding the solution!" + "\n"
-                                                        + "Here are the " + namesOfWinners.Count +" winners who voted for the right answer:" + "\n";
+            winnerPrompt.GetComponent<Text>().text = (int)percentageOfVotes + "% du chat ont voté pour le !Code :" + codeWinner + "\n"
+                                                        + "Bravo, vous avez reussi a trouver la solution!" + "\n"
+                                                        + "Voici les " + namesOfWinners.Count + " gangnants qui ont voté pour la bonne solution" + "\n";
 
 
             bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
-            bridgeRotation = bridge.transform.rotation.y * 127 - 90;
+            bridgeRotation = bridge.transform.localRotation.y * 127 - 90;
 
             winnersTimeOnUI = winnersBaseTimeOnUI + (10 + winnersUsernames.Count) / (winnersUsernames.Count * 2 + 1);
         }
-    }
-
-    public void PromptDisplay()
-    {
-        
     }
 
     public void WinnersUsernameScrolling()

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3338763372672781941}
   - component: {fileID: 3338763372672781940}
   - component: {fileID: 3338763372672781943}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: DialogueBox
   m_TagString: DialogueBox
   m_Icon: {fileID: 0}
