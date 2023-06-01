@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: fb5963ca84f3971428813c2360bdf223
+guid: 77cc11cd463e7fc44a904a41c3ae1cca
 ModelImporter:
   serializedVersion: 21300
   internalIDToNameTable: []
@@ -89,15 +89,16 @@ ModelImporter:
     legStretch: 0.05
     feetSpacing: 0
     globalScale: 1
-    rootMotionBoneName: 
+    rootMotionBoneName: jnt_root
     hasTranslationDoF: 0
     hasExtraRoot: 0
     skeletonHasParents: 1
-  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 1e01e02b2c20a6440a85e83e65ac384e,
+    type: 3}
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 2
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
   additionalBone: 0
