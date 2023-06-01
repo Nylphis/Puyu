@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,15 +17,19 @@ public class ThirdPersonController : MonoBehaviour
     [SerializeField]
     private float movementForce = 1f;
     [SerializeField]
+    private float runSpeed = 2f;
+    [SerializeField]
     private float jumpForce = 5f;
     [SerializeField]
     private float maxSpeed = 5f;
     [SerializeField]
     private float fallSpeed = 5f;
+    private float defaultSpeed;
     private Vector3 forceDirection = Vector3.zero;
+    private bool isRunning = false;
 
     [Header("Animator reference")]
-    //public Animator animator;
+    public Animator animator;
 
     // camera fields
     [Header("Cinemachine Camera Reference")]
@@ -33,33 +38,41 @@ public class ThirdPersonController : MonoBehaviour
 
     private void Awake() 
     {
+        defaultSpeed = movementForce;
         rb = this.GetComponent<Rigidbody>();
         playerActionsAsset = new ThirdPersonActionsAsset();
+        move = playerActionsAsset.PlayerAction.Move;
     }
 
     //Enable or disable the PlayerAction input map
     private void OnEnable() 
     {
         //playerActionsAsset.PlayerAction.Jump.started += Dojump;
+        playerActionsAsset.PlayerAction.Run.started += Run;
         move = playerActionsAsset.PlayerAction.Move;
         playerActionsAsset.PlayerAction.Enable();
     }
     private void OnDisable() 
     {
         //playerActionsAsset.PlayerAction.Jump.started -= Dojump;
+        playerActionsAsset.PlayerAction.Run.started += Run;
         playerActionsAsset.PlayerAction.Disable();
     }
 
-    private void FixedUpdate() 
+    private void Update()
     {
         //add velocity to the rigidbody
         forceDirection += move.ReadValue<Vector2>().x * GetCameraRight(playerCamera) * movementForce;
         forceDirection += move.ReadValue<Vector2>().y * GetCameraForward(playerCamera) * movementForce;
 
+        animator.SetFloat("Move", rb.velocity.magnitude);
+        Debug.Log(rb.velocity.magnitude);
+    }
+
+    private void FixedUpdate() 
+    {
         rb.AddForce(forceDirection, ForceMode.Impulse);
         forceDirection = Vector3.zero;
-
-        WalkAnim();
 
         //make the player fall faster
         if(rb.velocity.y < 0f)
@@ -77,11 +90,6 @@ public class ThirdPersonController : MonoBehaviour
 
         LookAt();
     }
-
-    private void WalkAnim()
-    {
-    }
-
 
     //make the player always look in the opposite direction of the camera
     private void LookAt()
@@ -122,6 +130,19 @@ public class ThirdPersonController : MonoBehaviour
             forceDirection += Vector3.up * jumpForce; 
         }
         Debug.Log(IsGrounded());
+    }
+    private void Run(InputAction.CallbackContext context)
+    {
+        if (!isRunning)
+        {
+            isRunning = true;
+            movementForce = runSpeed;
+        }
+        else
+        {
+            isRunning = false;
+            movementForce = defaultSpeed;
+        }
     }
 
     //check if the player is on the ground, the float value in the "if" method depends of the size of the object
