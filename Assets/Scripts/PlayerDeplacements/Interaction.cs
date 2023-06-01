@@ -83,6 +83,14 @@ public class Interaction : MonoBehaviour
 
     }
 
+    public void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "Respawn")
+        {
+            this.gameObject.transform.position = other.transform.GetChild(0).position;
+        }
+    }
+
     public void OnTriggerStay(Collider other)
     {
         if (other.gameObject.tag == "PollTrigger")

@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
 using System;
-using UnityEditor.U2D;
+//using UnityEditor.U2D;
 
 public class TwitchPollUI : MonoBehaviour
 {
