@@ -23,6 +23,9 @@ public class ThirdPersonController : MonoBehaviour
     private float fallSpeed = 5f;
     private Vector3 forceDirection = Vector3.zero;
 
+    [Header("Animator reference")]
+    //public Animator animator;
+
     // camera fields
     [Header("Cinemachine Camera Reference")]
     [SerializeField]
@@ -56,6 +59,8 @@ public class ThirdPersonController : MonoBehaviour
         rb.AddForce(forceDirection, ForceMode.Impulse);
         forceDirection = Vector3.zero;
 
+        WalkAnim();
+
         //make the player fall faster
         if(rb.velocity.y < 0f)
         {
@@ -72,6 +77,11 @@ public class ThirdPersonController : MonoBehaviour
 
         LookAt();
     }
+
+    private void WalkAnim()
+    {
+    }
+
 
     //make the player always look in the opposite direction of the camera
     private void LookAt()
