@@ -4,17 +4,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.Events;
 
 public class Interaction : MonoBehaviour
 {
-    //input field
+    public UnityEvent<bool> OnInteractAction;
     private ThirdPersonActionsAsset playerActionsAsset;
 
     public float interactionMaxDistance;
     public LayerMask layerMask;
     public bool inTrigger;
     public int pollAnswer;
-    public RaycastHit objectHit;
     public Text interactUI;
 
     public Collider[] hitColliders;
@@ -57,19 +57,20 @@ public class Interaction : MonoBehaviour
         {
             if (hitColliders[0].transform.tag == "PollTrigger")
             {
+                
                 interactUI.enabled = true;
-                interactUI.text = "Interagir avec:" + "\n" +
-                                  "terminal de controle" + "\n" +
-                                  "(permet par vote chat de faire bouger la plateforme par commande)" + "\n" +
-                                  "[!Code *inserer code*]";
+                interactUI.text = " 'E' pour Interagir avec:" + "\n" +
+                                  "Terminal de Controle" + "\n" +
+                                  "- Tourne le pont via Strawpoll" + "\n" +
+                                  "!Code *Mettre code* | pour voter";
             }
 
             if (hitColliders[0].transform.tag == "Torch")
             {
                 interactUI.enabled = true;
-                interactUI.text = "Interagir avec:" + "\n" +
-                                  "torche" + "\n" +
-                                  "(permet d'allumer la torche)" + "\n" +
+                interactUI.text = " 'E' pour Interagir avec:" + "\n" +
+                                  "Torche" + "\n" +
+                                  "- Allume la torche -" + "\n" +
                                   "(allume les torches dans le bon ordre";
             }
         }
@@ -82,17 +83,14 @@ public class Interaction : MonoBehaviour
 
         if (hitColliders[0].transform.tag == "PollTrigger")
         {
-            if (inTrigger)
-            {
-                pollAnswer = int.Parse(objectHit.transform.name);
-                this.gameObject.tag = "PollTrigger";
-            }
+            OnInteractAction?.Invoke(true);
+            pollAnswer = int.Parse(hitColliders[0].transform.name);
         }
 
         if (hitColliders[0].transform.tag == "Torch")
         {
-            objectHit.transform.GetChild(0).gameObject.SetActive(true);
-            objectHit.transform.GetChild(1).gameObject.SetActive(true);
+            hitColliders[0].transform.GetChild(0).gameObject.SetActive(true);
+            hitColliders[0].transform.GetChild(1).gameObject.SetActive(true);
         }
 
     }
@@ -105,24 +103,12 @@ public class Interaction : MonoBehaviour
         }
     }
 
-    public void OnTriggerStay(Collider other)
-    {
-        if (other.gameObject.tag == "PollTrigger")
-        {
-            inTrigger = true;
-        }
-    }
-    public void OnTriggerExit(Collider other)
-    {
-        inTrigger = false;
-    }
-
+    /*
     public void OnDrawGizmos()
     {
-        Debug.Log(pos);
-
+        //Debug.Log(pos);
         Gizmos.color = Color.red;
         Gizmos.matrix = Matrix4x4.TRS(this.gameObject.transform.position + pos, rot, sca);
         Gizmos.DrawWireCube(Vector3.zero, sca * 2);
-    }
+    }*/
 }

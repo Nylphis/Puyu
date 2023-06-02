@@ -401,16 +401,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 92456946}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f670470f1b47ee44bcacc776fb6ed55, type: 3}
+  m_Script: {fileID: 11500000, guid: 0208ca0a825f9b14390fa0c6dbbf1b8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  movementForce: 1
-  runSpeed: 2
-  jumpForce: 10
-  maxSpeed: 10
-  fallSpeed: 2
+  movementForce: 3
+  runSpeed: 4
+  jumpForce: 5
+  maxSpeed: 5
+  fallSpeed: 5
   animator: {fileID: 7582062197306756777}
-  blendSpeed: 2
+  blendSpeed: 1
   playerCamera: {fileID: 44966648}
 --- !u!136 &92456950
 CapsuleCollider:
@@ -1312,7 +1312,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 443439559}
-  m_LocalRotation: {x: 0.09853668, y: 0.0043420536, z: -0.00042994798, w: 0.99512386}
+  m_LocalRotation: {x: 0.09853668, y: 0.004342062, z: -0.00042994888, w: 0.99512386}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
