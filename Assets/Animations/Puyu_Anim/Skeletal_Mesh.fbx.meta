@@ -29,7 +29,48 @@ ModelImporter:
     animationPositionError: 0.5
     animationScaleError: 0.5
     animationWrapMode: 0
-    extraExposedTransformPaths: []
+    extraExposedTransformPaths:
+    - GRP_CTRLS
+    - GRP_CTRLS/offset_root
+    - GRP_CTRLS/offset_root/ctrl_root
+    - GRP_JNTS
+    - GRP_JNTS/jnt_root
+    - GRP_JNTS/jnt_root/sk_clavicle_L
+    - GRP_JNTS/jnt_root/sk_clavicle_L/jnt_fk_shoulder_L
+    - GRP_JNTS/jnt_root/sk_clavicle_L/jnt_fk_shoulder_L/jnt_fk_elbow_L
+    - GRP_JNTS/jnt_root/sk_clavicle_L/jnt_fk_shoulder_L/jnt_fk_elbow_L/jnt_fk_hand_L
+    - GRP_JNTS/jnt_root/sk_clavicle_L/jnt_ik_shoulder_L
+    - GRP_JNTS/jnt_root/sk_clavicle_L/jnt_ik_shoulder_L/jnt_ik_elbow_L
+    - GRP_JNTS/jnt_root/sk_clavicle_L/jnt_ik_shoulder_L/jnt_ik_elbow_L/jnt_ik_hand_L
+    - GRP_JNTS/jnt_root/sk_clavicle_L/sk_shoulder_L
+    - GRP_JNTS/jnt_root/sk_clavicle_L/sk_shoulder_L/sk_elbow_L
+    - GRP_JNTS/jnt_root/sk_clavicle_L/sk_shoulder_L/sk_elbow_L/sk_hand_L
+    - GRP_JNTS/jnt_root/sk_clavicle_R
+    - GRP_JNTS/jnt_root/sk_clavicle_R/jnt_fk_shoulder_R
+    - GRP_JNTS/jnt_root/sk_clavicle_R/jnt_fk_shoulder_R/jnt_fk_elbow_R
+    - GRP_JNTS/jnt_root/sk_clavicle_R/jnt_fk_shoulder_R/jnt_fk_elbow_R/jnt_fk_hand_R
+    - GRP_JNTS/jnt_root/sk_clavicle_R/jnt_ik_shoulder_R
+    - GRP_JNTS/jnt_root/sk_clavicle_R/jnt_ik_shoulder_R/jnt_ik_elbow_R
+    - GRP_JNTS/jnt_root/sk_clavicle_R/jnt_ik_shoulder_R/jnt_ik_elbow_R/jnt_ik_hand_R
+    - GRP_JNTS/jnt_root/sk_clavicle_R/sk_shoulder_R
+    - GRP_JNTS/jnt_root/sk_clavicle_R/sk_shoulder_R/sk_elbow_R
+    - GRP_JNTS/jnt_root/sk_clavicle_R/sk_shoulder_R/sk_elbow_R/sk_hand_R
+    - GRP_JNTS/jnt_root/sk_hip_L
+    - GRP_JNTS/jnt_root/sk_hip_L/sk_knee_L
+    - GRP_JNTS/jnt_root/sk_hip_L/sk_knee_L/sk_feet_L
+    - GRP_JNTS/jnt_root/sk_hip_R
+    - GRP_JNTS/jnt_root/sk_hip_R/sk_knee_R
+    - GRP_JNTS/jnt_root/sk_hip_R/sk_knee_R/sk_feet_R
+    - GRP_JNTS/jnt_root/sk_nek
+    - GRP_JNTS/jnt_root/sk_nek/jnt_head
+    - GRP_JNTS/jnt_root/sk_nek/jnt_head/sk_hat_1
+    - GRP_JNTS/jnt_root/sk_nek/jnt_head/sk_hat_1/sk_hat_2
+    - GRP_JNTS/jnt_root/sk_nek/jnt_head/sk_hat_1/sk_hat_2/sk_hat_3
+    - GRP_JNTS/jnt_root/sk_nek/jnt_head/sk_hat_1/sk_hat_2/sk_hat_3/sk_hat_4
+    - GRP_JNTS/jnt_root/sk_nek/jnt_head/sk_hat_1/sk_hat_2/sk_hat_3/sk_hat_4/jnt_hat_5
+    - GRP_JNTS/jnt_root/sk_pelvis
+    - GRP_JNTS/jnt_root/sk_pelvis/sk_spine
+    - GRP_JNTS/jnt_root/sk_pelvis/sk_spine/sk_chest
     extraUserProperties: []
     clipAnimations: []
     isReadable: 0
@@ -54,7 +95,7 @@ ModelImporter:
     bakeAxisConversion: 0
     preserveHierarchy: 0
     skinWeightsMode: 0
-    maxBonesPerVertex: 4
+    maxBonesPerVertex: 10
     minBoneWeight: 0.001
     optimizeBones: 1
     meshOptimizationFlags: -1
