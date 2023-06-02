@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4035035394010747361}
   - component: {fileID: 4024999409814870993}
   - component: {fileID: 1477633937776400713}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_Light
   m_TagString: Torch
   m_Icon: {fileID: 0}

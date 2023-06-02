@@ -141,7 +141,7 @@ public class TwitchPollUI : MonoBehaviour
             case 4:
                 try
                 {
-                    bridge.transform.localRotation = Quaternion.RotateTowards(bridge.transform.localRotation, Quaternion.Euler(0, bridgeRotation, 0), 5);
+                    bridge.transform.rotation = Quaternion.RotateTowards(bridge.transform.rotation, Quaternion.Euler(0, bridgeRotation, 0), 5);
                 }
                 catch (UnassignedReferenceException) { }
 
@@ -249,7 +249,7 @@ public class TwitchPollUI : MonoBehaviour
 
 
             bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
-            bridgeRotation = bridge.transform.localRotation.y * 127 - 90;
+            bridgeRotation = bridge.transform.rotation.y * 127 - 90;
 
             winnersTimeOnUI = winnersBaseTimeOnUI + (10 + winnersUsernames.Count) / (winnersUsernames.Count * 2 + 1);
         }
