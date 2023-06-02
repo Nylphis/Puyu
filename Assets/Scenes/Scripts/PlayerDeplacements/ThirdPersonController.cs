@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEditor.Animations;
 using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -24,12 +26,16 @@ public class ThirdPersonController : MonoBehaviour
     private float maxSpeed = 5f;
     [SerializeField]
     private float fallSpeed = 5f;
+
     private float defaultSpeed;
     private Vector3 forceDirection = Vector3.zero;
     private bool isRunning = false;
 
     [Header("Animator reference")]
     public Animator animator;
+    [Range(0f, 10f)]
+    public float  blendSpeed = 1f;
+    private float blendThreshold;
 
     // camera fields
     [Header("Cinemachine Camera Reference")]
@@ -38,6 +44,7 @@ public class ThirdPersonController : MonoBehaviour
 
     private void Awake() 
     {
+        Cursor.lockState = CursorLockMode.Locked;
         defaultSpeed = movementForce;
         rb = this.GetComponent<Rigidbody>();
         playerActionsAsset = new ThirdPersonActionsAsset();
@@ -65,8 +72,7 @@ public class ThirdPersonController : MonoBehaviour
         forceDirection += move.ReadValue<Vector2>().x * GetCameraRight(playerCamera) * movementForce;
         forceDirection += move.ReadValue<Vector2>().y * GetCameraForward(playerCamera) * movementForce;
 
-        animator.SetFloat("Move", rb.velocity.magnitude);
-        Debug.Log(rb.velocity.magnitude);
+        AnimMoveTransition();
     }
 
     private void FixedUpdate() 
@@ -86,6 +92,13 @@ public class ThirdPersonController : MonoBehaviour
         if(horizontalVelocity.sqrMagnitude > maxSpeed * maxSpeed)
         {
             rb.velocity = horizontalVelocity.normalized * maxSpeed + Vector3.up * rb.velocity.y;
+        }
+
+        //disable run if the player is not moving
+        if (rb.velocity.magnitude <= 0.5f)
+        {
+            isRunning = false;
+            movementForce = defaultSpeed;
         }
 
         LookAt();
@@ -114,7 +127,6 @@ public class ThirdPersonController : MonoBehaviour
         right.y = 0;
         return right.normalized;
     }
-
     private Vector3 GetCameraForward(Camera playerCamera)
     {
         Vector3 forward = playerCamera.transform.forward;
@@ -131,6 +143,8 @@ public class ThirdPersonController : MonoBehaviour
         }
         Debug.Log(IsGrounded());
     }
+
+    //run if the player press on a specified key
     private void Run(InputAction.CallbackContext context)
     {
         if (!isRunning)
@@ -153,5 +167,25 @@ public class ThirdPersonController : MonoBehaviour
         return true;
         else
         return false;
+    }
+
+    //change the blend and blend speed between the animations of : idle, walk and run
+    private void AnimMoveTransition()
+    {
+        if(rb.velocity.magnitude >= 1f)
+        {
+            blendThreshold = Mathf.Lerp(blendThreshold, 0.5f, Time.deltaTime * blendSpeed);
+
+            if (isRunning)
+            {
+                blendThreshold = Mathf.Lerp(blendThreshold, 1.5f, Time.deltaTime * blendSpeed);
+            }
+        }
+        else
+        {
+            blendThreshold = Mathf.Lerp(blendThreshold, 0f, Time.deltaTime * blendSpeed);
+        }
+
+        animator.SetFloat("Blend", blendThreshold);
     }
 }
