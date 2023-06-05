@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
+using UnityEngine.ProBuilder.Shapes;
 
 public class Interaction : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class Interaction : MonoBehaviour
 
     public float rangeInteractionModifier;
 
+    public GameObject dddd;
     private void Awake()
     {
         playerActionsAsset = new ThirdPersonActionsAsset();
@@ -103,12 +105,11 @@ public class Interaction : MonoBehaviour
         }
     }
 
-    /*
+    
     public void OnDrawGizmos()
     {
-        //Debug.Log(pos);
         Gizmos.color = Color.red;
         Gizmos.matrix = Matrix4x4.TRS(this.gameObject.transform.position + pos, rot, sca);
         Gizmos.DrawWireCube(Vector3.zero, sca * 2);
-    }*/
+    }
 }

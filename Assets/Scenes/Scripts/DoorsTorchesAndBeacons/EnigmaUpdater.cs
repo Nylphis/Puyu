@@ -5,15 +5,22 @@ using UnityEngine.Events;
 
 public class EnigmaUpdater : MonoBehaviour
 {
-    public UnityEvent<GameObject, List<GameObject>, List<int>, GameObject> nextEnigmaHasTriggered;
+    public UnityEvent<List<GameObject>, List<GameObject>, List<int>, List<int>> nextEnigmaHasTriggered;
+
+    public List<GameObject> enigmaTriggerAndStairs;
+
     public void OnTriggerEnter(Collider other)
     {
         if (other.tag == "EnigmaBox")
         {
-            nextEnigmaHasTriggered?.Invoke(other.gameObject, 
+            enigmaTriggerAndStairs.Clear();
+            enigmaTriggerAndStairs.Add(other.gameObject);
+            enigmaTriggerAndStairs.Add(other.gameObject.GetComponent<EnigmaScript>().door);
+
+            nextEnigmaHasTriggered?.Invoke( enigmaTriggerAndStairs, 
                                            other.gameObject.GetComponent<EnigmaScript>().torches, 
-                                           other.gameObject.GetComponent<EnigmaScript>().rightOrder, 
-                                           other.gameObject.GetComponent<EnigmaScript>().door);
+                                           other.gameObject.GetComponent<EnigmaScript>().symbols,
+                                           other.gameObject.GetComponent<EnigmaScript>().rightOrder);
         }
     }
 }
