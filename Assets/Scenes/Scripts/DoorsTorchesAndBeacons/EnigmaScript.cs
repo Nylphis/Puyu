@@ -6,11 +6,13 @@ public class EnigmaScript : MonoBehaviour
 {
 
     public List<GameObject> torches = new List<GameObject>();
+    public List<int> symbols = new List<int>();
+
     public List<int> order = new List<int>();
     public List<int> rightOrder = new List<int>();
 
     public List<GameObject> enigmasAlreadyTriggered = new List<GameObject>();
-
+    public List<GameObject> activatedTorches = new List<GameObject>();
     public GameObject door;
 
     public int activationOrder;
@@ -33,19 +35,20 @@ public class EnigmaScript : MonoBehaviour
             order[i] = 0;
         }
 
-        activationOrder = 1;
+        activationOrder = 0;
     }
 
-    public void nextEnigmaHasTriggered(GameObject enigmaTrigger, List<GameObject> newTorches, List<int> newOrder, GameObject endDoor)
+    public void nextEnigmaHasTriggered(List<GameObject> enigmaTrigger, List<GameObject> newTorches, List<int> newSymbols, List<int> newOrder)
     {
-        if (!enigmasAlreadyTriggered.Contains(enigmaTrigger) && rightOrderCheck == torches.Count)
+        if (!enigmasAlreadyTriggered.Contains(enigmaTrigger[0]) && rightOrderCheck == torches.Count)
         {
-            enigmasAlreadyTriggered.Add(enigmaTrigger);
+            enigmasAlreadyTriggered.Add(enigmaTrigger[0]);
             torches = newTorches;
+            symbols= newSymbols;
             rightOrder = newOrder;
-            door = endDoor;
+            door = enigmaTrigger[1];
 
-            this.gameObject.GetComponent<DoorSystem>().movingDoor = endDoor;
+            this.gameObject.GetComponent<DoorSystem>().movingDoor = enigmaTrigger[1];
             this.gameObject.GetComponent<DoorSystem>().enabled = true;
             this.gameObject.GetComponent<DoorSystem>().Initialize();
 
@@ -57,14 +60,15 @@ public class EnigmaScript : MonoBehaviour
     {
         for (int i = 0; i < torches.Count; i++)
         {
-            if (torches[i].transform.GetChild(0).gameObject.activeInHierarchy && order[i] == 0)
+            if (torches[i].transform.GetChild(0).gameObject.activeInHierarchy && !activatedTorches.Contains(torches[i]))
             {
-                order[i] = activationOrder;
+                order[activationOrder] = symbols[i];
                 activationOrder++;
+                activatedTorches.Add(torches[i]);
             }
         }
 
-        if (activationOrder > torches.Count)
+        if (activationOrder == torches.Count)
         {
             activationOrder = 0;
             for (int j = 0; j < torches.Count; j++)

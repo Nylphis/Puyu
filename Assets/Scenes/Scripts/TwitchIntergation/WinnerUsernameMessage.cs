@@ -16,6 +16,8 @@ public class WinnerUsernameMessage : MonoBehaviour
         rectPos = GetComponent<RectTransform>();
         originalPosition = rectPos.localPosition.y - maxHeight;
         rectPos.localPosition = new Vector3(rectPos.localPosition.x, originalPosition, rectPos.localPosition.z);
+        this.transform.GetComponent<Text>().color = new Color(1, 1, 1, 0);
+        this.transform.GetComponent<Text>().enabled = true;
     }
 
     void Update()

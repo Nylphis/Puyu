@@ -18,6 +18,7 @@ public class DialogueUpdateSystem : MonoBehaviour
     public CanvasGroup imageSymbol;
 
     public Text inputText;
+    public Text blinkingBar;
 
     public bool isDialogueUp;
     public bool isDialogueTriggered;
@@ -31,7 +32,8 @@ public class DialogueUpdateSystem : MonoBehaviour
     public List<string> inputsSaved = new List<string>();
 
     public float alpha;
-
+    public float speedMultiplier;
+    public float blink;
     public void Awake()
     {
         player = GameObject.FindWithTag("Player").gameObject;
@@ -40,6 +42,7 @@ public class DialogueUpdateSystem : MonoBehaviour
         fluidTextComponent = this.transform.GetChild(2).GetComponent<Text>();
         imageSymbol = this.transform.GetChild(3).GetComponent<CanvasGroup>();
         inputText = this.transform.GetChild(4).GetComponent<Text>();
+        blinkingBar = this.transform.GetChild(5).GetComponent<Text>();
     }
 
     public void Start()
@@ -62,6 +65,8 @@ public class DialogueUpdateSystem : MonoBehaviour
         inputText.color = new Color(inputText.color.r, inputText.color.g, inputText.color.b, 1);
         textTime = baseTextTime;
         alpha = 1;
+        blinkingBar.enabled = false;
+        blink = 0;
     }
 
     public void DialogueHasTriggered(GameObject dialogueObj, string textContained, bool needEntry)
@@ -103,12 +108,12 @@ public class DialogueUpdateSystem : MonoBehaviour
         {
             if (imageComponent.color.a <= alpha)
             {
-                imageComponent.color += new Color(0, 0, 0, 0.5f * Time.deltaTime);
+                imageComponent.color += new Color(0, 0, 0, 0.5f * Time.deltaTime * speedMultiplier);
             }
 
             if (imageComponent.color.a >= alpha && textComponent.color.a <= 1)
             {
-                textComponent.color += new Color(0, 0, 0, 2 * Time.deltaTime);
+                textComponent.color += new Color(0, 0, 0, 2 * Time.deltaTime * speedMultiplier);
             }
 
             if (textComponent.color.a >= 1)
@@ -138,11 +143,22 @@ public class DialogueUpdateSystem : MonoBehaviour
             {
                 if (i >= textToBeDisplayed[1].Length)
                 {
-                    imageSymbol.alpha += 0.5f * Time.deltaTime;
+                    imageSymbol.alpha += 0.5f * Time.deltaTime * speedMultiplier;
                 }
 
                 if (imageSymbol.alpha >= 1)
                 {
+                    blinkingBar.enabled = false;
+
+                    if (inputText.text.Length < 1)
+                    {
+                        blinkingBar.enabled = true;
+                        blink += Time.deltaTime;
+                        if (blink >= 1) { blink = 0; }
+                        blinkingBar.color = new Color(blink, blink, blink, 1);
+                    }
+
+
                     if (Input.inputString != null)
                     {
                         foreach (char c in Input.inputString)
@@ -196,17 +212,17 @@ public class DialogueUpdateSystem : MonoBehaviour
             }
 
 
-            textComponent.color -= new Color(0, 0, 0, (10 / (textComponent.text.Length + fluidTextComponent.text.Length + 5)) * Time.deltaTime);
+            textComponent.color -= new Color(0, 0, 0, (10 / (textComponent.text.Length + fluidTextComponent.text.Length + 5)) * Time.deltaTime * speedMultiplier);
 
             if (textComponent.color.a <= 0.75f)
             {
-                imageComponent.color -= new Color(0, 0, 0, 2f * Time.deltaTime);
+                imageComponent.color -= new Color(0, 0, 0, 2f * Time.deltaTime * speedMultiplier);
             }
 
             if(imageComponent.color.a <= 0)
             {
                 imageSymbol.alpha -= 0.25f * Time.deltaTime;
-                inputText.color -= new Color(0, 0, 0, 0.25f * Time.deltaTime);
+                inputText.color -= new Color(0, 0, 0, 0.25f * Time.deltaTime * speedMultiplier);
             }
 
             if(imageComponent.color.a <= 0 && imageSymbol.alpha <= 0)

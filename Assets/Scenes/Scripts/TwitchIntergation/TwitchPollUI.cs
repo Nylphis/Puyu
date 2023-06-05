@@ -15,17 +15,20 @@ public class TwitchPollUI : MonoBehaviour
     public GameObject player;
     public CanvasGroup UI;
 
+    public RectTransform backgroundImage;
+    public Vector3 baseImagePosition;
     public GameObject ChatMessageUI;
     public GameObject TextUI;
     public GameObject ChatTextMessageUI;
 
-    public GameObject pollSticker;
-    public GameObject pollTimerUI;
-    public GameObject pollTimerNeedleUI;
+    public Image pollSticker;
+    public Image pollTimerUI;
+    public Image pollTimerNeedleUI;
 
-    public GameObject winnerPrompt;
-    public GameObject UsernameTextUI;
-    public GameObject winnersUsernameUI;
+    public Text winnerPrompt;
+    public Text winnerPrompt2;
+    public Text UsernameTextUI;
+    public Text winnersUsernameUI;
 
     public GameObject bridge;
 
@@ -54,11 +57,14 @@ public class TwitchPollUI : MonoBehaviour
     float alpha;
     float intensity;
 
+    bool triggered;
+
     public List<string> winnersUsernames = new List<string>();
 
     public void Start()
     {
         pollTimerSpeed = 360 / pollBaseTime;
+        baseImagePosition = backgroundImage.anchoredPosition3D;
         InitializePoll();
     }
 
@@ -72,15 +78,22 @@ public class TwitchPollUI : MonoBehaviour
         pollIsUp = true;
         pollTimerIsUp = true;
         winnersTimeOnUI = winnersBaseTimeOnUI;
-        winnerPrompt.SetActive(false);
+        winnerPrompt.enabled = false;
+        winnerPrompt2.enabled = false;
+        backgroundImage.anchoredPosition3D = baseImagePosition;
         i = 0;
         j = 0;
         w = 0;
     }
 
+    public void OnInteractAction(bool isTriggered)
+    {
+        triggered = isTriggered;
+    }
+
     public void OnChatPollMessage(string pChatter, string pMessage)
     {
-        if (player.tag == "PollTrigger" && !pollTimerIsUp && pMessage.Contains("!Code"))
+        if (triggered && !pollTimerIsUp && pMessage.Contains("!Code"))
         {
             ChatTextMessageUI = Instantiate(TextUI, ChatMessageUI.transform);
             ChatTextMessageUI.transform.GetComponent<Text>().text = pChatter.Substring(0, pChatter.Length - 1) + " : " + pMessage;
@@ -92,8 +105,9 @@ public class TwitchPollUI : MonoBehaviour
         switch (state)
         {
             case 0:
-                if (player.tag == "PollTrigger")
+                if (triggered)
                 {
+                    InitializePoll();
                     state++;
                 }
                 break;
@@ -112,9 +126,11 @@ public class TwitchPollUI : MonoBehaviour
             case 2:
                 PollSticker();
                 UI.alpha += 0.1f * Time.deltaTime;
+                backgroundImage.anchoredPosition3D += Vector3.forward * Time.deltaTime * 5;
 
-                if (UI.alpha >= 1f)
+                if (UI.alpha >= 1f && backgroundImage.anchoredPosition3D.z >= 20)
                 {
+                    backgroundImage.anchoredPosition3D -= Vector3.right * 1000;
                     state++;
                     pollTimerIsUp = false;
                 }
@@ -159,6 +175,11 @@ public class TwitchPollUI : MonoBehaviour
 
                 }
 
+                if (!chatWon)
+                {
+                    winnersTimeOnUI -= Time.deltaTime;
+                }
+
                 if (winnersTimeOnUI <= 0)
                 {
                     state++;
@@ -176,6 +197,8 @@ public class TwitchPollUI : MonoBehaviour
                 break;
 
             case 6:
+                state = 0;
+                triggered = false;
                 InitializePoll();
                 break;
 
@@ -187,23 +210,21 @@ public class TwitchPollUI : MonoBehaviour
 
     public void PollSticker()
     {
-        pollSticker.SetActive(true);
-
         if(alpha < 1) 
         {
             alpha += 0.15f * Time.deltaTime;
 
             baseColor = new Color(alpha + 127f / 255f, alpha + 127f / 255f, alpha + 127f / 255f, alpha);
-            pollSticker.GetComponent<Image>().color = baseColor;
+            pollSticker.color = baseColor;
 
-            pollSticker.GetComponent<Image>().material.SetColor("_EmissionColor", baseColor * intensity);
+            pollSticker.material.SetColor("_EmissionColor", baseColor * intensity);
         }
 
         if (alpha > 0.5f && intensity < 5)
         {
             intensity += 0.25f * Time.deltaTime;
 
-            pollSticker.GetComponent<Image>().material.SetColor("_EmissionColor", baseColor * intensity);
+            pollSticker.material.SetColor("_EmissionColor", baseColor * intensity);
         }
     }
 
@@ -215,7 +236,7 @@ public class TwitchPollUI : MonoBehaviour
 
         if (pollTimer <= pollBaseTime / 4)
         {
-            pollTimerUI.GetComponent<Image>().color = new Color(1, 1f - pollTimer/ (pollBaseTime / 4f), 1f - pollTimer / (pollBaseTime / 4f));
+            pollTimerUI.color = new Color(1, 1f - pollTimer/ (pollBaseTime / 4f), 1f - pollTimer / (pollBaseTime / 4f));
         }
 
         if(pollTimer < 0)
@@ -226,26 +247,24 @@ public class TwitchPollUI : MonoBehaviour
 
     public void HasChatWon(bool hasWon, List<string> namesOfWinners, int codeWinner, float percentageOfVotes)
     {
-        player.tag = "Player";
-        pollIsUp = true;
-        winnerPrompt.SetActive(true);
+        winnerPrompt.enabled = true;
+        winnerPrompt2.enabled = true;
 
         winnersUsernames = namesOfWinners;
         chatWon = hasWon;
 
         if (!hasWon)
         {
-            winnerPrompt.GetComponent<Text>().text = (int)percentageOfVotes + "% du chat ont voté pour le !Code :" + codeWinner + "\n"
+            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont vote pour le !Code :" + codeWinner + "\n"
                                                         + "Malheureusement, vous n'avez pas reussi a trouver la solution" + "\n"
                                                         + "Essayer encore une fois!";
-            winnersTimeOnUI = winnersBaseTimeOnUI;
         }
 
         if (hasWon)
         {
-            winnerPrompt.GetComponent<Text>().text = (int)percentageOfVotes + "% du chat ont voté pour le !Code :" + codeWinner + "\n"
+            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont vote pour le !Code :" + codeWinner + "\n"
                                                         + "Bravo, vous avez reussi a trouver la solution!" + "\n"
-                                                        + "Voici les " + namesOfWinners.Count + " gangnants qui ont voté pour la bonne solution" + "\n";
+                                                        + "Voici les " + namesOfWinners.Count + " gangnants qui ont vote pour la bonne solution" + "\n";
 
 
             bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
@@ -253,19 +272,23 @@ public class TwitchPollUI : MonoBehaviour
 
             winnersTimeOnUI = winnersBaseTimeOnUI + (10 + winnersUsernames.Count) / (winnersUsernames.Count * 2 + 1);
         }
+
+        winnerPrompt2.text = winnerPrompt.text;
+
     }
 
     public void WinnersUsernameScrolling()
     {
         winnersUsernameUI = Instantiate(UsernameTextUI, winnerPrompt.transform);
-        winnersUsernameUI.GetComponent<Text>().text = winnersUsernames[i].Substring(0, winnersUsernames[i].Length - 1) + " [n°" + (i + 1) + "]";
+        winnersUsernameUI.enabled = false;
+        winnersUsernameUI.text = winnersUsernames[i].Substring(0, winnersUsernames[i].Length - 1) + " [n°" + (i + 1) + "]";
         winnersUsernameUI.GetComponent<WinnerUsernameMessage>().speed = winnersUsernames.Count + 10;
         if (i < 7)
         {
             j = 6 - i;
         }
 
-        winnersUsernameUI.GetComponent<Text>().fontSize = 12 + j;
+        winnersUsernameUI.fontSize = 12 + j;
 
         i++;
     }
