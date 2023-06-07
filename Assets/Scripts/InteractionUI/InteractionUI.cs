@@ -1,15 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Rendering;
 using UnityEngine;
+using UnityEngine.InputSystem.iOS;
 
 public class InteractionUI : MonoBehaviour
 {
     [Header("Targeted GameObject")]
     [SerializeField] private Transform target;
     [Header("Detection Parameters")]
-    [SerializeField] private float radius;
-    [SerializeField] private LayerMask playerLayer;
     [SerializeField] private GameObject interactionText;
+    [SerializeField] private Animator animator;
 
     private void Update()
     {
@@ -17,19 +18,22 @@ public class InteractionUI : MonoBehaviour
 
         Vector3 targetPosition = new Vector3(target.transform.position.x, target.transform.position.y, target.transform.position.z);
         transform.LookAt(targetPosition);
-
-
-        /*
-        //detect the player and set active the ui
-        
-        RaycastHit hit;
-
-        var hitCollider = Physics.OverlapSphere(transform.position, radius, playerLayer);*/
     }
 
-    private void OnDrawGizmos()
+    //detect the player and set active the ui
+    private void OnTriggerEnter(Collider other)
     {
-        Gizmos.color = Color.red;
-        Gizmos.DrawSphere(transform.position, radius);
+        if(other.gameObject.tag == "Player")
+        {
+            animator.SetTrigger("Appear");
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.tag == "Player")
+        {
+            animator.SetTrigger("Disappear");
+        }
     }
 }
