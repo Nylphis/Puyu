@@ -12,6 +12,7 @@ public class InteractionUI : MonoBehaviour
     [SerializeField] private GameObject interactionText;
     [SerializeField] private Animator animator;
 
+
     private void Update()
     {
         //rotate the gameobject by the target rotation
@@ -25,6 +26,9 @@ public class InteractionUI : MonoBehaviour
     {
         if(other.gameObject.tag == "Player")
         {
+            transform.GetChild(0).gameObject.SetActive(true);
+
+            print("ENTER");
             animator.SetTrigger("Appear");
         }
     }
@@ -33,6 +37,7 @@ public class InteractionUI : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
+            print("EXIT");
             animator.SetTrigger("Disappear");
         }
     }
