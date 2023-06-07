@@ -10,6 +10,9 @@ using UnityEngine.ProBuilder.Shapes;
 public class Interaction : MonoBehaviour
 {
     public UnityEvent<bool> OnInteractAction;
+
+    public UnityEvent<GameObject> CanInteractUI;
+
     private ThirdPersonActionsAsset playerActionsAsset;
 
     public float interactionMaxDistance;
@@ -31,7 +34,6 @@ public class Interaction : MonoBehaviour
     private void Awake()
     {
         playerActionsAsset = new ThirdPersonActionsAsset();
-        sca = new Vector3(2, 1, 2);
         rb = this.gameObject.GetComponent<Rigidbody>();
     }
 
@@ -61,21 +63,18 @@ public class Interaction : MonoBehaviour
         {
             if (hitColliders[0].transform.tag == "PollTrigger")
             {
-                
+                CanInteractUI?.Invoke(hitColliders[0].gameObject);
                 interactUI.enabled = true;
-                interactUI.text = " 'E' pour Interagir avec:" + "\n" +
-                                  "Terminal de Controle" + "\n" +
-                                  "- Tourne le pont via Strawpoll" + "\n" +
-                                  "!Code *Mettre code* | pour voter";
+                interactUI.text = "Permet de tourner la plateforme pour acceder a la torche" + "\n" +
+                                  "Active un strawpoll, le chat doit voter le bon code a la majorite";
             }
 
             if (hitColliders[0].transform.tag == "Torch" && !hitColliders[0].transform.GetChild(0).gameObject.activeInHierarchy)
             {
+                CanInteractUI?.Invoke(hitColliders[0].gameObject);
                 interactUI.enabled = true;
-                interactUI.text = " 'E' pour Interagir avec:" + "\n" +
-                                  "Torche" + "\n" +
-                                  "- Allume la torche -" + "\n" +
-                                  "(allume les torches dans le bon ordre";
+                interactUI.text = "Permet d'allumer la torche" + "\n" +
+                                  "Les torches ont un ordre d'activation pour resoudre l'enigme";
             }
         }
     }

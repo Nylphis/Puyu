@@ -208,7 +208,7 @@ public class TwitchPollSystem : MonoBehaviour
             catch (ArgumentOutOfRangeException) 
             {
                 namePodium.Add("");
-                HasChatWon?.Invoke(false, namePodium, 0, 0);
+                HasChatWon?.Invoke(false, namePodium, -1, -1);
             }
         }
     }
