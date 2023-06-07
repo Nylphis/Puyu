@@ -217,7 +217,6 @@ public class TwitchPollUI : MonoBehaviour
                 break;
 
             case 6:
-                bridge.transform.parent.tag = "Untagged";
                 state = 0;
                 triggered = false;
                 InitializePoll();
@@ -284,6 +283,7 @@ public class TwitchPollUI : MonoBehaviour
                                                         + "Bravo, vous avez reussi a trouver la solution!" + "\n"
                                                         + "Voici les " + namesOfWinners.Count + " gangnants qui ont vote pour la bonne solution" + "\n";
 
+            bridge.transform.parent.tag = "Untagged";
             winnersTimeOnUI = winnersBaseTimeOnUI + (10 + winnersUsernames.Count) / (winnersUsernames.Count * 2 + 1);
         }
     }
