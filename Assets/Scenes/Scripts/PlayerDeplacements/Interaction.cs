@@ -23,6 +23,7 @@ public class Interaction : MonoBehaviour
     public Quaternion rot;
     public Vector3 sca;
     public float rotato;
+    public Rigidbody rb;
 
     public float rangeInteractionModifier;
 
@@ -31,6 +32,7 @@ public class Interaction : MonoBehaviour
     {
         playerActionsAsset = new ThirdPersonActionsAsset();
         sca = new Vector3(2, 1, 2);
+        rb = this.gameObject.GetComponent<Rigidbody>();
     }
 
     private void OnEnable()
@@ -67,7 +69,7 @@ public class Interaction : MonoBehaviour
                                   "!Code *Mettre code* | pour voter";
             }
 
-            if (hitColliders[0].transform.tag == "Torch")
+            if (hitColliders[0].transform.tag == "Torch" && !hitColliders[0].transform.GetChild(0).gameObject.activeInHierarchy)
             {
                 interactUI.enabled = true;
                 interactUI.text = " 'E' pour Interagir avec:" + "\n" +
@@ -97,15 +99,14 @@ public class Interaction : MonoBehaviour
 
     }
 
-    public void OnCollisionEnter(Collision collision)
+    public void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.tag == "Respawn")
+        if (other.gameObject.tag == "Respawn" && rb.velocity.y < -11f)
         {
-            this.gameObject.transform.position = collision.transform.GetChild(0).position;
+            this.gameObject.transform.position = other.transform.GetChild(0).position;
         }
     }
 
-    
     public void OnDrawGizmos()
     {
         Gizmos.color = Color.red;

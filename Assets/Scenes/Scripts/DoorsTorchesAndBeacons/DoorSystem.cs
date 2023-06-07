@@ -7,11 +7,15 @@ public class DoorSystem : MonoBehaviour
 {
     public GameObject movingDoor;
 
-    private Vector3 originalPosition;
+    public Vector3 originalPosition;
     public Vector3 targetPosition;
 
-    private Vector3 originalRotation;
+    public Vector3 finalPosition;
+
+    public Vector3 originalRotation;
     public Vector3 targetRotation;
+
+    public Vector3 finalRotation;
 
     public bool activate;
     public float speed;
@@ -19,11 +23,13 @@ public class DoorSystem : MonoBehaviour
 
     public void Initialize()
     {
-        originalPosition = movingDoor.transform.position;
-        targetPosition += originalPosition;
+        originalPosition = movingDoor.transform.localPosition;
 
-        originalRotation = new Vector3(movingDoor.transform.rotation.eulerAngles.x, movingDoor.transform.rotation.eulerAngles.y, movingDoor.transform.rotation.eulerAngles.z);
-        targetRotation += originalRotation;
+        finalPosition = originalPosition + targetPosition;
+
+        originalRotation = new Vector3(movingDoor.transform.localRotation.eulerAngles.x, movingDoor.transform.localRotation.eulerAngles.y, movingDoor.transform.localRotation.eulerAngles.z);
+
+        finalRotation = originalRotation + targetRotation;
 
         activate = false;
     }
@@ -31,16 +37,27 @@ public class DoorSystem : MonoBehaviour
 
     void Update()
     {
-        if (activate == true && movingDoor.transform.position != targetPosition)
+
+        if(Input.GetKeyDown(KeyCode.X))
         {
-            movingDoor.transform.position = Vector3.RotateTowards(movingDoor.transform.position, targetPosition, speed * 0.001f, maxDelta);
-            movingDoor.transform.rotation = Quaternion.RotateTowards(movingDoor.transform.rotation, Quaternion.Euler(targetRotation), maxDelta);
+            activate = true;
+        }
+
+        if (Input.GetKeyDown(KeyCode.V))
+        {
+            activate = false;
+        }
+
+        if (activate == true && movingDoor.transform.localPosition != targetPosition)
+        {
+            movingDoor.transform.localPosition = Vector3.MoveTowards(movingDoor.transform.localPosition, finalPosition, speed * maxDelta * Time.deltaTime);
+            movingDoor.transform.localRotation = Quaternion.RotateTowards(movingDoor.transform.localRotation, Quaternion.Euler(finalRotation), maxDelta * Time.deltaTime);
         }
 
         if (activate == false && movingDoor.transform.position != originalPosition)
         {
-            movingDoor.transform.position = Vector3.RotateTowards(movingDoor.transform.position, originalPosition, speed * 0.001f, maxDelta);
-            movingDoor.transform.rotation = Quaternion.RotateTowards(movingDoor.transform.rotation, Quaternion.Euler(originalRotation), maxDelta);
+            movingDoor.transform.localPosition = Vector3.MoveTowards(movingDoor.transform.localPosition, originalPosition, speed * maxDelta *Time.deltaTime);
+            movingDoor.transform.localRotation = Quaternion.RotateTowards(movingDoor.transform.localRotation, Quaternion.Euler(originalRotation), maxDelta * Time.deltaTime);
         }
     }
 }

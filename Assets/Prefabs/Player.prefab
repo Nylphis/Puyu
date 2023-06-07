@@ -379,7 +379,7 @@ Transform:
   m_GameObject: {fileID: 1230084423385290496}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 8.8, y: -1.36, z: 2.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4337471287085152433}
@@ -448,6 +448,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8e43a6de63a6ad46aaaea6c7f3e1fb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnInteractAction:
+    m_PersistentCalls:
+      m_Calls: []
   interactionMaxDistance: 25
   layerMask:
     serializedVersion: 2
@@ -461,6 +464,7 @@ MonoBehaviour:
   sca: {x: 2, y: 1, z: 2}
   rotato: 0.2202581
   rangeInteractionModifier: 5.5
+  dddd: {fileID: 0}
 --- !u!114 &1864800601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -515,6 +519,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  enigmaTriggerAndStairs: []
 --- !u!1 &1326476651767158461
 GameObject:
   m_ObjectHideFlags: 0
@@ -1386,7 +1391,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6744423807489740893}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.757263, y: -4.38, z: 5.729622}
+  m_LocalPosition: {x: 0, y: -2.15, z: 0}
   m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children:

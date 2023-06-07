@@ -33,8 +33,6 @@ public class TwitchPollSystem : MonoBehaviour
 
     public void Awake()
     {
-        votePlace = new List<int>() {};
-
         for(int i = 0; i < 5; i++)
         {
             votePlacementText.Add(TextPlacement.transform.GetChild(i).GetComponent<Text>());
@@ -54,16 +52,12 @@ public class TwitchPollSystem : MonoBehaviour
         votePlace = new List<int>();
 
         namePodium = new List<string>();
+        numberOfMessagesGotten = 0;
         UIUpdate();
     }
 
     public void OnPollCodeMessage(int voteGotten, string pChatter)
     {
-        if(!isTimerGoing)
-        {
-            OnPollActivation();
-        }
-
         if (isTimerGoing)
         {
             numberOfMessagesGotten++;
@@ -213,12 +207,8 @@ public class TwitchPollSystem : MonoBehaviour
             }
             catch (ArgumentOutOfRangeException) 
             {
-                numberOfMessagesGotten++;
-                voteValue.Add(-1);
-                voteCount.Add(0);
-                votePlace.Add(0);
                 namePodium.Add("");
-                OnPollTimerGoing(false);
+                HasChatWon?.Invoke(false, namePodium, 0, 0);
             }
         }
     }

@@ -104,6 +104,13 @@ public class DialogueUpdateSystem : MonoBehaviour
     public void Update()
     {
 
+        if(Input.GetKeyDown(KeyCode.X))
+        {
+            isDialogueTriggered = false;
+            Initialize();
+            player.GetComponent<ThirdPersonController>().enabled = true;
+        }
+
         if (!isDialogueUp && isDialogueTriggered)
         {
             if (imageComponent.color.a <= alpha)

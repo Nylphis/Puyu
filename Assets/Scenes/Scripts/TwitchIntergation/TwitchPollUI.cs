@@ -26,7 +26,7 @@ public class TwitchPollUI : MonoBehaviour
     public Image pollTimerNeedleUI;
 
     public Text winnerPrompt;
-    public Text winnerPrompt2;
+    public Image promptBackground;
     public Text UsernameTextUI;
     public Text winnersUsernameUI;
 
@@ -58,6 +58,9 @@ public class TwitchPollUI : MonoBehaviour
     float intensity;
 
     bool triggered;
+    bool debugMode;
+
+    public float speed;
 
     public List<string> winnersUsernames = new List<string>();
 
@@ -70,6 +73,7 @@ public class TwitchPollUI : MonoBehaviour
 
     public void InitializePoll()
     {
+        debugMode = false;
         state = 0;
         UI.alpha = 0f;
         alpha = 0f;
@@ -79,11 +83,14 @@ public class TwitchPollUI : MonoBehaviour
         pollTimerIsUp = true;
         winnersTimeOnUI = winnersBaseTimeOnUI;
         winnerPrompt.enabled = false;
-        winnerPrompt2.enabled = false;
+        promptBackground.enabled = false;
         backgroundImage.anchoredPosition3D = baseImagePosition;
         i = 0;
         j = 0;
         w = 0;
+
+        bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
+        bridgeRotation = bridge.transform.rotation.eulerAngles.y - 90;
     }
 
     public void OnInteractAction(bool isTriggered)
@@ -102,6 +109,21 @@ public class TwitchPollUI : MonoBehaviour
 
     public void Update()
     {
+        //--- for debug ---//
+
+        if(Input.GetKeyDown(KeyCode.F) && triggered) debugMode = true;
+
+        if (triggered && debugMode)
+        {
+            bridge.transform.rotation = Quaternion.RotateTowards(bridge.transform.rotation, Quaternion.Euler(0, bridgeRotation, 0), 5);
+            if (bridge.transform.rotation == Quaternion.Euler(0, bridgeRotation, 0))
+            {
+                state = 6;
+                debugMode = false;
+            }
+        }
+
+        //--- for debug ---//
         switch (state)
         {
             case 0:
@@ -125,8 +147,8 @@ public class TwitchPollUI : MonoBehaviour
 
             case 2:
                 PollSticker();
-                UI.alpha += 0.1f * Time.deltaTime;
-                backgroundImage.anchoredPosition3D += Vector3.forward * Time.deltaTime * 5;
+                UI.alpha += 0.2f * Time.deltaTime * speed;
+                backgroundImage.anchoredPosition3D += Vector3.forward * Time.deltaTime * 7.5f * speed;
 
                 if (UI.alpha >= 1f && backgroundImage.anchoredPosition3D.z >= 20)
                 {
@@ -155,11 +177,6 @@ public class TwitchPollUI : MonoBehaviour
                 break;
 
             case 4:
-                try
-                {
-                    bridge.transform.rotation = Quaternion.RotateTowards(bridge.transform.rotation, Quaternion.Euler(0, bridgeRotation, 0), 5);
-                }
-                catch (UnassignedReferenceException) { }
 
                 winnersTimeOnUI -= Time.deltaTime;
                 waitTimeBetweenUsernames -= Time.deltaTime;
@@ -172,7 +189,11 @@ public class TwitchPollUI : MonoBehaviour
                         w++;
                         WinnersUsernameScrolling();
                     }
+                }
 
+                if (chatWon)
+                {
+                    bridge.transform.rotation = Quaternion.RotateTowards(bridge.transform.rotation, Quaternion.Euler(0, bridgeRotation, 0), 5);
                 }
 
                 if (!chatWon)
@@ -184,7 +205,6 @@ public class TwitchPollUI : MonoBehaviour
                 {
                     state++;
                 }
-
                 break;
 
             case 5:
@@ -197,6 +217,7 @@ public class TwitchPollUI : MonoBehaviour
                 break;
 
             case 6:
+                bridge.transform.parent.tag = "Untagged";
                 state = 0;
                 triggered = false;
                 InitializePoll();
@@ -207,12 +228,11 @@ public class TwitchPollUI : MonoBehaviour
         }
     }
 
-
     public void PollSticker()
     {
         if(alpha < 1) 
         {
-            alpha += 0.15f * Time.deltaTime;
+            alpha += 0.15f * Time.deltaTime * speed;
 
             baseColor = new Color(alpha + 127f / 255f, alpha + 127f / 255f, alpha + 127f / 255f, alpha);
             pollSticker.color = baseColor;
@@ -222,7 +242,7 @@ public class TwitchPollUI : MonoBehaviour
 
         if (alpha > 0.5f && intensity < 5)
         {
-            intensity += 0.25f * Time.deltaTime;
+            intensity += 0.25f * Time.deltaTime * speed;
 
             pollSticker.material.SetColor("_EmissionColor", baseColor * intensity);
         }
@@ -231,7 +251,6 @@ public class TwitchPollUI : MonoBehaviour
     public void PollTimerInAction()
     {
         pollTimer -= Time.deltaTime;
-
         pollTimerNeedleUI.transform.localRotation = Quaternion.AngleAxis(pollTimer * pollTimerSpeed, Vector3.forward);
 
         if (pollTimer <= pollBaseTime / 4)
@@ -248,8 +267,7 @@ public class TwitchPollUI : MonoBehaviour
     public void HasChatWon(bool hasWon, List<string> namesOfWinners, int codeWinner, float percentageOfVotes)
     {
         winnerPrompt.enabled = true;
-        winnerPrompt2.enabled = true;
-
+        promptBackground.enabled = true;
         winnersUsernames = namesOfWinners;
         chatWon = hasWon;
 
@@ -266,15 +284,8 @@ public class TwitchPollUI : MonoBehaviour
                                                         + "Bravo, vous avez reussi a trouver la solution!" + "\n"
                                                         + "Voici les " + namesOfWinners.Count + " gangnants qui ont vote pour la bonne solution" + "\n";
 
-
-            bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
-            bridgeRotation = bridge.transform.rotation.y * 127 - 90;
-
             winnersTimeOnUI = winnersBaseTimeOnUI + (10 + winnersUsernames.Count) / (winnersUsernames.Count * 2 + 1);
         }
-
-        winnerPrompt2.text = winnerPrompt.text;
-
     }
 
     public void WinnersUsernameScrolling()
@@ -289,7 +300,6 @@ public class TwitchPollUI : MonoBehaviour
         }
 
         winnersUsernameUI.fontSize = 12 + j;
-
         i++;
     }
 }
