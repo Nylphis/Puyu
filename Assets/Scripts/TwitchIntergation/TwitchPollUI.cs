@@ -272,16 +272,18 @@ public class TwitchPollUI : MonoBehaviour
 
         if (!hasWon)
         {
-            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont vote pour le !Code :" + codeWinner + "\n"
-                                                        + "Malheureusement, vous n'avez pas reussi a trouver la solution" + "\n"
+            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont vote pour le code:" + codeWinner + "\n"
+                                                        + "Malheureusement, vous n'avez pas reussit a trouver la solution" + "\n"
                                                         + "Essayer encore une fois!";
+
+            if(codeWinner < 0 && percentageOfVotes < 0) winnerPrompt.text = "Malheureusement" + "\n" + "personne n'a vote" + "\n" + ":'(";
         }
 
         if (hasWon)
         {
-            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont vote pour le !Code :" + codeWinner + "\n"
-                                                        + "Bravo, vous avez reussi a trouver la solution!" + "\n"
-                                                        + "Voici les " + namesOfWinners.Count + " gangnants qui ont vote pour la bonne solution" + "\n";
+            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont vote pour le code :" + codeWinner + "\n"
+                                                        + "Bravo, vous avez reussit a trouver la bonne solution!" + "\n"
+                                                        + "Voici les " + namesOfWinners.Count + " gagnants qui ont vote pour la bonne solution" + "\n";
 
             bridge.transform.parent.tag = "Untagged";
             winnersTimeOnUI = winnersBaseTimeOnUI + (10 + winnersUsernames.Count) / (winnersUsernames.Count * 2 + 1);

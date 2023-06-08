@@ -35,12 +35,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _EmissivePower: 0
+    - _EmissivePower: 1
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _Color: {r: 0.745283, g: 0.35443786, b: 0, a: 0}
-    - _FresnelColor: {r: 0.81974316, g: 0.018560197, b: 0.049269985, a: 0}
+    - _Color: {r: 0.0033641735, g: 0.018238699, b: 0.254717, a: 0}
+    - _FresnelColor: {r: 0.6132076, g: 0.07751868, b: 0.313207, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &9087614522525548293
 MonoBehaviour:
