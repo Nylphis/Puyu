@@ -163,7 +163,7 @@ public class ThirdPersonController : MonoBehaviour
     //check if the player is on the ground, the float value in the "if" method depends of the size of the object
     private bool IsGrounded()
     {
-        Ray ray = new Ray(transform.GetChild(1).transform.position + Vector3.up * 0.25f, Vector3.down);
+        Ray ray = new Ray(transform.GetChild(0).transform.position + Vector3.up * 0.25f, Vector3.down);
         if(Physics.Raycast(ray, out RaycastHit hit, groundCheckDistance))
         return true;
         else
