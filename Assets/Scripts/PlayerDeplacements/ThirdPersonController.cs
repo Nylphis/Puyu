@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,6 +24,8 @@ public class ThirdPersonController : MonoBehaviour
     private float maxSpeed = 5f;
     [SerializeField]
     private float fallSpeed = 5f;
+    [SerializeField]
+    private float groundCheckDistance = 1f;
 
     private float defaultSpeed;
     private Vector3 forceDirection = Vector3.zero;
@@ -51,14 +54,14 @@ public class ThirdPersonController : MonoBehaviour
     //Enable or disable the PlayerAction input map
     private void OnEnable() 
     {
-        //playerActionsAsset.PlayerAction.Jump.started += Dojump;
+        playerActionsAsset.PlayerAction.Jump.started += Dojump;
         playerActionsAsset.PlayerAction.Run.started += Run;
         move = playerActionsAsset.PlayerAction.Move;
         playerActionsAsset.PlayerAction.Enable();
     }
     private void OnDisable() 
     {
-        //playerActionsAsset.PlayerAction.Jump.started -= Dojump;
+        playerActionsAsset.PlayerAction.Jump.started -= Dojump;
         playerActionsAsset.PlayerAction.Run.started += Run;
         playerActionsAsset.PlayerAction.Disable();
     }
@@ -136,7 +139,8 @@ public class ThirdPersonController : MonoBehaviour
     {
         if(IsGrounded())
         {
-            forceDirection += Vector3.up * jumpForce; 
+            forceDirection += Vector3.up * jumpForce;
+            animator.SetTrigger("Jump");
         }
         Debug.Log(IsGrounded());
     }
@@ -159,8 +163,8 @@ public class ThirdPersonController : MonoBehaviour
     //check if the player is on the ground, the float value in the "if" method depends of the size of the object
     private bool IsGrounded()
     {
-        Ray ray = new Ray(this.transform.position + Vector3.up * 0.25f, Vector3.down);
-        if(Physics.Raycast(ray, out RaycastHit hit, 1.6f))
+        Ray ray = new Ray(transform.GetChild(1).transform.position + Vector3.up * 0.25f, Vector3.down);
+        if(Physics.Raycast(ray, out RaycastHit hit, groundCheckDistance))
         return true;
         else
         return false;
@@ -169,20 +173,23 @@ public class ThirdPersonController : MonoBehaviour
     //change the blend and blend speed between the animations of : idle, walk and run
     private void AnimMoveTransition()
     {
-        if(rb.velocity.magnitude >= 1f)
+        
+        if (move.ReadValue<Vector2>() != Vector2.zero)
         {
             blendThreshold = Mathf.Lerp(blendThreshold, 0.5f, Time.deltaTime * blendSpeed);
 
             if (isRunning)
             {
-                blendThreshold = Mathf.Lerp(blendThreshold, 1.5f, Time.deltaTime * blendSpeed);
+                blendThreshold = Mathf.Lerp(blendThreshold, 1.25f, Time.deltaTime * blendSpeed);
             }
         }
         else
         {
             blendThreshold = Mathf.Lerp(blendThreshold, 0f, Time.deltaTime * blendSpeed);
         }
-
+        //Debug.Log(blendThreshold);
+        Debug.Log(rb.velocity.magnitude);
         animator.SetFloat("Blend", blendThreshold);
+        
     }
 }
