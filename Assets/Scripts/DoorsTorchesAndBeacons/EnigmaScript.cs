@@ -25,6 +25,8 @@ public class EnigmaScript : MonoBehaviour
 
     public void Initialize()
     {
+        order.Clear();
+        activatedTorches.Clear();
 
         this.gameObject.GetComponent<DoorSystem>().activate = false;
 
@@ -32,7 +34,7 @@ public class EnigmaScript : MonoBehaviour
         {
             torches[i].transform.GetChild(1).gameObject.SetActive(false);
             torches[i].transform.GetChild(0).gameObject.SetActive(false);
-            order[i] = 0;
+            order.Add(0);
         }
 
         activationOrder = 0;
@@ -40,7 +42,7 @@ public class EnigmaScript : MonoBehaviour
 
     public void nextEnigmaHasTriggered(List<GameObject> enigmaTrigger, List<GameObject> newTorches, List<int> newSymbols, List<int> newOrder)
     {
-        if (!enigmasAlreadyTriggered.Contains(enigmaTrigger[0]) && rightOrderCheck == torches.Count)
+        if (!enigmasAlreadyTriggered.Contains(enigmaTrigger[0]) && this.gameObject.GetComponent<DoorSystem>().activate)
         {
             enigmasAlreadyTriggered.Add(enigmaTrigger[0]);
             torches = newTorches;
@@ -93,6 +95,7 @@ public class EnigmaScript : MonoBehaviour
                     order[k] = 0;
                     rightOrderCheck = 0;
                 }
+                activatedTorches.Clear();
             }
         }
     }
