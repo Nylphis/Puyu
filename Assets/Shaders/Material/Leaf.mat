@@ -50,8 +50,8 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _WindDensity: 5
-    - _WindSpeed: 0.09
-    - _WindStrenght: 0.05
+    - _WindDensity: 1
+    - _WindSpeed: 0.4
+    - _WindStrenght: 0.8
     m_Colors: []
   m_BuildTextureStacks: []
