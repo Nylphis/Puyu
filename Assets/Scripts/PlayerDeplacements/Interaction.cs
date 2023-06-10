@@ -30,7 +30,12 @@ public class Interaction : MonoBehaviour
 
     public float rangeInteractionModifier;
 
-    public GameObject dddd;
+    public GameObject outlinedGameObject;
+    public Material[] materials;
+    public Material outlineMaterial;
+    public Material replacementMaterial;
+    public bool isOutlined;
+    public bool isTorch;
     private void Awake()
     {
         playerActionsAsset = new ThirdPersonActionsAsset();
@@ -54,28 +59,104 @@ public class Interaction : MonoBehaviour
         rotato = Quaternion.ToEulerAngles(this.gameObject.transform.rotation).y;
 
         pos = new Vector3(Mathf.Sin(rotato) * rangeInteractionModifier, 0, Mathf.Cos(rotato) * rangeInteractionModifier);
-        rot = Quaternion.Euler(0, rotato / Mathf.PI * 180 + 45, 0);
+        rot = Quaternion.Euler(0, rotato / Mathf.PI * 180, 0);
 
         hitColliders = Physics.OverlapBox(this.gameObject.transform.position + pos, sca, rot, layerMask, QueryTriggerInteraction.Collide);
-        interactUI.enabled = false;
+
+
+        if (outlinedGameObject != null)
+        {
+            OutlineUpdate();
+        }
+
+        if (outlinedGameObject == null || hitColliders.Length == 0)
+        {
+            interactUI.enabled = false;
+        }
 
         if (hitColliders.Length > 0)
         {
-            if (hitColliders[0].transform.tag == "PollTrigger")
+            OnInteractUI();
+        }
+    }
+
+    public void OutlineUpdate()
+    {
+        if (hitColliders.Length == 0)
+        {
+            isOutlined = false;
+        }
+
+        replacementMaterial = null;
+
+        if (hitColliders.Length > 0)
+        {
+            if (outlinedGameObject != hitColliders[0].gameObject)
             {
-                CanInteractUI?.Invoke(hitColliders[0].gameObject);
-                interactUI.enabled = true;
-                interactUI.text = "Permet de tourner la plateforme pour acceder a la torche" + "\n" +
-                                  "Active un strawpoll, le chat doit voter le bon code a la majorite";
+                isOutlined = false;
             }
 
-            if (hitColliders[0].transform.tag == "Torch" && !hitColliders[0].transform.GetChild(0).gameObject.activeInHierarchy)
+            if (outlinedGameObject == hitColliders[0].gameObject)
             {
-                CanInteractUI?.Invoke(hitColliders[0].gameObject);
-                interactUI.enabled = true;
-                interactUI.text = "Permet d'allumer la torche" + "\n" +
-                                  "Les torches ont un ordre d'activation pour resoudre l'enigme";
+                if(hitColliders[0].transform.tag == "PollTrigger") replacementMaterial = outlineMaterial;
+                if(hitColliders[0].transform.tag == "Torch" && !hitColliders[0].transform.GetChild(0).gameObject.activeInHierarchy) replacementMaterial = outlineMaterial;
             }
+        }
+        if (isTorch && !isOutlined)
+        {
+            materials[0] = outlinedGameObject.GetComponent<Renderer>().material;
+            materials[1] = replacementMaterial;
+            outlinedGameObject.GetComponent<Renderer>().materials = materials;
+        }
+
+        if (!isTorch && !isOutlined)
+        {
+            materials[0] = outlinedGameObject.transform.GetChild(1).GetComponent<Renderer>().material;
+            materials[1] = replacementMaterial;
+            outlinedGameObject.transform.GetChild(1).GetComponent<Renderer>().materials = materials;
+        }
+
+        if (hitColliders.Length > 0)
+        {
+            if (hitColliders[0].gameObject == outlinedGameObject)
+            {
+                isOutlined = true;
+            }
+        }
+    }
+
+    public void OnInteractUI()
+    {
+        if (hitColliders[0].transform.tag == "PollTrigger")
+        {
+            if (hitColliders[0].gameObject != outlinedGameObject)
+            {
+                interactUI.text = "Permet de tourner la plateforme pour acceder à la torche" + "\n" +
+                                  "Interagir permet d'activer un strawpoll" + "\n" + 
+                                  "Les Esprits doivent voter le bon code à la majorité";
+
+                outlinedGameObject = hitColliders[0].gameObject;
+                isTorch = false;
+            }
+
+            CanInteractUI?.Invoke(hitColliders[0].gameObject);
+            interactUI.enabled = true;
+        }
+
+        if (hitColliders[0].transform.tag == "Torch" && !hitColliders[0].transform.GetChild(0).gameObject.activeInHierarchy)
+        {
+            if (hitColliders[0].gameObject != outlinedGameObject)
+            {
+                interactUI.text = "Permet d'allumer la torche" + "\n" +
+                                  "Les torches ont un ordre d'activation pour resoudre l'enigme" + "\n" +
+                                  "Demander aux Esprits dans quel ordre les torches doivent etre allumé celon le symbole";
+
+                outlinedGameObject = hitColliders[0].gameObject;
+                isTorch = true;
+            }
+
+            CanInteractUI?.Invoke(hitColliders[0].gameObject);
+            interactUI.enabled = true;
         }
     }
 
@@ -88,12 +169,16 @@ public class Interaction : MonoBehaviour
         {
             OnInteractAction?.Invoke(true);
             pollAnswer = int.Parse(hitColliders[0].transform.name);
+            isOutlined = false;
+            interactUI.enabled = false;
         }
 
         if (hitColliders[0].transform.tag == "Torch")
         {
             hitColliders[0].transform.GetChild(0).gameObject.SetActive(true);
             hitColliders[0].transform.GetChild(1).gameObject.SetActive(true);
+            isOutlined = false;
+            interactUI.enabled = false;
         }
 
     }

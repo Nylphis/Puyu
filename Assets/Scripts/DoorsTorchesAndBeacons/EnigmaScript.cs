@@ -15,12 +15,22 @@ public class EnigmaScript : MonoBehaviour
     public List<GameObject> activatedTorches = new List<GameObject>();
     public GameObject door;
 
+    public Material torchMaterial;
+    public Color torchBaseColor;
+    public Vector4 torchColor;
+
     public int activationOrder;
     public int rightOrderCheck;
-
+    public bool hasFailed;
+    public float baseIntensity;
+    public float intensity;
+    public float speed;
     public void Start()
     {
         this.gameObject.GetComponent<DoorSystem>().enabled = false;
+
+        torchBaseColor = torchMaterial.GetColor("_EmissionColor");
+        torchColor = new Vector4(torchBaseColor.r, torchBaseColor.g, torchBaseColor.b);
     }
 
     public void Initialize()
@@ -55,6 +65,11 @@ public class EnigmaScript : MonoBehaviour
             this.gameObject.GetComponent<DoorSystem>().Initialize();
 
             Initialize();
+
+            hasFailed = false;
+            intensity = baseIntensity;
+            torchMaterial.SetColor("_EmissionColor", torchColor * intensity);
+            torchColor = new Vector4(torchBaseColor.r, torchBaseColor.g, torchBaseColor.b);
         }
     }
 
@@ -83,20 +98,50 @@ public class EnigmaScript : MonoBehaviour
 
             if (rightOrderCheck == torches.Count)
             {
+                hasFailed = false;
                 this.gameObject.GetComponent<DoorSystem>().activate = true;
             }
 
             if (rightOrderCheck != torches.Count)
             {
-                for (int k = 0; k < torches.Count; k++)
-                {
-                    torches[k].transform.GetChild(0).gameObject.SetActive(false);
-                    torches[k].transform.GetChild(1).gameObject.SetActive(false);
-                    order[k] = 0;
-                    rightOrderCheck = 0;
-                }
-                activatedTorches.Clear();
+                hasFailed = true;
             }
         }
+
+        if(hasFailed)
+        {
+            LightsFadingAnimation();
+        }
+
+        if (intensity == 0)
+        {
+            for (int k = 0; k < torches.Count; k++)
+            {
+                torches[k].transform.GetChild(0).gameObject.SetActive(false);
+                torches[k].transform.GetChild(1).gameObject.SetActive(false);
+                order[k] = 0;
+                rightOrderCheck = 0;
+            }
+            activatedTorches.Clear();
+            hasFailed = false;
+            intensity = baseIntensity;
+            torchMaterial.SetColor("_EmissionColor", torchColor * intensity);
+        }
+    }
+
+    public void LightsFadingAnimation()
+    {
+        if (intensity > 0)
+        {
+            intensity -= Time.deltaTime * speed;
+            torchColor = new Vector4(torchBaseColor.r - intensity / baseIntensity, torchBaseColor.g - intensity / baseIntensity, torchBaseColor.b - intensity / baseIntensity);
+        }
+        else
+        {
+            intensity = 0;
+            torchColor = new Vector4(torchBaseColor.r, torchBaseColor.g, torchBaseColor.b);
+        }
+
+        torchMaterial.SetColor("_EmissionColor", torchColor * intensity);
     }
 }

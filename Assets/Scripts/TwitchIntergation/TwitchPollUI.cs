@@ -64,6 +64,9 @@ public class TwitchPollUI : MonoBehaviour
 
     public List<string> winnersUsernames = new List<string>();
 
+    public GameObject ready;
+    public GameObject go;
+
     public void Start()
     {
         pollTimerSpeed = 360 / pollBaseTime;
@@ -85,6 +88,8 @@ public class TwitchPollUI : MonoBehaviour
         winnerPrompt.enabled = false;
         promptBackground.enabled = false;
         backgroundImage.anchoredPosition3D = baseImagePosition;
+        ready.SetActive(false);
+        go.SetActive(false);
         i = 0;
         j = 0;
         w = 0;
@@ -120,6 +125,7 @@ public class TwitchPollUI : MonoBehaviour
             {
                 state = 6;
                 debugMode = false;
+                bridge.transform.parent.tag = "Untagged";
             }
         }
 
@@ -130,6 +136,7 @@ public class TwitchPollUI : MonoBehaviour
                 if (triggered)
                 {
                     InitializePoll();
+                    ready.SetActive(true);
                     state++;
                 }
                 break;
@@ -155,6 +162,9 @@ public class TwitchPollUI : MonoBehaviour
                     backgroundImage.anchoredPosition3D -= Vector3.right * 1000;
                     state++;
                     pollTimerIsUp = false;
+
+                    ready.SetActive(false);
+                    go.SetActive(true);
                 }
                 break;
 
@@ -162,22 +172,24 @@ public class TwitchPollUI : MonoBehaviour
                 PollSticker();
                 PollTimerInAction();
 
+                if (!pollTimerIsUp)
+                {
+                    OnPollTimerGoing?.Invoke(true);
+                }
+
                 if (pollTimerIsUp)
                 {
                     OnPollTimerGoing?.Invoke(false);
                     pollTimerIsUp = true;
                     pollIsUp = true;
-                    state++;
-                }
 
-                if (!pollTimerIsUp)
-                {
-                    OnPollTimerGoing?.Invoke(true);
+                    ready.SetActive(false);
+                    go.SetActive(false);
+                    state++;
                 }
                 break;
 
             case 4:
-
                 winnersTimeOnUI -= Time.deltaTime;
                 waitTimeBetweenUsernames -= Time.deltaTime;
 
@@ -272,8 +284,8 @@ public class TwitchPollUI : MonoBehaviour
 
         if (!hasWon)
         {
-            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont vote pour le code:" + codeWinner + "\n"
-                                                        + "Malheureusement, vous n'avez pas reussit a trouver la solution" + "\n"
+            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont voté pour le code:" + codeWinner + "\n"
+                                                        + "Malheureusement, vous n'avez pas reussit à trouver la solution" + "\n"
                                                         + "Essayer encore une fois!";
 
             if(codeWinner < 0 && percentageOfVotes < 0) winnerPrompt.text = "Malheureusement" + "\n" + "personne n'a vote" + "\n" + ":'(";
@@ -281,9 +293,9 @@ public class TwitchPollUI : MonoBehaviour
 
         if (hasWon)
         {
-            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont vote pour le code :" + codeWinner + "\n"
-                                                        + "Bravo, vous avez reussit a trouver la bonne solution!" + "\n"
-                                                        + "Voici les " + namesOfWinners.Count + " gagnants qui ont vote pour la bonne solution" + "\n";
+            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont voté pour le code :" + codeWinner + "\n"
+                                                        + "Bravo, vous avez reussit à trouver la bonne solution!" + "\n"
+                                                        + "Voici les " + namesOfWinners.Count + " gagnants qui ont voté pour la bonne solution" + "\n";
 
             bridge.transform.parent.tag = "Untagged";
             winnersTimeOnUI = winnersBaseTimeOnUI + (10 + winnersUsernames.Count) / (winnersUsernames.Count * 2 + 1);
