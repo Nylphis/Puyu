@@ -47,6 +47,7 @@ public class DialogueUpdateSystem : MonoBehaviour
 
     public void Start()
     {
+        this.gameObject.transform.parent.GetComponent<CanvasGroup>().alpha = 1;
         Initialize();
     }
 

@@ -13,6 +13,8 @@ public class Interaction : MonoBehaviour
 
     public UnityEvent<GameObject> CanInteractUI;
 
+    public UnityEvent<bool> IsRespawning;
+
     private ThirdPersonActionsAsset playerActionsAsset;
 
     public float interactionMaxDistance;
@@ -188,6 +190,7 @@ public class Interaction : MonoBehaviour
         if (other.gameObject.tag == "Respawn" && rb.velocity.y < -11f)
         {
             this.gameObject.transform.position = other.transform.GetChild(0).position;
+            IsRespawning?.Invoke(true);
         }
     }
 

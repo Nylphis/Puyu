@@ -288,7 +288,7 @@ public class TwitchPollUI : MonoBehaviour
                                                         + "Malheureusement, vous n'avez pas reussit à trouver la solution" + "\n"
                                                         + "Essayer encore une fois!";
 
-            if(codeWinner < 0 && percentageOfVotes < 0) winnerPrompt.text = "Malheureusement" + "\n" + "personne n'a vote" + "\n" + ":'(";
+            if(codeWinner < 0 && percentageOfVotes < 0) winnerPrompt.text = "Malheureusement" + "\n" + "personne n'a voté" + "\n" + ":'(";
         }
 
         if (hasWon)
