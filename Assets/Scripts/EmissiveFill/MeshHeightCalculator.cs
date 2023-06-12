@@ -4,11 +4,13 @@ using UnityEngine;
 
 public class MeshHeightCalculator : MonoBehaviour
 {
-    public Mesh mesh;
-    public float objectHeight;
-    public Material mat;
-    public int matIndex;
+    //many of these settings are setup by the code, so there is no need to drag n drop from the inspector
+    [HideInInspector] public Mesh mesh;
+    [HideInInspector] public float objectHeight;
+    [HideInInspector] public Material mat;
+    [HideInInspector] public int matIndex;
 
+    [Header("Material Settings")]
     [Range(0,1)]public float fillAmount;
 
     private void Start() 
