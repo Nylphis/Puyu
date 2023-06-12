@@ -21,7 +21,9 @@ public class EnigmaScript : MonoBehaviour
     public Vector4 torchColor;
 
     public List<GameObject> tccp;
+    public GameObject enigmaGarbageCollector;
     public GameObject thisSymbol;
+    public int count;
 
     public int activationOrder;
     public int rightOrderCheck;
@@ -119,9 +121,13 @@ public class EnigmaScript : MonoBehaviour
             }
         }
 
-        if(hasFailed)
+        if(hasFailed || Input.GetKeyDown(KeyCode.R))
         {
-            if (intensity == baseIntensity) { SymbolRigidbody(); }
+            if (intensity == baseIntensity) 
+            { 
+                TextSymbolPlacementUpdate(); 
+                SymbolRigidbody(); 
+            }
 
             LightsFadingAnimation();
         }
@@ -141,21 +147,31 @@ public class EnigmaScript : MonoBehaviour
             intensity = baseIntensity;
             torchColor = new Vector4(torchBaseColor.r, torchBaseColor.g, torchBaseColor.b);
             torchMaterial.SetColor("_EmissionColor", torchBaseColor);
+        }
+    }
 
-            for(int i = 0; i < this.transform.childCount; i++)
-            {
-                Destroy(this.transform.GetChild(i).gameObject);
-            }
+    public void TextSymbolPlacementUpdate()
+    {
+        count = this.transform.childCount;
+        for (int i = count - activatedTorches.Count; i < count; i ++)
+        {
+            thisSymbol = this.transform.GetChild(i).gameObject.transform.GetChild(0).gameObject;
+            thisSymbol.GetComponent<TextMeshPro>().color = new Color(1, 0, 0);
+            thisSymbol.transform.localPosition += Vector3.left * 2;
+            thisSymbol.transform.SetParent(this.transform, true);
         }
     }
 
     public void SymbolRigidbody()
     {
-        for (int i = 0; i < this.transform.childCount; i++)
+        for (int i = 0; i < this.transform.childCount - activatedTorches.Count; i += 0)
         {
-            this.transform.GetChild(i).gameObject.GetComponent<Rigidbody>().isKinematic = false;
-            this.transform.GetChild(i).gameObject.transform.Rotate(Random.Range(-15f, 15f), Random.Range(-15f, 15f), Random.Range(-15f, 15f), Space.Self);
-            this.transform.GetChild(i).gameObject.GetComponent<Rigidbody>().AddRelativeForce(Random.Range(-5f, 5f), Random.Range(-5f, 5f), Random.Range(-5f, 5f), ForceMode.VelocityChange);
+            thisSymbol = this.transform.GetChild(0).gameObject;
+
+            thisSymbol.GetComponent<Rigidbody>().isKinematic = false;
+            thisSymbol.transform.Rotate(Random.Range(-15f, 15f), Random.Range(-15f, 15f), Random.Range(-15f, 15f), Space.Self);
+            thisSymbol.GetComponent<Rigidbody>().AddRelativeForce(Random.Range(-5f, 5f), Random.Range(-5f, 5f), Random.Range(-5f, 5f), ForceMode.VelocityChange);
+            thisSymbol.transform.SetParent(enigmaGarbageCollector.transform);
         }
     }
 
