@@ -105,7 +105,7 @@ public class DialogueUpdateSystem : MonoBehaviour
     public void Update()
     {
 
-        if(Input.GetKeyDown(KeyCode.X))
+        if(Input.GetKeyDown(KeyCode.X) && Input.GetKey(KeyCode.LeftControl))
         {
             isDialogueTriggered = false;
             Initialize();

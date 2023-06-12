@@ -38,9 +38,7 @@ public class EnigmaScript : MonoBehaviour
         torchBaseColor = torchMaterial.GetColor("_EmissionColor");
         intensity = baseIntensity;
         torchColor = new Vector4(torchBaseColor.r, torchBaseColor.g, torchBaseColor.b);
-        torchMaterial.SetColor("_EmissionColor", torchBaseColor * intensity);
-
-
+        torchMaterial.SetColor("_EmissionColor", torchBaseColor);
     }
 
     public void Initialize()
@@ -98,7 +96,7 @@ public class EnigmaScript : MonoBehaviour
             }
         }
 
-        if (activationOrder == torches.Count)
+        if (activationOrder == torches.Count || Input.GetKeyDown(KeyCode.R))
         {
             activationOrder = 0;
             for (int j = 0; j < torches.Count; j++)
@@ -121,14 +119,9 @@ public class EnigmaScript : MonoBehaviour
             }
         }
 
-        if(hasFailed || Input.GetKeyDown(KeyCode.R))
+        if(hasFailed)
         {
-            if (intensity == baseIntensity) 
-            { 
-                TextSymbolPlacementUpdate(); 
-                SymbolRigidbody(); 
-            }
-
+            TextSymbolPlacementUpdate();
             LightsFadingAnimation();
         }
 
@@ -141,6 +134,10 @@ public class EnigmaScript : MonoBehaviour
                 order[k] = 0;
                 rightOrderCheck = 0;
             }
+
+            TextParentingUpdate();
+            SymbolRigidbody();
+            GarbageCollectorCleanUp();
 
             activatedTorches.Clear();
             hasFailed = false;
@@ -156,8 +153,16 @@ public class EnigmaScript : MonoBehaviour
         for (int i = count - activatedTorches.Count; i < count; i ++)
         {
             thisSymbol = this.transform.GetChild(i).gameObject.transform.GetChild(0).gameObject;
-            thisSymbol.GetComponent<TextMeshPro>().color = new Color(1, 0, 0);
-            thisSymbol.transform.localPosition += Vector3.left * 2;
+            thisSymbol.GetComponent<TextMeshPro>().color = new Color(baseIntensity / (intensity + 1) - 1, 0, 0);
+            thisSymbol.transform.localPosition = new Vector3(baseIntensity / (intensity + 1) - 1, thisSymbol.transform.localPosition.y, 0);
+        }
+    }
+
+    public void TextParentingUpdate()
+    {
+        count = this.transform.childCount;
+        for (int i = count - activatedTorches.Count; i < count; i++)
+        {
             thisSymbol.transform.SetParent(this.transform, true);
         }
     }
@@ -172,6 +177,14 @@ public class EnigmaScript : MonoBehaviour
             thisSymbol.transform.Rotate(Random.Range(-15f, 15f), Random.Range(-15f, 15f), Random.Range(-15f, 15f), Space.Self);
             thisSymbol.GetComponent<Rigidbody>().AddRelativeForce(Random.Range(-5f, 5f), Random.Range(-5f, 5f), Random.Range(-5f, 5f), ForceMode.VelocityChange);
             thisSymbol.transform.SetParent(enigmaGarbageCollector.transform);
+        }
+    }
+
+    public void GarbageCollectorCleanUp()
+    {
+        for(int i = torches.Count * 4; i < enigmaGarbageCollector.transform.childCount; i++)
+        {
+            Destroy(enigmaGarbageCollector.transform.GetChild(0).gameObject);
         }
     }
 

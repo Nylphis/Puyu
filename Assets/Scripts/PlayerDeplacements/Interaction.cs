@@ -133,8 +133,10 @@ public class Interaction : MonoBehaviour
         {
             if (hitColliders[0].gameObject != outlinedGameObject)
             {
-                interactUI.text = "Permet de tourner la plateforme pour acceder à la torche" + "\n" +
-                                  "Interagir permet d'activer un strawpoll" + "\n" + 
+                interactUI.text = "Appuye Sur [i] pour plus d'informations" + "\n" + 
+                                  "\n" +
+                                  "Permet de tourner la plateforme pour accéder à la torche" + "\n" +
+                                  "Interagir permet d'activer un strawpoll" + "\n" +
                                   "Les Esprits doivent voter le bon code à la majorité";
 
                 outlinedGameObject = hitColliders[0].gameObject;
@@ -149,7 +151,9 @@ public class Interaction : MonoBehaviour
         {
             if (hitColliders[0].gameObject != outlinedGameObject)
             {
-                interactUI.text = "Permet d'allumer la torche | Appuyer sur R pour eteindre toutes les torches" + "\n" +
+                interactUI.text = "Appuye Sur [i] pour plus d'informations" + "\n" +
+                                  "\n" + 
+                                  "Permet d'allumer la torche | Appuyer sur R pour éteindre toutes les torches" + "\n" +
                                   "Les torches ont un ordre d'activation pour resoudre l'enigme" + "\n" +
                                   "Demander aux Esprits dans quel ordre les torches doivent etre allumé celon le symbole";
 

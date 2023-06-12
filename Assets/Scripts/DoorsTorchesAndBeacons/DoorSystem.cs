@@ -38,12 +38,12 @@ public class DoorSystem : MonoBehaviour
     void Update()
     {
 
-        if(Input.GetKeyDown(KeyCode.X))
+        if(Input.GetKeyDown(KeyCode.X) && Input.GetKey(KeyCode.LeftControl))
         {
             activate = true;
         }
 
-        if (Input.GetKeyDown(KeyCode.V))
+        if (Input.GetKeyDown(KeyCode.V) && Input.GetKey(KeyCode.LeftControl))
         {
             activate = false;
         }
