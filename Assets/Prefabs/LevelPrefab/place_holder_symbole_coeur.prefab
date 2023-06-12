@@ -11,6 +11,9 @@ GameObject:
   - component: {fileID: 25179881559279763}
   - component: {fileID: 5970137219168729381}
   - component: {fileID: 4275813209167396316}
+  - component: {fileID: 3860801634426074095}
+  - component: {fileID: 5788119977585193842}
+  - component: {fileID: 5783264189333174567}
   m_Layer: 0
   m_Name: Place
   m_TagString: Untagged
@@ -172,6 +175,48 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 5970137219168729381}
   m_maskType: 0
+--- !u!65 &3860801634426074095
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719332284810899597}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1.5, z: 0.1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!54 &5788119977585193842
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719332284810899597}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &5783264189333174567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719332284810899597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62ccbe8d632dbd45b8de190e4613ce9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  body: {fileID: 0}
 --- !u!1 &7822036431738270411
 GameObject:
   m_ObjectHideFlags: 0
@@ -184,6 +229,7 @@ GameObject:
   - component: {fileID: 5296353694668563534}
   - component: {fileID: 246951463695909967}
   - component: {fileID: 7978606391269452073}
+  - component: {fileID: 4065550804954880853}
   m_Layer: 0
   m_Name: place_holder_symbole_coeur
   m_TagString: Untagged
@@ -288,3 +334,16 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &4065550804954880853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7822036431738270411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62ccbe8d632dbd45b8de190e4613ce9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  body: {fileID: 0}

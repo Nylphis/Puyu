@@ -2120,7 +2120,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh-273612
+  m_Name: pb_Mesh-4104
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -7938,6 +7938,7 @@ Transform:
   - {fileID: 1099756563}
   - {fileID: 1136316367}
   - {fileID: 1853574149}
+  - {fileID: 868331415}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -13481,6 +13482,37 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 868004320}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &868331414
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 868331415}
+  m_Layer: 0
+  m_Name: EnigmaGarbageCollector
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &868331415
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 868331414}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 531687120}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &890783723
 Mesh:
   m_ObjectHideFlags: 0
@@ -27947,7 +27979,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh84682
+  m_Name: pb_Mesh30292
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -30536,6 +30568,11 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2913863631332171644, guid: d666f9915b1e0b84bbb9b8d077d294fc,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4001416396526809837, guid: d666f9915b1e0b84bbb9b8d077d294fc,
         type: 3}
       propertyPath: m_RootOrder
@@ -30613,8 +30650,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4003043839806414103, guid: d666f9915b1e0b84bbb9b8d077d294fc,
         type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4003043839806414103, guid: d666f9915b1e0b84bbb9b8d077d294fc,
+        type: 3}
       propertyPath: m_TagString
       value: Torch
+      objectReference: {fileID: 0}
+    - target: {fileID: 4024999409814870993, guid: d666f9915b1e0b84bbb9b8d077d294fc,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d666f9915b1e0b84bbb9b8d077d294fc, type: 3}
@@ -38887,7 +38934,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1683952942}
-  m_LocalRotation: {x: 0.02706689, y: 0.0044087204, z: -0.00011937521, w: 0.99962395}
+  m_LocalRotation: {x: 0.02706689, y: 0.00440872, z: -0.00011937521, w: 0.99962395}
   m_LocalPosition: {x: -91.280846, y: -11.17351, z: -100.76555}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -39149,7 +39196,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1701059210}
-  m_LocalRotation: {x: 0.0995698, y: 0.004388403, z: -0.00043913894, w: 0.9950208}
+  m_LocalRotation: {x: 0.0995698, y: 0.0043884376, z: -0.00043914234, w: 0.9950208}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -40529,7 +40576,9 @@ MonoBehaviour:
   - {fileID: 7822036431738270411, guid: dcc174e89076ade46b8c195825c778ac, type: 3}
   - {fileID: 4657323880342874977, guid: 7c2a943853fbec34eb42269100e0f9ae, type: 3}
   - {fileID: 8360794965617241690, guid: 8ad659b71fcd01f46b81aabe703448d8, type: 3}
+  enigmaGarbageCollector: {fileID: 868331414}
   thisSymbol: {fileID: 0}
+  count: 0
   activationOrder: 0
   rightOrderCheck: 0
   hasFailed: 0
@@ -43271,7 +43320,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2032566337}
-  m_LocalRotation: {x: 0.027066883, y: 0.0044087213, z: -0.00011937522, w: 0.99962395}
+  m_LocalRotation: {x: 0.027066883, y: 0.0044087204, z: -0.000119375196, w: 0.99962395}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -45280,7 +45329,7 @@ PrefabInstance:
     - target: {fileID: 1576590618691861089, guid: 770cb2cca7ff2404690ddeabdc86a3ba,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1576590618691861090, guid: 770cb2cca7ff2404690ddeabdc86a3ba,
         type: 3}
