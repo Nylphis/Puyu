@@ -188,7 +188,7 @@ public class ThirdPersonController : MonoBehaviour
             blendThreshold = Mathf.Lerp(blendThreshold, 0f, Time.deltaTime * blendSpeed);
         }
         //Debug.Log(blendThreshold);
-        Debug.Log(rb.velocity.magnitude);
+        //Debug.Log(rb.velocity.magnitude);
         animator.SetFloat("Blend", blendThreshold);
         
     }
