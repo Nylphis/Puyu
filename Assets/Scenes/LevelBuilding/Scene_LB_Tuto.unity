@@ -6998,13 +6998,13 @@ VisualEffect:
       - m_Value: 2.51
         m_Name: Size
         m_Overridden: 1
-      - m_Value: 1
+      - m_Value: 0.23
         m_Name: Radius
         m_Overridden: 1
       - m_Value: 4
         m_Name: Count
         m_Overridden: 1
-      - m_Value: 0.1
+      - m_Value: 2
         m_Name: Turbulence
         m_Overridden: 1
     m_Vector2f:
@@ -7013,7 +7013,7 @@ VisualEffect:
       m_Array: []
     m_Vector4f:
       m_Array:
-      - m_Value: {x: 2.6197767, y: 0.03460069, z: 2.034916, w: 0}
+      - m_Value: {x: 3.4976077, y: 3.4976077, z: 3.4976077, w: 0}
         m_Name: Color
         m_Overridden: 1
     m_Uint:
