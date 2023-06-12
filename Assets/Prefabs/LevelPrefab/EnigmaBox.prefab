@@ -111,9 +111,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   torches: []
+  symbols: 
   order: 
   rightOrder: 
   enigmasAlreadyTriggered: []
+  activatedTorches: []
   door: {fileID: 0}
+  torchMaterial: {fileID: 0}
+  torchBaseColor: {r: 0, g: 0, b: 0, a: 0}
+  torchColor: {x: 0, y: 0, z: 0, w: 0}
+  tccp: []
   activationOrder: 0
   rightOrderCheck: 0
+  hasFailed: 0
+  baseIntensity: 0
+  intensity: 0
+  speed: 0
