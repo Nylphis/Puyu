@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3272882068231492823}
   - component: {fileID: 1928745103067716466}
   - component: {fileID: 4404714199271403448}
+  - component: {fileID: 3174811347863629914}
   m_Layer: 0
   m_Name: Props_Tarutaru
   m_TagString: Untagged
@@ -83,3 +84,17 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &3174811347863629914
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2747279653778443885}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 11.343776
+  m_Height: 64.68266
+  m_Direction: 1
+  m_Center: {x: -2.0538568, y: 31.853378, z: -3.7251444}

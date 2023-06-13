@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 6978155862836065996}
   - component: {fileID: 6302990385017272681}
   - component: {fileID: 8114447582974496163}
+  - component: {fileID: 2061812252259975096}
+  - component: {fileID: 993851233665750879}
   m_Layer: 0
   m_Name: Props_HaroreNui
   m_TagString: Untagged
@@ -83,3 +85,31 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &2061812252259975096
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7754269907299560566}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 36.21076
+  m_Height: 203.65744
+  m_Direction: 1
+  m_Center: {x: 11.349794, y: 93.38811, z: -0.4853785}
+--- !u!136 &993851233665750879
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7754269907299560566}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 22.18132
+  m_Height: 94.75931
+  m_Direction: 1
+  m_Center: {x: -31.56368, y: 46.263332, z: -2.425652}

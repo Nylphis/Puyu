@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 554979910211772353}
   - component: {fileID: 3466774305498042468}
   - component: {fileID: 1727275133501531310}
+  - component: {fileID: 5271033065487245803}
   m_Layer: 0
   m_Name: Props_Morelia
   m_TagString: Untagged
@@ -83,3 +84,17 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &5271033065487245803
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934637544993637755}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 35.326702
+  m_Height: 72.25331
+  m_Direction: 1
+  m_Center: {x: 1.9665778, y: 31.723255, z: 1.1688888}

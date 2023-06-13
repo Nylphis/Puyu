@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 4781667077809513272}
   - component: {fileID: 8499487984637914269}
   - component: {fileID: 5913446229623953495}
+  - component: {fileID: 7848905878379249380}
+  - component: {fileID: 1674610186551356241}
   m_Layer: 0
   m_Name: Props_Purupuru
   m_TagString: Untagged
@@ -83,3 +85,30 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &7848905878379249380
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5264765636910020994}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 33.922398
+  m_Height: 69.1944
+  m_Direction: 1
+  m_Center: {x: 0.7679105, y: 68.99758, z: -1.2882531}
+--- !u!65 &1674610186551356241
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5264765636910020994}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 20.763168, y: 48.829086, z: 14.02998}
+  m_Center: {x: 1.3482213, y: 23.749838, z: 1.0130405}
