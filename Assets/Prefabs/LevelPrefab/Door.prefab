@@ -138,6 +138,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Porte_Circulaire_Blue
       objectReference: {fileID: 0}
+    - target: {fileID: 4142631557190322280, guid: 07ae020b50bcf57419a6930cc3532a9d,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 07ae020b50bcf57419a6930cc3532a9d, type: 3}
 --- !u!4 &6842060052831088239 stripped

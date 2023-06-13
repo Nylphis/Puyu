@@ -61,7 +61,7 @@ ModelImporter:
     indexFormat: 2
     secondaryUVAngleDistortion: 1
     secondaryUVAreaDistortion: 1
-    secondaryUVHardAngle: 88
+    secondaryUVHardAngle: 180
     secondaryUVMarginMethod: 1
     secondaryUVMinLightmapResolution: 10
     secondaryUVMinObjectScale: 1
