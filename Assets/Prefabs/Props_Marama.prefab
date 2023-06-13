@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 6888993537305037793}
   - component: {fileID: 7508983313961862212}
   - component: {fileID: 5751575852569112718}
+  - component: {fileID: 806005073583776866}
+  - component: {fileID: 2352855061643235487}
   m_Layer: 0
   m_Name: Props_Marama
   m_TagString: Untagged
@@ -83,3 +85,30 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &806005073583776866
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6111753803591520603}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 58.893288
+  m_Height: 117.786575
+  m_Direction: 1
+  m_Center: {x: -26.123636, y: 219.44041, z: -55.286156}
+--- !u!65 &2352855061643235487
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6111753803591520603}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 11.614591, y: 152.2011, z: 46.43743}
+  m_Center: {x: -18.851099, y: 75.08518, z: -34.377087}

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7340644457589091001}
   - component: {fileID: 5940510316558722332}
   - component: {fileID: 8472425254375281110}
+  - component: {fileID: 5818834414234414234}
   m_Layer: 0
   m_Name: Props_Pupuhi
   m_TagString: Untagged
@@ -83,3 +84,16 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &5818834414234414234
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7968246053801160707}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 166.13655, y: 44.79224, z: 150.35931}
+  m_Center: {x: -7.295084, y: 22.43549, z: 4.197818}

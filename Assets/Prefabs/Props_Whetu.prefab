@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 2361590837205715213}
   - component: {fileID: 1687114624395757224}
   - component: {fileID: 3498490444464599650}
+  - component: {fileID: 3731788205342489709}
+  - component: {fileID: 6149698155287623852}
   m_Layer: 0
   m_Name: Props_Whetu
   m_TagString: Untagged
@@ -84,3 +86,30 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &3731788205342489709
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3138409664409408439}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 46.51065
+  m_Height: 97.9056
+  m_Direction: 1
+  m_Center: {x: -3.8230062, y: 89.11265, z: 0.85630417}
+--- !u!65 &6149698155287623852
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3138409664409408439}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 20.208702, y: 40.266983, z: 17.222166}
+  m_Center: {x: 0.430578, y: 19.3184, z: 2.517867}

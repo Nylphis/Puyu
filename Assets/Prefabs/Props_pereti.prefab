@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 3159319266013325432}
   - component: {fileID: 2051376124487444445}
   - component: {fileID: 4292780361380418327}
+  - component: {fileID: 2035448986606481558}
+  - component: {fileID: 5454787878917763286}
   m_Layer: 0
   m_Name: Props_pereti
   m_TagString: Untagged
@@ -83,3 +85,29 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &2035448986606481558
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2347493122452615874}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 22.555634, y: 286.2872, z: 22.133255}
+  m_Center: {x: -0.30083805, y: 144.33781, z: 0.33769608}
+--- !u!65 &5454787878917763286
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2347493122452615874}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 125.02897, y: 9.646988, z: 120.61257}
+  m_Center: {x: -2.4590135, y: 323.17935, z: -2.2005796}

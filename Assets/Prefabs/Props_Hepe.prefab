@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 8106343098076650306}
   - component: {fileID: 5174741028665775335}
   - component: {fileID: 6932351293047676973}
+  - component: {fileID: 7820994120564485417}
+  - component: {fileID: 8494721220125888808}
   m_Layer: 0
   m_Name: Props_Hepe
   m_TagString: Untagged
@@ -83,3 +85,31 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &7820994120564485417
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8877813904755655160}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 27.859486
+  m_Height: 55.71897
+  m_Direction: 1
+  m_Center: {x: -0.3893435, y: 42.35576, z: -1.4713168}
+--- !u!136 &8494721220125888808
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8877813904755655160}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 14.369829
+  m_Height: 40.23707
+  m_Direction: 1
+  m_Center: {x: 0.55880696, y: 16.736492, z: 0.0000029802322}

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7912305746467256761}
   - component: {fileID: 6512754486186440220}
   - component: {fileID: 9044640903002161878}
+  - component: {fileID: 4544858643298782626}
   m_Layer: 0
   m_Name: Props_Oko
   m_TagString: Untagged
@@ -83,3 +84,17 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &4544858643298782626
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7387584040305828611}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 24.921608
+  m_Height: 100.45974
+  m_Direction: 1
+  m_Center: {x: 0.000008940697, y: 49.438953, z: 0.47655106}

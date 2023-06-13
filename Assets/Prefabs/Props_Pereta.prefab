@@ -11,6 +11,12 @@ GameObject:
   - component: {fileID: 7715822042583752653}
   - component: {fileID: 6682146476960403560}
   - component: {fileID: 8889885318955312290}
+  - component: {fileID: 543116039038486614}
+  - component: {fileID: 5668745599452904924}
+  - component: {fileID: 4789832546960933704}
+  - component: {fileID: 8799074268513183099}
+  - component: {fileID: 5798450196983898209}
+  - component: {fileID: 5701545406356003658}
   m_Layer: 0
   m_Name: Props_Pereta
   m_TagString: Untagged
@@ -83,3 +89,81 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &543116039038486614
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6944493351561659767}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 71.990845, y: 6.838119, z: 71.95729}
+  m_Center: {x: 34.630455, y: 195.97044, z: -15.536255}
+--- !u!65 &5668745599452904924
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6944493351561659767}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 79.30683, y: 11.124802, z: 82.92151}
+  m_Center: {x: -28.711908, y: 229.47092, z: -21.274233}
+--- !u!65 &4789832546960933704
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6944493351561659767}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 53.90749, y: 5.790496, z: 52.83594}
+  m_Center: {x: -4.2607307, y: 156.25864, z: 25.080633}
+--- !u!65 &8799074268513183099
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6944493351561659767}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 9.992886, y: 139.1063, z: 9.637833}
+  m_Center: {x: -5.007148, y: 70.04124, z: 24.295616}
+--- !u!65 &5798450196983898209
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6944493351561659767}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 11.099285, y: 182.24893, z: 12.003517}
+  m_Center: {x: 32.764072, y: 91.20534, z: -16.57219}
+--- !u!65 &5701545406356003658
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6944493351561659767}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 12.304211, y: 207.11372, z: 14.874268}
+  m_Center: {x: -27.207947, y: 103.63773, z: -22.91565}
