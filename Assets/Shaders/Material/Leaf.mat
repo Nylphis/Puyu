@@ -82,5 +82,5 @@ Material:
     - _WindSpeed: 0.4
     - _WindStrenght: 0.13
     m_Colors:
-    - _EmissiveColor: {r: 0.9254902, g: 0.03137255, b: 0.03137255, a: 0}
+    - _EmissiveColor: {r: 3.7019608, g: 0.1254902, b: 0.1254902, a: 0}
   m_BuildTextureStacks: []
