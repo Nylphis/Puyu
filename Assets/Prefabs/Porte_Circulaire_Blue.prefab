@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3618156176783921874}
   - component: {fileID: 403527683316145527}
   - component: {fileID: 2485258034591869373}
-  - component: {fileID: 1047877433010382023}
+  - component: {fileID: 7153732099658647083}
   m_Layer: 0
   m_Name: Porte_Circulaire_Blue
   m_TagString: Untagged
@@ -84,17 +84,19 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1047877433010382023
-MeshCollider:
+--- !u!58 &7153732099658647083
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4142631557190322280}
+  m_Enabled: 1
+  m_Density: 1
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1348100977794231422, guid: d2719d0205ac75445886175db546a602, type: 3}
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.00000023841864, y: -0.000007629398}
+  serializedVersion: 2
+  m_Radius: 4.2596593
