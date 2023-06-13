@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7308846119277071812}
   - component: {fileID: 3118649039753193745}
   - component: {fileID: 5014176705004786876}
-  - component: {fileID: -9118476115122902629}
+  - component: {fileID: 3186161305217626010}
   m_Layer: 0
   m_Name: Murs_1
   m_TagString: Untagged
@@ -85,8 +85,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &-9118476115122902629
-MeshCollider:
+--- !u!65 &3186161305217626010
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -95,7 +95,6 @@ MeshCollider:
   m_Material: {fileID: 13400000, guid: 22774ebe3a93d654087b29abc8818de7, type: 2}
   m_IsTrigger: 0
   m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -9223055039976569368, guid: 77eeab0233498d94796259c6683e1ae3, type: 3}
+  serializedVersion: 2
+  m_Size: {x: 1.5, y: 11, z: 21}
+  m_Center: {x: 0.2, y: 5.8, z: 0}

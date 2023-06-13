@@ -95,10 +95,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 18.903002
-  m_Height: 37.806
+  m_Radius: 19
+  m_Height: 0
   m_Direction: 1
-  m_Center: {x: 0.29258728, y: 28.898394, z: 0.0000044703484}
+  m_Center: {x: 0, y: 27.91, z: 0}
 --- !u!136 &1575666479719994496
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -109,7 +109,7 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 9.803978
-  m_Height: 23.44695
+  m_Radius: 11
+  m_Height: 0
   m_Direction: 1
-  m_Center: {x: 0.83966255, y: 9.927111, z: 0.41395724}
+  m_Center: {x: -0.25, y: 4.27, z: 0.5}

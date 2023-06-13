@@ -94,7 +94,7 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 93.24622
-  m_Height: 367.08292
+  m_Radius: 90
+  m_Height: 360
   m_Direction: 1
-  m_Center: {x: 0.09055138, y: 178.86633, z: -3.8102627}
+  m_Center: {x: 0, y: 180, z: 0}

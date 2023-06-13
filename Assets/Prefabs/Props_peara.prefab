@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8229137244859595317}
   - component: {fileID: 5015918359523751312}
   - component: {fileID: 7095676736697074010}
-  - component: {fileID: 7947655812765418087}
+  - component: {fileID: 1673705334105636391}
   m_Layer: 0
   m_Name: Props_peara
   m_TagString: Untagged
@@ -84,8 +84,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &7947655812765418087
-CapsuleCollider:
+--- !u!64 &1673705334105636391
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -94,7 +94,7 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 50.259045
-  m_Height: 131.66695
-  m_Direction: 1
-  m_Center: {x: 1.7960072, y: 65.20015, z: -0.0000059604645}
+  serializedVersion: 4
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5989510232854487961, guid: 564bebb4bbfc57746ac228e857e99c7d, type: 3}

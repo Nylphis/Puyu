@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3909278532450782718}
   - component: {fileID: 139426362225394267}
   - component: {fileID: 2741461545800562321}
-  - component: {fileID: 437496701484368106}
+  - component: {fileID: 3010431910746420745}
   m_Layer: 0
   m_Name: Props_Hau
   m_TagString: Untagged
@@ -85,7 +85,7 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &437496701484368106
+--- !u!64 &3010431910746420745
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

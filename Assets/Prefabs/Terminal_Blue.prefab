@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 7478658665477247898}
   - component: {fileID: 4624492198568388432}
   - component: {fileID: -3410724724217698557}
-  - component: {fileID: 6292018354814487573}
   m_Layer: 0
   m_Name: Terminal_Blue
   m_TagString: Untagged
@@ -98,19 +97,5 @@ MeshCollider:
   m_Enabled: 1
   serializedVersion: 4
   m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3286549722944424052, guid: ae5f35ae925298143a98a3efd3d5da9d, type: 3}
---- !u!64 &6292018354814487573
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6570051841568294533}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3286549722944424052, guid: ae5f35ae925298143a98a3efd3d5da9d, type: 3}

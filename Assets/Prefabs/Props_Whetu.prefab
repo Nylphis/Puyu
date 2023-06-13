@@ -96,10 +96,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 46.51065
-  m_Height: 97.9056
+  m_Radius: 50
+  m_Height: 0
   m_Direction: 1
-  m_Center: {x: -3.8230062, y: 89.11265, z: 0.85630417}
+  m_Center: {x: 0, y: 85, z: 0}
 --- !u!65 &6149698155287623852
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -111,5 +111,5 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 20.208702, y: 40.266983, z: 17.222166}
-  m_Center: {x: 0.430578, y: 19.3184, z: 2.517867}
+  m_Size: {x: 20, y: 40, z: 20}
+  m_Center: {x: 0, y: 20, z: 0}

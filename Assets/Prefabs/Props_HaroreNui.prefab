@@ -13,6 +13,9 @@ GameObject:
   - component: {fileID: 8114447582974496163}
   - component: {fileID: 2061812252259975096}
   - component: {fileID: 993851233665750879}
+  - component: {fileID: 8389025187675324453}
+  - component: {fileID: 2366161996757623508}
+  - component: {fileID: 3649998066007973871}
   m_Layer: 0
   m_Name: Props_HaroreNui
   m_TagString: Untagged
@@ -95,10 +98,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 36.21076
-  m_Height: 203.65744
+  m_Radius: 20
+  m_Height: 150
   m_Direction: 1
-  m_Center: {x: 11.349794, y: 93.38811, z: -0.4853785}
+  m_Center: {x: 11, y: 70, z: 0}
 --- !u!136 &993851233665750879
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -109,7 +112,47 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 22.18132
-  m_Height: 94.75931
+  m_Radius: 10
+  m_Height: 70
   m_Direction: 1
-  m_Center: {x: -31.56368, y: 46.263332, z: -2.425652}
+  m_Center: {x: -30, y: 35, z: -2.5}
+--- !u!135 &8389025187675324453
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7754269907299560566}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 38
+  m_Center: {x: 11, y: 158, z: 0}
+--- !u!135 &2366161996757623508
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7754269907299560566}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 18.5
+  m_Center: {x: -30, y: 77.5, z: 0.5}
+--- !u!136 &3649998066007973871
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7754269907299560566}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 6
+  m_Height: 40
+  m_Direction: 1
+  m_Center: {x: -9, y: 20, z: 20}
