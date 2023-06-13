@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3019534104247992393}
   - component: {fileID: 2182083974345396204}
   - component: {fileID: 4155879735085169446}
+  - component: {fileID: 2276672669338257249}
   m_Layer: 0
   m_Name: Colonne01_White
   m_TagString: Untagged
@@ -83,3 +84,16 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &2276672669338257249
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2498471852680239859}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 3.4457245, y: 20.636887, z: 3.9838362}
+  m_Center: {x: -0.12414551, y: 10.296169, z: -0.030343533}

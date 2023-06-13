@@ -673,6 +673,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Colonne02_Black
       objectReference: {fileID: 0}
+    - target: {fileID: 5921871857576164380, guid: 80d3c43e7e1753d46a7cb1ff439d7bbc,
+        type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5921871857576164380, guid: 80d3c43e7e1753d46a7cb1ff439d7bbc,
+        type: 3}
+      propertyPath: m_Materials.Array.data[1]
+      value: 
+      objectReference: {fileID: 2100000, guid: 6eaf97a47c6269641a7a89a6b62f7742, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 80d3c43e7e1753d46a7cb1ff439d7bbc, type: 3}
 --- !u!1001 &228178906
@@ -1753,6 +1763,11 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2785650638166876341, guid: dbf146dd0d5acac4faa9148065bc4e1f,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: e901051aaf39b434497ce2db3c556cea, type: 2}
     - target: {fileID: 3955201314003688410, guid: dbf146dd0d5acac4faa9148065bc4e1f,
         type: 3}
       propertyPath: m_RootOrder

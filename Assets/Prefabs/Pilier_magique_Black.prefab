@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1082230997355464566}
   - component: {fileID: 4083358376002914515}
   - component: {fileID: 2256294098037505049}
+  - component: {fileID: 3362652232505500218}
   m_Layer: 0
   m_Name: Pilier_magique_Black
   m_TagString: Untagged
@@ -83,3 +84,16 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &3362652232505500218
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310480055484177868}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 2.6674519, y: 2.6674495, z: 10.773097}
+  m_Center: {x: 0, y: -0.0000014305116, z: -5.373786}

@@ -11,6 +11,9 @@ GameObject:
   - component: {fileID: 3955201314003688410}
   - component: {fileID: 93565377184142463}
   - component: {fileID: 2785650638166876341}
+  - component: {fileID: 1634698169372558429}
+  - component: {fileID: 7518926423367613568}
+  - component: {fileID: 4765569604478164713}
   m_Layer: 0
   m_Name: Colonne_rectangulaire_Black
   m_TagString: Untagged
@@ -83,3 +86,42 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &1634698169372558429
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4442908849550737760}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 6.500592, y: 3.9318905, z: 6.500591}
+  m_Center: {x: 0.0000076293945, y: 30.424694, z: 0.00832653}
+--- !u!65 &7518926423367613568
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4442908849550737760}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 4.500593, y: 22.364216, z: 4.500592}
+  m_Center: {x: 0.000008583069, y: 16.284834, z: 0.008326054}
+--- !u!65 &4765569604478164713
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4442908849550737760}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 6.500592, y: 4.425377, z: 6.500591}
+  m_Center: {x: 0.0000076293945, y: 2.1779518, z: 0.00832653}

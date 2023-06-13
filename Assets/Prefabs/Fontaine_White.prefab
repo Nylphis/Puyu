@@ -11,6 +11,10 @@ GameObject:
   - component: {fileID: 5498871809078464053}
   - component: {fileID: 8926188697951863184}
   - component: {fileID: 6630642366394398042}
+  - component: {fileID: 4262098388395156834}
+  - component: {fileID: 8089969613839648583}
+  - component: {fileID: 1142257987040207865}
+  - component: {fileID: 4540093950324816650}
   m_Layer: 0
   m_Name: Fontaine_White
   m_TagString: Untagged
@@ -83,3 +87,55 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &4262098388395156834
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5117279304467109007}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 3.8299446, y: 9.186401, z: 4.084095}
+  m_Center: {x: -0.12089157, y: 11.468941, z: 0.081007004}
+--- !u!65 &8089969613839648583
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5117279304467109007}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 15.069315, y: 1.7816796, z: 14.89109}
+  m_Center: {x: -0.060751915, y: 0.86704946, z: 0.23630905}
+--- !u!65 &1142257987040207865
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5117279304467109007}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 10.412163, y: 2.115624, z: 10.587509}
+  m_Center: {x: -0.036088943, y: 3.1433914, z: -0.0664711}
+--- !u!65 &4540093950324816650
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5117279304467109007}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 7.989914, y: 1.3611336, z: 7.9958916}
+  m_Center: {x: 0.002357483, y: 5.2432556, z: 0.06791496}

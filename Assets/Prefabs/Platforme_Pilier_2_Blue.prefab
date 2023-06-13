@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 1691100183613570455}
   - component: {fileID: 2366682550219141682}
   - component: {fileID: 521523055076148984}
+  - component: {fileID: 1699925733517496508}
+  - component: {fileID: 1780992205116234735}
   m_Layer: 0
   m_Name: Platforme_Pilier_2_Blue
   m_TagString: Untagged
@@ -83,3 +85,29 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &1699925733517496508
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2034551729085884205}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 5.0193195, y: 8.672304, z: 5.0193176}
+  m_Center: {x: -0.0000009536743, y: 4.320076, z: 0}
+--- !u!65 &1780992205116234735
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2034551729085884205}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 11.019321, y: 1.7301197, z: 11.019321}
+  m_Center: {x: 0, y: 10.119458, z: 0}

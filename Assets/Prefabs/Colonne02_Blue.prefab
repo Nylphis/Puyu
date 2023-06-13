@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4784401464865474419}
   - component: {fileID: 8487667219502024918}
   - component: {fileID: 5921871857576164380}
+  - component: {fileID: 5178030211247816135}
   m_Layer: 0
   m_Name: Colonne02_Blue
   m_TagString: Untagged
@@ -83,3 +84,16 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &5178030211247816135
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5273235106744114633}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 3.7816257, y: 27.03331, z: 3.9870644}
+  m_Center: {x: 0.08787441, y: 13.487629, z: 0.010879517}
