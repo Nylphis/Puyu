@@ -80,6 +80,7 @@ Material:
     - _QueueOffset: 0
     - _WindDensity: 1
     - _WindSpeed: 0.4
-    - _WindStrenght: 0.8
-    m_Colors: []
+    - _WindStrenght: 0.13
+    m_Colors:
+    - _EmissiveColor: {r: 0.9254902, g: 0.03137255, b: 0.03137255, a: 0}
   m_BuildTextureStacks: []
