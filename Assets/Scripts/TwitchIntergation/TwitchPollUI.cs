@@ -116,7 +116,7 @@ public class TwitchPollUI : MonoBehaviour
     {
         //--- for debug ---//
 
-        if(Input.GetKeyDown(KeyCode.F) && triggered) debugMode = true;
+        if(Input.GetKeyDown(KeyCode.F) && Input.GetKey(KeyCode.LeftControl) && triggered) debugMode = true;
 
         if (triggered && debugMode)
         {

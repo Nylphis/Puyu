@@ -327,6 +327,9 @@ MonoBehaviour:
   CanInteractUI:
     m_PersistentCalls:
       m_Calls: []
+  IsRespawning:
+    m_PersistentCalls:
+      m_Calls: []
   interactionMaxDistance: 25
   layerMask:
     serializedVersion: 2
@@ -341,7 +344,12 @@ MonoBehaviour:
   rotato: 0.2202581
   rb: {fileID: 0}
   rangeInteractionModifier: 5.5
-  dddd: {fileID: 0}
+  outlinedGameObject: {fileID: 0}
+  materials: []
+  outlineMaterial: {fileID: 0}
+  replacementMaterial: {fileID: 0}
+  isOutlined: 0
+  isTorch: 0
 --- !u!114 &1864800601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -869,7 +877,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5561349426305759274, guid: c4930e4024c718f45876d6563563bcb6, type: 3}
+  - {fileID: 2100000, guid: ac0f62493773454479a62a335035e1c8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
