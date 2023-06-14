@@ -251,6 +251,8 @@ namespace GreatArcStudios
         public static Terrain readTerrain;
         public static Terrain readSimpleTerrain;
 
+        private bool isMainPanelActive;
+
         private SaveSettings saveSettings = new SaveSettings();
         /*
         //Color fade duration value
@@ -368,6 +370,8 @@ namespace GreatArcStudios
         /// </summary>
         public void Resume()
         {
+            isMainPanelActive = false;
+
             Time.timeScale = timeScale;
 
             mainPanel.SetActive(false);
@@ -390,7 +394,7 @@ namespace GreatArcStudios
              } */
         }
         /// <summary>
-        /// All the methods relating to qutting should be called here.
+        /// All the methods relating to quitting should be called here.
         /// </summary>
         public void quitOptions()
         {
@@ -448,9 +452,9 @@ namespace GreatArcStudios
                 pauseMenu.text = "Pause Menu";
             }
 
-            if (Input.GetKeyDown(KeyCode.Escape) && mainPanel.active == false)
+            if (Input.GetKeyDown(KeyCode.Escape) && mainPanel.active == false && isMainPanelActive == false)
             {
-
+                isMainPanelActive = true;
                 uiEventSystem.SetSelectedGameObject(defualtSelectedMain);
                 mainPanel.SetActive(true);
                 vidPanel.SetActive(false);
@@ -467,7 +471,8 @@ namespace GreatArcStudios
                      blurEffect.enabled = true;
                  }  */
             }
-            else if(Input.GetKeyDown(KeyCode.Escape) && mainPanel.active == true) {
+            /*
+            else if(Input.GetKeyDown(KeyCode.Escape) && mainPanel.active == true && isMainPanelActive == true) {
                 Time.timeScale = timeScale;
                 mainPanel.SetActive(false);
                 vidPanel.SetActive(false);
@@ -479,9 +484,19 @@ namespace GreatArcStudios
                     otherUIElements[i].gameObject.SetActive(true);
                 }
             }
-
-
-
+            */
+            else if (Input.GetKeyDown(KeyCode.Escape) && mainPanel.active == true && isMainPanelActive == true)
+            {
+                Resume();
+            }
+            else if (Input.GetKeyDown(KeyCode.Escape) && vidPanel.active == true)
+            {
+                cancelVideo();
+            }
+            else if (Input.GetKeyDown(KeyCode.Escape) && audioPanel.active == true)
+            {
+                cancelAudio();
+            }
         }
         /*
         void colorCrossfade()

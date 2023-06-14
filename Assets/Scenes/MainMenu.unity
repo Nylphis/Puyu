@@ -5740,6 +5740,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49fa125b8158c2e4ea7bbed92ebd6600, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mainScene: Scene_Mathieu
   linkedPanel: {fileID: 0}
   buttonType: 0
 --- !u!95 &1164129064
@@ -6335,7 +6336,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -4503416052431484313, guid: 5a72e9dfb6768344abcf2f6a39cf653b,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: cab9e042df79579408dbde72af345bc7, type: 3}
+  m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -10175,6 +10176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49fa125b8158c2e4ea7bbed92ebd6600, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mainScene: 
   linkedPanel: {fileID: 0}
   buttonType: 6
 --- !u!4 &4830564213650208097
@@ -10704,6 +10706,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49fa125b8158c2e4ea7bbed92ebd6600, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mainScene: 
   linkedPanel: {fileID: 0}
   buttonType: 2
 --- !u!4 &4830564215353438659
