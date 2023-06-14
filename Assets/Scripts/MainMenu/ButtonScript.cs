@@ -19,6 +19,7 @@ public class ButtonScript : MonoBehaviour
     /// Main menu level string used for loading the main menu. This means you'll need to type in the editor text box, the name of the main menu level, ie: "mainmenu";
     /// </summary>
     public String mainScene;
+    public GameObject levelLoader;
 
     private Animator animator;      //Get the animator of this button
     private bool disableOnce;       //Prevent sounds from other animations to play if it's the the right animation (like selected animation sounds that play when you play the press animation)
@@ -27,7 +28,7 @@ public class ButtonScript : MonoBehaviour
     private Coroutine selectedGOCoroutine;
     private Coroutine deactivatePanelCoroutine; 
     [SerializeField] private GameObject linkedPanel;
-    
+
     //You can add more button type if needed, just don't forget to add cases in the SwitchMenu function and references in the MainMenuManager script if you need them to launch a new menu screen
     public enum ButtonType 
     {
@@ -162,9 +163,10 @@ public class ButtonScript : MonoBehaviour
         
         switch (buttonType)
         {
-            case ButtonType.NewGame:
-                Application.LoadLevel(mainScene);
+            /*case ButtonType.NewGame:
+                levelLoader.GetComponent<LevelLoader>().LoadLevel(mainScene);
                 break;
+            */
             case ButtonType.Continue:
                 nextMenu = MainMenuManager.instance.continueScreen;
                 break;
