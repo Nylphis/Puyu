@@ -11,7 +11,9 @@ GameObject:
   - component: {fileID: 3317136363429926428}
   - component: {fileID: 7010818156075173823}
   - component: {fileID: 2016535763621242833}
-  - component: {fileID: -8023704738217568}
+  - component: {fileID: 393755326733174681}
+  - component: {fileID: 8290063576826702670}
+  - component: {fileID: 6110893731447766555}
   m_Layer: 0
   m_Name: Encadrement_porte_circulaire_Blue
   m_TagString: Untagged
@@ -84,17 +86,42 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &-8023704738217568
-MeshCollider:
+--- !u!65 &393755326733174681
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1707440174433841053}
-  m_Material: {fileID: 13400000, guid: 22774ebe3a93d654087b29abc8818de7, type: 2}
+  m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -433758748446983870, guid: 77eeab0233498d94796259c6683e1ae3, type: 3}
+  serializedVersion: 2
+  m_Size: {x: 1.6475298, y: 4.0490875, z: 1.6375198}
+  m_Center: {x: 0, y: 2.0245433, z: 4.843807}
+--- !u!65 &8290063576826702670
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707440174433841053}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1.6475298, y: 3.7586591, z: 1.6218948}
+  m_Center: {x: 0, y: 1.8793291, z: -4.9382286}
+--- !u!65 &6110893731447766555
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707440174433841053}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1.6475298, y: 1.6404972, z: 7.458847}
+  m_Center: {x: 0, y: 4.8947554, z: -0.022216797}
