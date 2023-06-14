@@ -163,7 +163,7 @@ public class EnigmaScript : MonoBehaviour
         count = this.transform.childCount;
         for (int i = count - activatedTorches.Count; i < count; i++)
         {
-            thisSymbol.transform.SetParent(this.transform, true);
+            this.transform.GetChild(i).transform.GetChild(0).transform.SetParent(this.transform, true);
         }
     }
 

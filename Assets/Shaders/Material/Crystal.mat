@@ -53,7 +53,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Smoothness: 0
-    - _TopLine: 0.794
+    - _TopLine: 1
     m_Colors:
     - _BaseColor: {r: 0.10373794, g: 0.5853137, b: 0.8867924, a: 1}
     - _BottomColor: {r: 0.16525583, g: 0.094357364, b: 0.8773585, a: 1}
