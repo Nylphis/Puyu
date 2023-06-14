@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEditor;
 using UnityEngine.EventSystems;
 using Debug = UnityEngine.Debug;
+using System;
 
 public class ButtonScript : MonoBehaviour
 {
@@ -13,7 +14,12 @@ public class ButtonScript : MonoBehaviour
         This script is made to be generic for every button, feel free to modify it as your wish and even change the structure of the code if you've found a better solution or 
         if it doesn't please you.
     */
-    
+
+    /// <summary>
+    /// Main menu level string used for loading the main menu. This means you'll need to type in the editor text box, the name of the main menu level, ie: "mainmenu";
+    /// </summary>
+    public String mainScene;
+
     private Animator animator;      //Get the animator of this button
     private bool disableOnce;       //Prevent sounds from other animations to play if it's the the right animation (like selected animation sounds that play when you play the press animation)
     private bool isAPanelSelected=false;      //To prevent the button animation to return to "deselected" when we press a settings button and have the settings menu's name highlighted when we are in the settings of this menu
@@ -157,7 +163,7 @@ public class ButtonScript : MonoBehaviour
         switch (buttonType)
         {
             case ButtonType.NewGame:
-                Application.LoadLevel(1);
+                Application.LoadLevel(mainScene);
                 break;
             case ButtonType.Continue:
                 nextMenu = MainMenuManager.instance.continueScreen;
