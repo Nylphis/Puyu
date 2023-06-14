@@ -121,6 +121,9 @@ MonoBehaviour:
   torchBaseColor: {r: 0, g: 0, b: 0, a: 0}
   torchColor: {x: 0, y: 0, z: 0, w: 0}
   tccp: []
+  enigmaGarbageCollector: {fileID: 0}
+  thisSymbol: {fileID: 0}
+  count: 0
   activationOrder: 0
   rightOrderCheck: 0
   hasFailed: 0
