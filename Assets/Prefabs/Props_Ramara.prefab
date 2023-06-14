@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 6687407862726656684}
   - component: {fileID: 8875052581041927782}
   - component: {fileID: 5368857780129738980}
-  - component: {fileID: 2861567357837401741}
   m_Layer: 0
   m_Name: Props_Ramara
   m_TagString: Untagged
@@ -99,16 +98,3 @@ CapsuleCollider:
   m_Height: 130
   m_Direction: 1
   m_Center: {x: 60, y: 215, z: 0}
---- !u!65 &2861567357837401741
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6929484278778910643}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 40, y: 140, z: 20}
-  m_Center: {x: 30, y: 70, z: 0}
