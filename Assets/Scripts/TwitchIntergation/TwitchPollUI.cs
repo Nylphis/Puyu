@@ -108,7 +108,7 @@ public class TwitchPollUI : MonoBehaviour
         if (triggered && !pollTimerIsUp && pMessage.Contains("!Code"))
         {
             ChatTextMessageUI = Instantiate(TextUI, ChatMessageUI.transform);
-            ChatTextMessageUI.transform.GetComponent<Text>().text = pChatter.Substring(0, pChatter.Length - 1) + " : " + pMessage;
+            ChatTextMessageUI.transform.GetComponent<Text>().text = pChatter.Substring(0, pChatter.Length - 1) + "  " + Regex.Match(pMessage, @"\d+").Value;
         }
     }
 
@@ -284,8 +284,9 @@ public class TwitchPollUI : MonoBehaviour
 
         if (!hasWon)
         {
-            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont voté pour le code:" + codeWinner + "\n"
-                                                        + "Malheureusement, vous n'avez pas reussit à trouver la solution" + "\n"
+            winnerPrompt.text = (int)percentageOfVotes + " °/o du chat ont voté pour le code " + codeWinner + "\n"
+                                                        + "Malheureusement," + "\n"
+                                                        + "vous n'avez pas trouver la solution" + "\n"
                                                         + "Essayer encore une fois!";
 
             if(codeWinner < 0 && percentageOfVotes < 0) winnerPrompt.text = "Malheureusement" + "\n" + "personne n'a voté" + "\n" + ":'(";
@@ -293,9 +294,10 @@ public class TwitchPollUI : MonoBehaviour
 
         if (hasWon)
         {
-            winnerPrompt.text = (int)percentageOfVotes + "% du chat ont voté pour le code :" + codeWinner + "\n"
-                                                        + "Bravo, vous avez reussit à trouver la bonne solution!" + "\n"
-                                                        + "Voici les " + namesOfWinners.Count + " gagnants qui ont voté pour la bonne solution" + "\n";
+            winnerPrompt.text = (int)percentageOfVotes + "°/o du chat ont voté pour le code :" + codeWinner + "\n"
+                                                        + "Bien joué! " + "\n" 
+                                                        + "Vous avez trouver la bonne solution!" + "\n"
+                                                        + "Voici les " + namesOfWinners.Count + " personnes qui ont voté pour la solution";
 
             bridge.transform.parent.tag = "Untagged";
             winnersTimeOnUI = winnersBaseTimeOnUI + (10 + winnersUsernames.Count) / (winnersUsernames.Count * 2 + 1);

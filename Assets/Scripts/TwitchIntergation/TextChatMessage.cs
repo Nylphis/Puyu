@@ -11,21 +11,27 @@ public class TextChatMessage : MonoBehaviour
     public Vector3 randomForceSet;
     public Vector3 originalForceSet;
     public Vector3 originalDirection;
+    public Vector3 position;
     public float updateTime;
     public float n;
+    public float baseY;
     public float y;
+
+    public RectTransform thisPos;
+    public Text text;
+    public Image image;
 
     public void Start()
     {
-        this.gameObject.transform.GetChild(0).gameObject.GetComponent<RectTransform>().sizeDelta = new Vector2(this.gameObject.GetComponent<Text>().text.Length * 8, 30);
+        image.gameObject.GetComponent<RectTransform>().sizeDelta = new Vector2(text.text.Length * 10 + 10, 30);
 
-        this.gameObject.transform.position = this.gameObject.transform.parent.transform.position;
+        this.gameObject.GetComponent<RectTransform>().position = this.gameObject.transform.parent.GetComponent<RectTransform>().position;
 
-        y = 127;
-        n = 0;
+        n = updateTime;
+        y = baseY;
 
         originalDirection = new Vector3(Random.Range(-1, 1), Random.Range(1, 1), Random.Range(-1, 1));
-        originalForceSet = new Vector3(Random.Range(1f, 2f), Random.Range(0.5f, 2f), Random.Range(0f, 0.02f));
+        originalForceSet = new Vector3(Random.Range(0.1f, 0.2f), Random.Range(0.5f, 0.2f), Random.Range(0f, 0.02f));
 
         SetRandomForce();
         SetRandomMovements();
@@ -33,7 +39,7 @@ public class TextChatMessage : MonoBehaviour
 
     public void Update()
     {
-        this.gameObject.transform.position += Vector3.MoveTowards(Vector3.zero, randomPositionSet, randomSpeedSet);
+        thisPos.anchoredPosition3D += randomPositionSet * randomSpeedSet;
 
         n -= Time.deltaTime;
         if(n < 0 )
@@ -43,10 +49,12 @@ public class TextChatMessage : MonoBehaviour
             n = updateTime;
         }
 
-        this.transform.GetComponent<Text>().color = new Color(255 / 255, 200 / 255, 200 / 255, y / 255);
-        y -= Time.deltaTime * 150;
+        y -= Time.deltaTime;
 
-        if(y < 0)
+        text.color = new Color(text.color.r, text.color.g, text.color.b, y / baseY);
+        image.color = new Color(image.color.r, image.color.g, image.color.b, y / baseY);
+
+        if (y < 0)
         {
             Destroy(this.gameObject);
         }
@@ -61,10 +69,9 @@ public class TextChatMessage : MonoBehaviour
 
     public void SetRandomForce()
     {
-        randomForceSet = new Vector3(randomForceSet.x * (originalForceSet.x + 1),
-                                     randomForceSet.y * (originalForceSet.y + 1),
-                                     randomForceSet.z * (originalForceSet.z + 1))
+        randomForceSet = new Vector3(randomForceSet.x * (originalForceSet.x + randomSpeedSet),
+                                     randomForceSet.y * (originalForceSet.y + randomSpeedSet),
+                                     randomForceSet.z * (originalForceSet.z + randomSpeedSet))
                                    + originalForceSet;
-
     }
 }
