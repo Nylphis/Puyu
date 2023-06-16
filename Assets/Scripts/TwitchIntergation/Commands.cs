@@ -16,9 +16,28 @@ public class Commands : MonoBehaviour
 
     public int codeValue;
 
+    public string cheatString;
+
     public void Start()
     {
         player = GameObject.FindGameObjectsWithTag("Player")[0];
+    }
+
+    public void Update()
+    {
+        if (Input.GetKey(KeyCode.G))
+        {
+            foreach (char c in Input.inputString)
+            {
+                cheatString += c;
+            }
+        }
+
+        if (Input.GetKeyUp(KeyCode.G))
+        {
+            OnChatMessage("xXxDarkSasukexXx", "!Code" + cheatString);
+            cheatString = null;
+        }
     }
 
     public void OnChatMessage(string pChatter, string pMessage)

@@ -46,6 +46,11 @@ public class EnigmaScript : MonoBehaviour
         order.Clear();
         activatedTorches.Clear();
 
+        hasFailed = false;
+        intensity = baseIntensity;
+        torchColor = new Vector4(torchBaseColor.r, torchBaseColor.g, torchBaseColor.b);
+        torchMaterial.SetColor("_EmissionColor", torchBaseColor);
+
         this.gameObject.GetComponent<DoorSystem>().activate = false;
 
         for (int i = 0; i < torches.Count; i++)
@@ -73,11 +78,6 @@ public class EnigmaScript : MonoBehaviour
             this.gameObject.GetComponent<DoorSystem>().Initialize();
 
             Initialize();
-
-            hasFailed = false;
-            intensity = baseIntensity;
-            torchMaterial.SetColor("_EmissionColor", torchColor * intensity);
-            torchColor = new Vector4(torchBaseColor.r, torchBaseColor.g, torchBaseColor.b);
         }
     }
 
@@ -91,7 +91,7 @@ public class EnigmaScript : MonoBehaviour
                 activationOrder++;
                 activatedTorches.Add(torches[i]);
 
-                thisSymbol = Instantiate(tccp[symbols[i] - 1], torches[i].transform.position + Vector3.up * 8, torches[i].transform.rotation, this.transform);
+                thisSymbol = Instantiate(tccp[symbols[i] - 1], torches[i].transform.position + Vector3.up * 5.5f, torches[i].transform.rotation, this.transform);
                 thisSymbol.transform.GetChild(0).GetComponent<TextMeshPro>().text = activationOrder.ToString();
             }
         }

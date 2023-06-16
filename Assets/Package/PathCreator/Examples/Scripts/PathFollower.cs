@@ -11,6 +11,12 @@ namespace PathCreation.Examples
         public float speed = 5;
         float distanceTravelled;
 
+        private bool doOnce = false;
+
+        void Awake()
+        {
+            doOnce = false;
+        }
         void Start() {
             if (pathCreator != null)
             {
@@ -26,6 +32,15 @@ namespace PathCreation.Examples
                 distanceTravelled += speed * Time.deltaTime;
                 transform.position = pathCreator.path.GetPointAtDistance(distanceTravelled, endOfPathInstruction);
                 transform.rotation = pathCreator.path.GetRotationAtDistance(distanceTravelled, endOfPathInstruction);
+            }
+
+            if (endOfPathInstruction == EndOfPathInstruction.Destroy && transform.position == pathCreator.path.GetPoint(pathCreator.path.NumPoints - 1))
+            {
+                if (doOnce == false)
+                {
+                    doOnce = true;
+                    Destroy(gameObject);
+                }
             }
         }
 
