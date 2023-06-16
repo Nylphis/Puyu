@@ -91,7 +91,7 @@ public class EnigmaScript : MonoBehaviour
                 activationOrder++;
                 activatedTorches.Add(torches[i]);
 
-                thisSymbol = Instantiate(tccp[symbols[i] - 1], torches[i].transform.position + Vector3.up * 8, torches[i].transform.rotation, this.transform);
+                thisSymbol = Instantiate(tccp[symbols[i] - 1], torches[i].transform.position + Vector3.up * 5.5f, torches[i].transform.rotation, this.transform);
                 thisSymbol.transform.GetChild(0).GetComponent<TextMeshPro>().text = activationOrder.ToString();
             }
         }
