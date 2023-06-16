@@ -21424,9 +21424,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  url: irc.chat.twitch.tv
-  port: 6667
-  username: Azzrenoza
   channelName: azzrenoza
   oAuth: oauth:e9umgjgz64nxgq0avwg4apbogkffyb
   message: 
@@ -21434,6 +21431,14 @@ MonoBehaviour:
   splitPoint: 0
   chatter: 
   msg: 
+  inGame: 1
+  hasConnectedToTwitch: 0
+  hasConnectedToTheChannel: 0
+  channelNameText: {fileID: 0}
+  oAuthText: {fileID: 0}
+  connectionStatusMessage: {fileID: 0}
+  playButton: {fileID: 0}
+  fakeButton: {fileID: 0}
 --- !u!1 &967782529
 GameObject:
   m_ObjectHideFlags: 0
@@ -50177,7 +50182,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1701059210}
-  m_LocalRotation: {x: 0.09853668, y: 0.0043420615, z: -0.00042994885, w: 0.99512386}
+  m_LocalRotation: {x: 0.09853668, y: 0.0043420526, z: -0.00042994798, w: 0.99512386}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -51434,17 +51439,17 @@ PrefabInstance:
     - target: {fileID: 4768042315475237599, guid: 2bd9b89e4215f6948aeffe4428dd68c5,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 435.99957
+      value: 460.3
       objectReference: {fileID: 0}
     - target: {fileID: 4768042315475237599, guid: 2bd9b89e4215f6948aeffe4428dd68c5,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -154.6214
+      value: -157.4
       objectReference: {fileID: 0}
     - target: {fileID: 4768042315475237599, guid: 2bd9b89e4215f6948aeffe4428dd68c5,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12.567672
+      value: -33.5
       objectReference: {fileID: 0}
     - target: {fileID: 4768042315475237599, guid: 2bd9b89e4215f6948aeffe4428dd68c5,
         type: 3}
