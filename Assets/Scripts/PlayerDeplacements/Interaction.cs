@@ -104,18 +104,25 @@ public class Interaction : MonoBehaviour
                 if(hitColliders[0].transform.tag == "Torch" && !hitColliders[0].transform.GetChild(0).gameObject.activeInHierarchy) replacementMaterial = outlineMaterial;
             }
         }
+
         if (isTorch && !isOutlined)
         {
-            materials[0] = outlinedGameObject.GetComponent<Renderer>().material;
-            materials[1] = replacementMaterial;
-            outlinedGameObject.GetComponent<Renderer>().materials = materials;
+            for (int i = 0; i < 2; i++)
+            {
+                materials[0] = outlinedGameObject.transform.GetChild(2).transform.GetChild(i).GetComponent<Renderer>().material;
+                materials[1] = replacementMaterial;
+                outlinedGameObject.transform.GetChild(2).transform.GetChild(i).GetComponent<Renderer>().materials = materials;
+            }
         }
 
         if (!isTorch && !isOutlined)
         {
-            materials[0] = outlinedGameObject.transform.GetChild(1).GetComponent<Renderer>().material;
-            materials[1] = replacementMaterial;
-            outlinedGameObject.transform.GetChild(1).GetComponent<Renderer>().materials = materials;
+            for(int i = 0; i < 2; i++)
+            {
+                materials[0] = outlinedGameObject.transform.GetChild(i).GetComponent<Renderer>().material;
+                materials[1] = replacementMaterial;
+                outlinedGameObject.transform.GetChild(i).GetComponent<Renderer>().materials = materials;
+            }
         }
 
         if (hitColliders.Length > 0)
