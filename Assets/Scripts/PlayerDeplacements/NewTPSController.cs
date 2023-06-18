@@ -7,121 +7,133 @@ using UnityEngine.InputSystem;
 
 public class NewTPSController : MonoBehaviour
 {
+    [Header("Setup field")]
+    [SerializeField] private CharacterController controller;
+    [SerializeField] private LayerMask groundMask;
+    [SerializeField] private float groundCheckSphereRadius = 0.1f;
+    [SerializeField] private GameObject groundCheck;
+    [SerializeField] [Range(0,30)] private float mouseSensivityMultiplier = 10f;
 
-    //inputs fields
-    private ThirdPersonActionsAsset playerActionsAsset;
-    private InputAction move;
 
-    //movement fields
-    private Rigidbody rb;
     [Header("Movement values")]
-    [SerializeField]
-    private float movementForce = 1f;
-    [SerializeField]
-    private float runSpeed = 2f;
-    [SerializeField]
-    private float jumpForce = 5f;
-    [SerializeField]
-    private float maxSpeed = 5f;
-    [SerializeField]
-    private float fallSpeed = 5f;
-    [SerializeField]
-    private float groundCheckDistance = 1f;
+    [SerializeField] [Range(0,20)] private float speed = 10f;
+    [SerializeField] [Range(0,50)] private float runSpeed = 20f;
+    [SerializeField] [Range(0,5)] private float jumpHeight = 3.5f;
+    [SerializeField] [Range(-100,0)] private float gravity = -30f;
+    [SerializeField] [Range(0,10)] private float runAcceleration = 2f;
+    [SerializeField] [Range(0,100)] private float rotationSpeed = 10f;
+    [SerializeField] private bool keepRunActive;
 
-    private float defaultSpeed;
-    private Vector3 forceDirection = Vector3.zero;
-    private bool isRunning = false;
+    [Header("Cinemachine Camera Reference")]
+    [SerializeField] private Camera playerCamera;
+    [SerializeField] private Cinemachine.CinemachineFreeLook cinemachineFreelook;
 
     [Header("Animator reference")]
     public Animator animator;
-    [Range(0f, 10f)]
-    public float blendSpeed = 1f;
+    [Range(0f, 10f)] public float  blendSpeed = 1f;
     private float blendThreshold;
 
-    // camera fields
-    [Header("Cinemachine Camera Reference")]
-    [SerializeField]
-    private Camera playerCamera;
+    private Vector2 horizontalInput;
+    private Vector3 horizontalVelocity;
+    private Vector3 verticalVelocity = Vector3.zero;
+    private bool isGrounded;
+    private bool isJumping;
+    private bool isRunning;
+    private float defaultSpeed;
+    private float timeSinceLastMove;
+    private float timeThreshold = 0.2f;
+    private float baseSensivityX;
+    private float baseSensivityY;
 
-    private void Awake()
+    private void Awake() 
     {
         Cursor.lockState = CursorLockMode.Locked;
-        defaultSpeed = movementForce;
-        rb = this.GetComponent<Rigidbody>();
-        playerActionsAsset = new ThirdPersonActionsAsset();
-        move = playerActionsAsset.PlayerAction.Move;
+        defaultSpeed = speed;
+        baseSensivityX = cinemachineFreelook.m_XAxis.m_MaxSpeed;
+        baseSensivityY = cinemachineFreelook.m_YAxis.m_MaxSpeed;
     }
 
-    //Enable or disable the PlayerAction input map
-    private void OnEnable()
+    private void Update() 
     {
-        playerActionsAsset.PlayerAction.Jump.started += Dojump;
-        playerActionsAsset.PlayerAction.Run.started += Run;
-        move = playerActionsAsset.PlayerAction.Move;
-        playerActionsAsset.PlayerAction.Enable();
-    }
-    private void OnDisable()
-    {
-        playerActionsAsset.PlayerAction.Jump.started -= Dojump;
-        playerActionsAsset.PlayerAction.Run.started += Run;
-        playerActionsAsset.PlayerAction.Disable();
-    }
-
-    private void Update()
-    {
-        //add velocity to the rigidbody
-        forceDirection += move.ReadValue<Vector2>().x * GetCameraRight(playerCamera) * movementForce;
-        forceDirection += move.ReadValue<Vector2>().y * GetCameraForward(playerCamera) * movementForce;
-
         AnimMoveTransition();
+        MouseSensivity();
     }
-
     private void FixedUpdate()
     {
-        rb.AddForce(forceDirection, ForceMode.Impulse);
-        forceDirection = Vector3.zero;
+        isGrounded = Physics.CheckSphere(groundCheck.transform.position, groundCheckSphereRadius, groundMask);
 
-        //make the player fall faster
-        if (rb.velocity.y < 0f)
+        if(isGrounded)
         {
-            rb.velocity -= Vector3.down * Physics.gravity.y * fallSpeed * Time.fixedDeltaTime;
+            verticalVelocity.y = 0;
         }
 
-        //regulate max speed
-        Vector3 horizontalVelocity = rb.velocity;
-        horizontalVelocity.y = 0;
-        if (horizontalVelocity.sqrMagnitude > maxSpeed * maxSpeed)
+        horizontalVelocity = (GetCameraRight(playerCamera) * horizontalInput.x + GetCameraForward(playerCamera) * horizontalInput.y) * speed;
+        controller.Move(horizontalVelocity * Time.deltaTime);
+
+        if (isJumping)
         {
-            rb.velocity = horizontalVelocity.normalized * maxSpeed + Vector3.up * rb.velocity.y;
+            if(isGrounded)
+            {
+                verticalVelocity.y = Mathf.Sqrt(-2f * jumpHeight * gravity);
+            }
+            isJumping = false;
         }
 
-        //disable run if the player is not moving
-        if (rb.velocity.magnitude <= 0.5f)
-        {
-            isRunning = false;
-            movementForce = defaultSpeed;
-        }
+        verticalVelocity.y += gravity * Time.deltaTime;
+        controller.Move(verticalVelocity * Time.deltaTime);
 
         LookAt();
-    }
 
-    //make the player always look in the opposite direction of the camera
-    private void LookAt()
-    {
-        Vector3 direction = rb.velocity;
-        direction.y = 0f;
+        if(!keepRunActive) // make the player stop running when he stop moving (can be disable in the inspector)
+        {     
+            if (horizontalVelocity.magnitude > 0.01f) // Check if the player move
+            {
+                timeSinceLastMove = Time.time; //Update the time since the last player move
+            }
 
-        if (move.ReadValue<Vector2>().sqrMagnitude > 0.1f && direction.sqrMagnitude > 0.1f)
+            if (Time.time - timeSinceLastMove > timeThreshold && horizontalVelocity.magnitude <= 0.01f)
+            {
+                isRunning = false;
+            }
+        }
+
+        if (!isRunning)
         {
-            this.rb.rotation = Quaternion.LookRotation(direction, Vector3.up);
+            speed = Mathf.Lerp(speed, defaultSpeed, Time.deltaTime * runAcceleration);
         }
         else
         {
-            rb.angularVelocity = Vector3.zero;
+            speed = Mathf.Lerp(speed, runSpeed, Time.deltaTime * runAcceleration);
         }
     }
 
-    //move camera based on mouse or right stick inputs
+//get the move value send by the playerInputManager
+    public void ReceiveInput (Vector2 _horizontalInput)
+    {
+        horizontalInput = _horizontalInput;
+    }
+
+//activate jump (movement and animation)
+    public void OnJumpPressed()
+    {
+        animator.SetTrigger("Jump");
+        isJumping = true;
+    }
+
+//switch if run is true or false
+    public void OnRunPressed ()
+    {
+        if (!isRunning)
+        {
+            isRunning = true;
+        }
+        else
+        {
+            isRunning = false;
+        }
+    }
+
+//get the forward and right vector of the assigned camera
     private Vector3 GetCameraRight(Camera playerCamera)
     {
         Vector3 right = playerCamera.transform.right;
@@ -135,47 +147,43 @@ public class NewTPSController : MonoBehaviour
         return forward.normalized;
     }
 
-    //jump if the player is on the ground
-    private void Dojump(InputAction.CallbackContext obj)
+//make the player look in the opposite direction of the camera when going forward
+    private void LookAt()
     {
-        if (IsGrounded())
-        {
-            forceDirection += Vector3.up * jumpForce;
-            animator.SetTrigger("Jump");
-        }
-        Debug.Log(IsGrounded());
-    }
+        /*
+        float direction = horizontalInput.magnitude;
 
-    //run if the player press on a specified key
-    private void Run(InputAction.CallbackContext context)
-    {
-        if (!isRunning)
+        if(direction != 0f)
         {
-            isRunning = true;
-            movementForce = runSpeed;
+            transform.rotation = Quaternion.LookRotation(GetCameraForward(playerCamera), Vector3.up);
         }
         else
         {
-            isRunning = false;
-            movementForce = defaultSpeed;
+            transform.rotation = Quaternion.LookRotation(controller.Move(), Vector3.up);
+        }
+        */
+
+        Vector3 direction = horizontalVelocity;
+        direction.y = 0f;
+
+        if(horizontalVelocity.sqrMagnitude > 0.1f && direction.sqrMagnitude > 0.1f)
+        {
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction, Vector3.up), rotationSpeed *Time.deltaTime);
         }
     }
 
-    //check if the player is on the ground, the float value in the "if" method depends of the size of the object
-    private bool IsGrounded()
+//draw the ground check sphere
+    private void OnDrawGizmosSelected()
     {
-        Ray ray = new Ray(transform.GetChild(0).transform.position + Vector3.up * 0.25f, Vector3.down);
-        if (Physics.Raycast(ray, out RaycastHit hit, groundCheckDistance))
-            return true;
-        else
-            return false;
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(groundCheck.transform.position, groundCheckSphereRadius);
     }
 
-    //change the blend and blend speed between the animations of : idle, walk and run
+//change the blend and blend speed between the animations of : idle, walk and run
     private void AnimMoveTransition()
     {
-
-        if (move.ReadValue<Vector2>() != Vector2.zero)
+        
+        if (horizontalInput.magnitude != 0f)
         {
             blendThreshold = Mathf.Lerp(blendThreshold, 0.5f, Time.deltaTime * blendSpeed);
 
@@ -188,9 +196,17 @@ public class NewTPSController : MonoBehaviour
         {
             blendThreshold = Mathf.Lerp(blendThreshold, 0f, Time.deltaTime * blendSpeed);
         }
-        //Debug.Log(blendThreshold);
-        //Debug.Log(rb.velocity.magnitude);
-        animator.SetFloat("Blend", blendThreshold);
 
+        animator.SetFloat("Blend", blendThreshold);
+        
+    }
+
+//update the mouse sensivity of the cinemachine freelook camera
+    public void MouseSensivity()
+    {
+        cinemachineFreelook.m_XAxis.m_MaxSpeed = (baseSensivityX * mouseSensivityMultiplier / 10);
+        cinemachineFreelook.m_YAxis.m_MaxSpeed = (baseSensivityY * mouseSensivityMultiplier / 10);
+        print(cinemachineFreelook.m_XAxis.m_MaxSpeed);
+        print(cinemachineFreelook.m_YAxis.m_MaxSpeed);
     }
 }
