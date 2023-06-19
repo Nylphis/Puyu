@@ -96,8 +96,13 @@ public class TwitchPollUI : MonoBehaviour
         j = 0;
         w = 0;
 
-        bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
-        bridgeRotation = bridge.transform.rotation.eulerAngles.y - 90;
+        try
+        {
+            bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
+            bridgeRotation = bridge.transform.rotation.eulerAngles.y - 90;
+        } 
+        catch(NullReferenceException) { }
+
     }
 
     public void OnInteractAction(bool isTriggered)
