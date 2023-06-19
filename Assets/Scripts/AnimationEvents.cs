@@ -7,13 +7,13 @@ public class AnimationEvents : MonoBehaviour
 {
     public void ActiveCollider()
     {
-        MeshCollider meshCollider = gameObject.GetComponent<MeshCollider>();
-        meshCollider.gameObject.SetActive(true);
+        Collider collider = gameObject.GetComponent<MeshCollider>();
+        collider.enabled = true;
     }
     public void DisableCollider()
     {
-        MeshCollider meshCollider = gameObject.GetComponent<MeshCollider>();
-        meshCollider.gameObject.SetActive(false);
+        Collider collider = gameObject.GetComponent<MeshCollider>();
+        collider.enabled = false;
     }
 
     public void ActiveMesh()
