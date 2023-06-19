@@ -16,7 +16,7 @@ public class StartShaderAnimation : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
-            animator.SetTrigger(startTrigger);
+            StartAnim();
         }
     }
 
@@ -25,7 +25,17 @@ public class StartShaderAnimation : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
-            animator.SetTrigger(endTrigger);
+            EndAnim();
         }
+    }
+
+    public void StartAnim()
+    {
+        animator.SetTrigger(startTrigger);
+    }
+
+    public void EndAnim()
+    {
+        animator.SetTrigger(endTrigger);
     }
 }
