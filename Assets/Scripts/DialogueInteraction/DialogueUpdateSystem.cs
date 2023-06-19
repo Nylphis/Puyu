@@ -231,11 +231,13 @@ public class DialogueUpdateSystem : MonoBehaviour
             {
                 imageSymbol.alpha -= 0.25f * Time.deltaTime;
                 inputText.color -= new Color(0, 0, 0, 0.25f * Time.deltaTime * speedMultiplier);
+                DialoguesTriggered[DialoguesTriggered.Count - 1].transform.GetChild(0).GetChild(0).GetComponent<Animator>().enabled = true;
             }
 
             if(imageComponent.color.a <= 0 && imageSymbol.alpha <= 0)
             {
                 isDialogueTriggered = false;
+                DialoguesTriggered[DialoguesTriggered.Count - 1].transform.GetChild(0).GetChild(0).GetComponent<Animator>().enabled = false;
             }
         }
     }

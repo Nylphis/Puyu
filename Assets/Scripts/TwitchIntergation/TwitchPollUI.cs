@@ -71,6 +71,7 @@ public class TwitchPollUI : MonoBehaviour
     {
         pollTimerSpeed = 360 / pollBaseTime;
         baseImagePosition = backgroundImage.anchoredPosition3D;
+        player = GameObject.FindGameObjectsWithTag("Player")[0];
         InitializePoll();
     }
 
@@ -88,6 +89,7 @@ public class TwitchPollUI : MonoBehaviour
         winnerPrompt.enabled = false;
         promptBackground.enabled = false;
         backgroundImage.anchoredPosition3D = baseImagePosition;
+        pollTimerUI.gameObject.SetActive(true);
         ready.SetActive(false);
         go.SetActive(false);
         i = 0;
@@ -186,6 +188,7 @@ public class TwitchPollUI : MonoBehaviour
                     ready.SetActive(false);
                     go.SetActive(false);
                     state++;
+                    pollTimerUI.gameObject.SetActive(false);
                 }
                 break;
 
