@@ -56,7 +56,7 @@ VisualEffect:
       m_Array: []
     m_Vector4f:
       m_Array:
-      - m_Value: {x: 0.027999999, y: 0.002799999, z: 0.015137827, w: 1}
+      - m_Value: {x: 0.05660379, y: 0.05660379, z: 0.05660379, w: 1}
         m_Name: Color
         m_Overridden: 1
     m_Uint:
@@ -177,7 +177,7 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: d5c830d3ea18ebf42a5933f50d2b56db, type: 2}
-  - {fileID: 2100000, guid: e8b5b895a7b94a249a24c2db82ad685c, type: 2}
+  - {fileID: 2100000, guid: 0586395c1b727d141ad5d4d1099226fd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
