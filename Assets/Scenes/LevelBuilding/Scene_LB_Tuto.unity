@@ -16008,8 +16008,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1648136173}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 24.44397, y: -22.06, z: -10.9}
-  m_LocalScale: {x: 16.527224, y: 16.527224, z: 16.527224}
+  m_LocalPosition: {x: 2.7, y: -22.06, z: 0.5}
+  m_LocalScale: {x: 9.809443, y: 13.897742, z: 13.897742}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
