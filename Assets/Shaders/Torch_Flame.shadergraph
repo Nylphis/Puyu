@@ -149,6 +149,9 @@
         },
         {
             "m_Id": "ff1765f472984b7997aa4ec6192f1acc"
+        },
+        {
+            "m_Id": "1291881587594176bd6fa6e9d401345a"
         }
     ],
     "m_GroupDatas": [],
@@ -164,6 +167,20 @@
             "m_InputSlot": {
                 "m_Node": {
                     "m_Id": "58f2a1f0b9b74b9680545752342ad5aa"
+                },
+                "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "1291881587594176bd6fa6e9d401345a"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "00ed7c7b25cc4d37af34303be73dc734"
                 },
                 "m_SlotId": 0
             }
@@ -785,6 +802,41 @@
     "m_Slots": [
         {
             "m_Id": "69a56d10bc064efe960c273d36c852c1"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "d9fc3e55477e49cd93109a5ce8d09e50"
+    }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "1291881587594176bd6fa6e9d401345a",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 2793.599853515625,
+            "y": -188.0,
+            "width": 105.60009765625,
+            "height": 33.60002136230469
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "6fdf7f915c8c4a9eb02ac4abe72becbf"
         }
     ],
     "synonyms": [],
@@ -2297,6 +2349,31 @@
         "e32": 0.0,
         "e33": 1.0
     }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+    "m_ObjectId": "6fdf7f915c8c4a9eb02ac4abe72becbf",
+    "m_Id": 0,
+    "m_DisplayName": "Color",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_Labels": []
 }
 
 {
@@ -4404,9 +4481,9 @@
     "hlslDeclarationOverride": 0,
     "m_Hidden": false,
     "m_Value": {
-        "r": 0.007843137718737126,
-        "g": 0.011274510063230992,
-        "b": 0.054411765187978747,
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
         "a": 0.0
     },
     "isMainColor": false,
