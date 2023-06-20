@@ -89,6 +89,8 @@ public class Interaction : MonoBehaviour
             isOutlined = false;
         }
 
+        materials = new Material[2];
+
         replacementMaterial = null;
 
         if (hitColliders.Length > 0)
@@ -109,8 +111,9 @@ public class Interaction : MonoBehaviour
         {
             for (int i = 0; i < 2; i++)
             {
+                if (replacementMaterial == null) materials = new Material[1];
                 materials[0] = outlinedGameObject.transform.GetChild(2).transform.GetChild(i).GetComponent<Renderer>().material;
-                materials[1] = replacementMaterial;
+                if (replacementMaterial != null) materials[1] = replacementMaterial;
                 outlinedGameObject.transform.GetChild(2).transform.GetChild(i).GetComponent<Renderer>().materials = materials;
             }
         }
@@ -119,8 +122,9 @@ public class Interaction : MonoBehaviour
         {
             for(int i = 0; i < 2; i++)
             {
+                if (replacementMaterial == null) materials = new Material[1];
                 materials[0] = outlinedGameObject.transform.GetChild(i).GetComponent<Renderer>().material;
-                materials[1] = replacementMaterial;
+                if (replacementMaterial != null) materials[1] = replacementMaterial;
                 outlinedGameObject.transform.GetChild(i).GetComponent<Renderer>().materials = materials;
             }
         }

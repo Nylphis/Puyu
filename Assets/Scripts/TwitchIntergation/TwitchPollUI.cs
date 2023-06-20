@@ -71,6 +71,7 @@ public class TwitchPollUI : MonoBehaviour
     {
         pollTimerSpeed = 360 / pollBaseTime;
         baseImagePosition = backgroundImage.anchoredPosition3D;
+        player = GameObject.FindGameObjectsWithTag("Player")[0];
         InitializePoll();
     }
 
@@ -88,14 +89,20 @@ public class TwitchPollUI : MonoBehaviour
         winnerPrompt.enabled = false;
         promptBackground.enabled = false;
         backgroundImage.anchoredPosition3D = baseImagePosition;
+        pollTimerUI.gameObject.SetActive(true);
         ready.SetActive(false);
         go.SetActive(false);
         i = 0;
         j = 0;
         w = 0;
 
-        bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
-        bridgeRotation = bridge.transform.rotation.eulerAngles.y - 90;
+        try
+        {
+            bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
+            bridgeRotation = bridge.transform.rotation.eulerAngles.y - 90;
+        } 
+        catch(NullReferenceException) { }
+
     }
 
     public void OnInteractAction(bool isTriggered)
@@ -186,6 +193,7 @@ public class TwitchPollUI : MonoBehaviour
                     ready.SetActive(false);
                     go.SetActive(false);
                     state++;
+                    pollTimerUI.gameObject.SetActive(false);
                 }
                 break;
 
