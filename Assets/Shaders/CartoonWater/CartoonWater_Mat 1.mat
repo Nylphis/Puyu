@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: CartoonWater_Mat
+  m_Name: CartoonWater_Mat 1
   m_Shader: {fileID: -6465566751694194690, guid: 4f90042b0ada4674f9bf056959ea200f,
     type: 3}
   m_ValidKeywords: []
@@ -43,7 +43,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 1
     - _RippleDisolve: 5
-    - _RippleScale: 15
+    - _RippleScale: 30
     - _RippleSpeed: 0.75
     - _Transparency: 2.5
     m_Colors:
