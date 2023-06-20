@@ -47,10 +47,10 @@ Material:
     - _RippleSpeed: 0.75
     - _Transparency: 2.5
     m_Colors:
-    - _BaseColor: {r: 0.23137255, g: 0, b: 0.12352941, a: 1}
+    - _BaseColor: {r: 0.23137255, g: 0, b: 0.1254902, a: 1}
     - _FoamColor: {r: 0.003921569, g: 0.010784314, b: 0.014705882, a: 0}
     - _NormalSpeed: {r: 0.05, g: -0.01, b: 0, a: 0}
-    - _RippleColor: {r: 0.0051745414, g: 0.010349083, b: 0.010349083, a: 0}
+    - _RippleColor: {r: 0.003921569, g: 0.011764706, b: 0.011764706, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &3666791180179547829
 MonoBehaviour:
