@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 776697768002321556}
   - component: {fileID: 8046899157811546961}
   m_Layer: 0
-  m_Name: Encadrement_porte_circulaire_Black
+  m_Name: Encadrement_porte_circulaire_Black 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
