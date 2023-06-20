@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2837772114753198636}
   - component: {fileID: 5219458550423398497}
   - component: {fileID: 2809190212815877766}
+  - component: {fileID: -6513607832666387279}
   m_Layer: 0
   m_Name: Roche.008 2
   m_TagString: Untagged
@@ -83,3 +84,17 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &-6513607832666387279
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1294865967519514636}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3293896836440984937, guid: c842d3b4b4a79b04e97eacc44ace63bc, type: 3}

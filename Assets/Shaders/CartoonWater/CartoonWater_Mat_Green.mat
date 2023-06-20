@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: CartoonWater_Mat_Tuto
+  m_Name: CartoonWater_Mat_Green
   m_Shader: {fileID: -6465566751694194690, guid: 4f90042b0ada4674f9bf056959ea200f,
     type: 3}
   m_ValidKeywords: []
@@ -47,7 +47,7 @@ Material:
     - _RippleSpeed: 0.75
     - _Transparency: 2.5
     m_Colors:
-    - _BaseColor: {r: 0, g: 2.4941177, b: 4, a: 1}
+    - _BaseColor: {r: 0, g: 1.9999998, b: 0.78534025, a: 1}
     - _FoamColor: {r: 0.003921569, g: 0.010784314, b: 0.014705882, a: 0}
     - _NormalSpeed: {r: 0.05, g: -0.01, b: 0, a: 0}
     - _RippleColor: {r: 0.0051745414, g: 0.010349083, b: 0.010349083, a: 0}
