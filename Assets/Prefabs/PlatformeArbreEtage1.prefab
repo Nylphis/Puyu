@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7940648001674429815}
   - component: {fileID: 6457320584705952466}
   - component: {fileID: 9113585345255423512}
+  - component: {fileID: 705609949900781037}
   m_Layer: 0
   m_Name: PlatformeArbreEtage1
   m_TagString: Untagged
@@ -83,3 +84,17 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &705609949900781037
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7311886352797671373}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8862288373866653476, guid: 38466b3b593ca714eb8a409c548bbf7d, type: 3}

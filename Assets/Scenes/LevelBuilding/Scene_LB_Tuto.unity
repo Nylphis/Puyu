@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 2124154967}
-  m_IndirectSpecularColor: {r: 0.11063629, g: 0.1730152, b: 0.24223906, a: 1}
+  m_IndirectSpecularColor: {r: 0.11072413, g: 0.17309779, b: 0.24233699, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -200,7 +200,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 11546648}
   m_LocalRotation: {x: -0, y: -0, z: -0.0000000037252899, w: 1}
-  m_LocalPosition: {x: -34.97999, y: 39.55, z: -90.98001}
+  m_LocalPosition: {x: -34.97999, y: 24.933659, z: -90.98001}
   m_LocalScale: {x: 1.1981361, y: 1.1981361, z: 1.1981362}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11643,7 +11643,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1270695895}
   m_LocalRotation: {x: -0, y: -0, z: -0.0000000037252899, w: 1}
-  m_LocalPosition: {x: -34.979992, y: 31.116343, z: -84.92}
+  m_LocalPosition: {x: -34.979992, y: 16.5, z: -84.92}
   m_LocalScale: {x: 0.84874296, y: 0.84874296, z: 0.84874296}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11988,7 +11988,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1301930984}
   m_LocalRotation: {x: -0, y: -0, z: -0.0000000037252899, w: 1}
-  m_LocalPosition: {x: -34.97999, y: 31.116346, z: -97.24}
+  m_LocalPosition: {x: -34.97999, y: 16.500004, z: -97.24}
   m_LocalScale: {x: 0.84874296, y: 0.84874296, z: 0.84874296}
   m_ConstrainProportionsScale: 0
   m_Children: []
