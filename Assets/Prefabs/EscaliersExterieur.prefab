@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 1267823597078833819}
   - component: {fileID: 2753930613801280830}
   - component: {fileID: 131477420915167732}
+  - component: {fileID: 5849638172572759440}
+  - component: {fileID: -4465108588776550719}
   m_Layer: 0
   m_Name: EscaliersExterieur
   m_TagString: Untagged
@@ -83,3 +85,31 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5849638172572759440
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933142054168014881}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5276171321788785509, guid: 31678bf5d1224084f9347d0a5dc022a7, type: 3}
+--- !u!64 &-4465108588776550719
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933142054168014881}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5276171321788785509, guid: 31678bf5d1224084f9347d0a5dc022a7, type: 3}

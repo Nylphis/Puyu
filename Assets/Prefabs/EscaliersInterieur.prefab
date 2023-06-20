@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7280936682850362193}
   - component: {fileID: 5955111944261676276}
   - component: {fileID: 8448816169732266046}
+  - component: {fileID: -10876343584297042}
   m_Layer: 0
   m_Name: EscaliersInterieur
   m_TagString: Untagged
@@ -83,3 +84,17 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &-10876343584297042
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7944567423969556971}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8571022364789391507, guid: 0b0ca279a86583b4ca597738551ce3f6, type: 3}

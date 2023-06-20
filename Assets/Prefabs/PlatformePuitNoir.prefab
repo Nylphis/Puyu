@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5818285036914309715}
   - component: {fileID: 7426832706500064758}
   - component: {fileID: 4680822994826723644}
+  - component: {fileID: 2634622961121361191}
   m_Layer: 0
   m_Name: PlatformePuitNoir
   m_TagString: Untagged
@@ -83,3 +84,17 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &2634622961121361191
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6626312130973868265}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7806556974717111980, guid: 84a6dfc35bf2e0944a5c1f56a703ab17, type: 3}
