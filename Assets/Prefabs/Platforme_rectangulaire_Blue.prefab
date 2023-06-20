@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4660642325902252827}
   - component: {fileID: 8575476107820848318}
   - component: {fileID: 5829559369507938420}
-  - component: {fileID: 7236292977091597722}
+  - component: {fileID: 1519893972262925732}
   m_Layer: 0
   m_Name: Platforme_rectangulaire_Blue
   m_TagString: Untagged
@@ -84,17 +84,16 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7236292977091597722
-MeshCollider:
+--- !u!65 &1519893972262925732
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5469126056914813345}
-  m_Material: {fileID: 13400000, guid: 22774ebe3a93d654087b29abc8818de7, type: 2}
+  m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 5449670371043453287, guid: db7937786ce90ea46ac2c40923a55d4c, type: 3}
+  serializedVersion: 2
+  m_Size: {x: 15, y: 1.2, z: 7}
+  m_Center: {x: 0, y: 0.45, z: 0}

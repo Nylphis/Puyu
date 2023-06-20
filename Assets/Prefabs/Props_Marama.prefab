@@ -46,7 +46,7 @@ Light:
   m_Shape: 0
   m_Color: {r: 0, g: 0.2830189, b: 0.0064013368, a: 1}
   m_Intensity: 35
-  m_Range: 100
+  m_Range: 10
   m_SpotAngle: 179
   m_InnerSpotAngle: 0
   m_CookieSize: 10
@@ -87,7 +87,7 @@ Light:
   m_Lightmapping: 1
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 0
+  m_BounceIntensity: 0.1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
@@ -160,8 +160,8 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.0076868534, g: 1, b: 0, a: 1}
-  m_Intensity: 100
-  m_Range: 100
+  m_Intensity: 50
+  m_Range: 50
   m_SpotAngle: 179
   m_InnerSpotAngle: 0
   m_CookieSize: 10
@@ -202,7 +202,7 @@ Light:
   m_Lightmapping: 1
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 0
+  m_BounceIntensity: 0.1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}

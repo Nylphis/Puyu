@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1994492176545013095
+--- !u!1 &5217438178719414049
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,23 +8,23 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7709429203714944037}
-  - component: {fileID: 4741063277169010517}
-  - component: {fileID: 7789611634911201696}
+  - component: {fileID: 116366482166851528}
+  - component: {fileID: 8733265394842198563}
+  - component: {fileID: 9107917762653771152}
   m_Layer: 0
-  m_Name: Point Light
+  m_Name: Point Light (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7709429203714944037
+--- !u!4 &116366482166851528
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1994492176545013095}
+  m_GameObject: {fileID: 5217438178719414049}
   m_LocalRotation: {x: -0.6419464, y: -0.29416814, z: -0.3092064, w: 0.6369941}
   m_LocalPosition: {x: 59.662132, y: 185.28554, z: -1.6521606}
   m_LocalScale: {x: 1.1028479, y: 1.1028477, z: 1.1028484}
@@ -33,20 +33,20 @@ Transform:
   m_Father: {fileID: 7737652072013958409}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &4741063277169010517
+--- !u!108 &8733265394842198563
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1994492176545013095}
+  m_GameObject: {fileID: 5217438178719414049}
   m_Enabled: 1
   serializedVersion: 10
   m_Type: 2
   m_Shape: 0
-  m_Color: {r: 0.7137255, g: 0, b: 1, a: 1}
+  m_Color: {r: 0.71372557, g: 0, b: 1, a: 1}
   m_Intensity: 35
-  m_Range: 100
+  m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -79,7 +79,7 @@ Light:
   m_Cookie: {fileID: 0}
   m_DrawHalo: 0
   m_Flare: {fileID: 0}
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -87,7 +87,7 @@ Light:
   m_Lightmapping: 1
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 0
+  m_BounceIntensity: 0.25
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
@@ -95,13 +95,13 @@ Light:
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
   m_ShadowAngle: 0
---- !u!114 &7789611634911201696
+--- !u!114 &9107917762653771152
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1994492176545013095}
+  m_GameObject: {fileID: 5217438178719414049}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
@@ -115,7 +115,7 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
---- !u!1 &6336478034988346887
+--- !u!1 &6362113596565874951
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -123,23 +123,23 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 210418523752748588}
-  - component: {fileID: 8700272202101678590}
-  - component: {fileID: 1817387544567143914}
+  - component: {fileID: 7328044203751462321}
+  - component: {fileID: 2312372907317285436}
+  - component: {fileID: 1633986639563035528}
   m_Layer: 0
-  m_Name: Point Light
+  m_Name: Point Light (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &210418523752748588
+--- !u!4 &7328044203751462321
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6336478034988346887}
+  m_GameObject: {fileID: 6362113596565874951}
   m_LocalRotation: {x: -0.6419464, y: -0.29416814, z: -0.30920646, w: 0.63699406}
   m_LocalPosition: {x: 59.497967, y: 183.79143, z: -2.2453008}
   m_LocalScale: {x: 1.1028479, y: 1.1028478, z: 1.1028484}
@@ -148,20 +148,20 @@ Transform:
   m_Father: {fileID: 7737652072013958409}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 253.26, y: 16.4, z: -124.547}
---- !u!108 &8700272202101678590
+--- !u!108 &2312372907317285436
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6336478034988346887}
+  m_GameObject: {fileID: 6362113596565874951}
   m_Enabled: 1
   serializedVersion: 10
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.71377325, g: 0, b: 1, a: 1}
-  m_Intensity: 200
-  m_Range: 100
+  m_Intensity: 50
+  m_Range: 50
   m_SpotAngle: 179
   m_InnerSpotAngle: 0
   m_CookieSize: 10
@@ -194,7 +194,7 @@ Light:
   m_Cookie: {fileID: 0}
   m_DrawHalo: 0
   m_Flare: {fileID: 0}
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -202,7 +202,7 @@ Light:
   m_Lightmapping: 1
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 0
+  m_BounceIntensity: 0.25
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
@@ -210,13 +210,13 @@ Light:
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
   m_ShadowAngle: 0
---- !u!114 &1817387544567143914
+--- !u!114 &1633986639563035528
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6336478034988346887}
+  m_GameObject: {fileID: 6362113596565874951}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
@@ -261,8 +261,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 210418523752748588}
-  - {fileID: 7709429203714944037}
+  - {fileID: 7328044203751462321}
+  - {fileID: 116366482166851528}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
