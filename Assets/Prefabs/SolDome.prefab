@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6286577372367139809}
   - component: {fileID: 6958540101529680964}
   - component: {fileID: 5149096598720759950}
+  - component: {fileID: 991349899630863165}
   m_Layer: 0
   m_Name: SolDome
   m_TagString: Untagged
@@ -83,3 +84,16 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &991349899630863165
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6662433960821516635}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1.8036946, y: 1.8036941, z: 0.016271522}
+  m_Center: {x: 0, y: 5.7808066e-17, z: -0.008135761}
