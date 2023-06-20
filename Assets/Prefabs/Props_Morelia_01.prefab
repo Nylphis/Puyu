@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &8811699465539721093
+--- !u!1 &934637544993637755
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,25 +8,24 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8143248469735165247}
-  - component: {fileID: 5092861735359070874}
-  - component: {fileID: 7010289918963430992}
-  - component: {fileID: 7582913577346487300}
-  - component: {fileID: 2979261633572858626}
+  - component: {fileID: 554979910211772353}
+  - component: {fileID: 3466774305498042468}
+  - component: {fileID: 1727275133501531310}
+  - component: {fileID: 8780693731191047409}
   m_Layer: 0
-  m_Name: Props_Amanita
+  m_Name: Props_Morelia_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 65
   m_IsActive: 1
---- !u!4 &8143248469735165247
+--- !u!4 &554979910211772353
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8811699465539721093}
+  m_GameObject: {fileID: 934637544993637755}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -35,21 +34,21 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &5092861735359070874
+--- !u!33 &3466774305498042468
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8811699465539721093}
-  m_Mesh: {fileID: -1498421924810879080, guid: e0a62564f410876419ccd430e40907c6, type: 3}
---- !u!23 &7010289918963430992
+  m_GameObject: {fileID: 934637544993637755}
+  m_Mesh: {fileID: -1194343686533546052, guid: eb3654f7bc42dd14fa56ca7f3f83825a, type: 3}
+--- !u!23 &1727275133501531310
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8811699465539721093}
+  m_GameObject: {fileID: 934637544993637755}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -63,7 +62,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6df9a0dbe513aa64f944111b37d085d3, type: 2}
+  - {fileID: 2100000, guid: 04b3ef35735ea5a41bee0248228ce0f9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -85,29 +84,17 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &7582913577346487300
-BoxCollider:
+--- !u!136 &8780693731191047409
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8811699465539721093}
+  m_GameObject: {fileID: 934637544993637755}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 14, y: 42, z: 14}
-  m_Center: {x: 0, y: 20, z: 0}
---- !u!65 &2979261633572858626
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8811699465539721093}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 65, y: 18, z: 65}
-  m_Center: {x: 0, y: 51, z: 0}
+  m_Radius: 15
+  m_Height: 65
+  m_Direction: 1
+  m_Center: {x: 0, y: 32, z: 2}
