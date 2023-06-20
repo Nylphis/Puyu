@@ -133,7 +133,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.Color, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"r":0.0,"g":1.2984291315078736,"b":1.999999761581421,"a":0.0}'
+      m_SerializableObject: '{"r":2.670156955718994,"g":2.670156955718994,"b":2.670156955718994,"a":0.0}'
     min: -Infinity
     max: Infinity
     enumValues: []
@@ -2274,7 +2274,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.Color, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"r":0.0,"g":1.2984291315078736,"b":1.999999761581421,"a":0.0}'
+      m_SerializableObject: '{"r":2.670156955718994,"g":2.670156955718994,"b":2.670156955718994,"a":0.0}'
     m_Space: 2147483647
   m_Property:
     name: o
