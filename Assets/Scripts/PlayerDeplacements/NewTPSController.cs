@@ -206,7 +206,7 @@ public class NewTPSController : MonoBehaviour
     {
         cinemachineFreelook.m_XAxis.m_MaxSpeed = (baseSensivityX * mouseSensivityMultiplier / 10);
         cinemachineFreelook.m_YAxis.m_MaxSpeed = (baseSensivityY * mouseSensivityMultiplier / 10);
-        print(cinemachineFreelook.m_XAxis.m_MaxSpeed);
-        print(cinemachineFreelook.m_YAxis.m_MaxSpeed);
+        //print(cinemachineFreelook.m_XAxis.m_MaxSpeed);
+        //print(cinemachineFreelook.m_YAxis.m_MaxSpeed);
     }
 }

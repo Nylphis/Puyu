@@ -17,6 +17,7 @@ public class EnigmaScript : MonoBehaviour
     public GameObject door;
 
     public Material torchMaterial;
+
     public Color torchBaseColor;
     public Vector4 torchColor;
 
@@ -31,15 +32,6 @@ public class EnigmaScript : MonoBehaviour
     public float baseIntensity;
     public float intensity;
     public float speed;
-    public void Start()
-    {
-        this.gameObject.GetComponent<DoorSystem>().enabled = false;
-
-        torchBaseColor = torchMaterial.GetColor("_EmissionColor");
-        intensity = baseIntensity;
-        torchColor = new Vector4(torchBaseColor.r, torchBaseColor.g, torchBaseColor.b);
-        torchMaterial.SetColor("_EmissionColor", torchBaseColor);
-    }
 
     public void Initialize()
     {
@@ -49,9 +41,7 @@ public class EnigmaScript : MonoBehaviour
         hasFailed = false;
         intensity = baseIntensity;
         torchColor = new Vector4(torchBaseColor.r, torchBaseColor.g, torchBaseColor.b);
-        torchMaterial.SetColor("_EmissionColor", torchBaseColor);
-
-        this.gameObject.GetComponent<DoorSystem>().activate = false;
+        torchMaterial.SetColor("_EmissionColor", torchBaseColor * intensity);
 
         for (int i = 0; i < torches.Count; i++)
         {
@@ -65,17 +55,14 @@ public class EnigmaScript : MonoBehaviour
 
     public void nextEnigmaHasTriggered(List<GameObject> enigmaTrigger, List<GameObject> newTorches, List<int> newSymbols, List<int> newOrder)
     {
-        if (!enigmasAlreadyTriggered.Contains(enigmaTrigger[0]) && this.gameObject.GetComponent<DoorSystem>().activate)
+        if (!enigmasAlreadyTriggered.Contains(enigmaTrigger[0]))
         {
+
             enigmasAlreadyTriggered.Add(enigmaTrigger[0]);
             torches = newTorches;
-            symbols= newSymbols;
+            symbols = newSymbols;
             rightOrder = newOrder;
             door = enigmaTrigger[1];
-
-            this.gameObject.GetComponent<DoorSystem>().movingDoor = enigmaTrigger[1];
-            this.gameObject.GetComponent<DoorSystem>().enabled = true;
-            this.gameObject.GetComponent<DoorSystem>().Initialize();
 
             Initialize();
         }
@@ -83,6 +70,12 @@ public class EnigmaScript : MonoBehaviour
 
     public void Update()
     {
+        if (Input.GetKeyDown(KeyCode.X) && Input.GetKey(KeyCode.LeftControl))
+        {
+            hasFailed = false;
+            if (door != null) door.GetComponent<Animator>().enabled = true;
+        }
+
         for (int i = 0; i < torches.Count; i++)
         {
             if (torches[i].transform.GetChild(0).gameObject.activeInHierarchy && !activatedTorches.Contains(torches[i]))
@@ -110,7 +103,7 @@ public class EnigmaScript : MonoBehaviour
             if (rightOrderCheck == torches.Count)
             {
                 hasFailed = false;
-                this.gameObject.GetComponent<DoorSystem>().activate = true;
+                if (door != null) door.gameObject.GetComponent<Animator>().enabled = true;
             }
 
             if (rightOrderCheck != torches.Count)

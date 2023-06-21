@@ -105,12 +105,19 @@ public class DialogueUpdateSystem : MonoBehaviour
     public void Update()
     {
 
-        if(Input.GetKeyDown(KeyCode.X) && Input.GetKey(KeyCode.LeftControl))
+        if (Input.GetKeyDown(KeyCode.X) && Input.GetKey(KeyCode.LeftControl) && player != null)
         {
             isDialogueTriggered = false;
+            DialoguesTriggered[DialoguesTriggered.Count - 1].transform.GetChild(0).GetChild(0).GetComponent<Animator>().enabled = true;
+        }
+
+        if (Input.GetKeyUp(KeyCode.X) && Input.GetKey(KeyCode.LeftControl) && player != null)
+        {
+            DialoguesTriggered[DialoguesTriggered.Count - 1].transform.GetChild(0).GetChild(0).GetComponent<Animator>().enabled = false;
             Initialize();
             player.GetComponent<ThirdPersonController>().enabled = true;
         }
+
 
         if (!isDialogueUp && isDialogueTriggered)
         {
@@ -199,7 +206,7 @@ public class DialogueUpdateSystem : MonoBehaviour
 
             if (textTime <= 0)
             {
-                textTime += Time.deltaTime * textSpeed * 2;
+                textTime += Time.deltaTime * textSpeed * 3;
             }
 
             j = textToBeDisplayed[0].Length - textToBeDisplayed[1].Length;

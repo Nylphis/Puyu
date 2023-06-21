@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &4226680358683595807
+--- !u!1 &194590581562813345
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,46 +8,47 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4226680358683595804}
-  - component: {fileID: 4226680358683595802}
-  - component: {fileID: 4226680358683595805}
-  m_Layer: 1
+  - component: {fileID: 4583455758094049151}
+  - component: {fileID: 5249435728893409890}
+  - component: {fileID: 8192947955681122927}
+  - component: {fileID: 8363632857998282575}
+  m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4226680358683595804
+--- !u!4 &4583455758094049151
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4226680358683595807}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.00127, y: -0.00191, z: 3.47}
-  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
+  m_GameObject: {fileID: 194590581562813345}
+  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -0.25987223, y: -0.0075802277, z: -16.199995}
+  m_LocalScale: {x: 0.01, y: 0.99999976, z: 0.0049999985}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1313139555137888486}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &4226680358683595802
+--- !u!33 &5249435728893409890
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4226680358683595807}
+  m_GameObject: {fileID: 194590581562813345}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &4226680358683595805
+--- !u!23 &8192947955681122927
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4226680358683595807}
+  m_GameObject: {fileID: 194590581562813345}
   m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -83,6 +84,19 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &8363632857998282575
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 194590581562813345}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 0
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1.0000005, z: 1.0000004}
+  m_Center: {x: 0, y: 0.0000033378617, z: 0.000007629474}
 --- !u!1 &4897245358406456935
 GameObject:
   m_ObjectHideFlags: 0
@@ -94,7 +108,7 @@ GameObject:
   - component: {fileID: 1313139555137888486}
   - component: {fileID: 2233697079057972203}
   - component: {fileID: 4878424222168521966}
-  - component: {fileID: 1463336596729871201}
+  - component: {fileID: 8087271185573834935}
   m_Layer: 1
   m_Name: RespawnTrigger
   m_TagString: Respawn
@@ -114,7 +128,7 @@ Transform:
   m_LocalScale: {x: 1750, y: 1750, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4226680358683595804}
+  - {fileID: 4583455758094049151}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -168,8 +182,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1463336596729871201
-MeshCollider:
+--- !u!65 &8087271185573834935
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -178,7 +192,6 @@ MeshCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 1
   m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 1
-  m_CookingOptions: -1
-  m_Mesh: {fileID: 2534964839176971238, guid: 709d6b1cfd27220478f939631ac739fa, type: 3}
+  serializedVersion: 2
+  m_Size: {x: 1.0000001, y: 2.0000005, z: 1.0000005}
+  m_Center: {x: 0, y: 0, z: 0}

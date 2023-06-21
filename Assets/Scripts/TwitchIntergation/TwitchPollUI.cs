@@ -51,6 +51,8 @@ public class TwitchPollUI : MonoBehaviour
     public int w;
     public int state;
 
+    public float timer;
+
     public bool chatWon;
 
     public float waitTimeBetweenUsernames;
@@ -77,7 +79,7 @@ public class TwitchPollUI : MonoBehaviour
 
     public void InitializePoll()
     {
-        debugMode = false;
+        timer = 5;
         state = 0;
         UI.alpha = 0f;
         alpha = 0f;
@@ -99,7 +101,6 @@ public class TwitchPollUI : MonoBehaviour
         try
         {
             bridge = GameObject.Find(player.GetComponent<Interaction>().pollAnswer.ToString()).transform.GetChild(0).gameObject;
-            bridgeRotation = bridge.transform.rotation.eulerAngles.y - 90;
         } 
         catch(NullReferenceException) { }
 
@@ -121,22 +122,6 @@ public class TwitchPollUI : MonoBehaviour
 
     public void Update()
     {
-        //--- for debug ---//
-
-        if(Input.GetKeyDown(KeyCode.F) && Input.GetKey(KeyCode.LeftControl) && triggered) debugMode = true;
-
-        if (triggered && debugMode)
-        {
-            bridge.transform.rotation = Quaternion.RotateTowards(bridge.transform.rotation, Quaternion.Euler(0, bridgeRotation, 0), 5);
-            if (bridge.transform.rotation == Quaternion.Euler(0, bridgeRotation, 0))
-            {
-                state = 6;
-                debugMode = false;
-                bridge.transform.parent.tag = "Untagged";
-            }
-        }
-
-        //--- for debug ---//
         switch (state)
         {
             case 0:
@@ -192,6 +177,7 @@ public class TwitchPollUI : MonoBehaviour
 
                     ready.SetActive(false);
                     go.SetActive(false);
+                    timer = 5;
                     state++;
                     pollTimerUI.gameObject.SetActive(false);
                 }
@@ -213,7 +199,33 @@ public class TwitchPollUI : MonoBehaviour
 
                 if (chatWon)
                 {
-                    bridge.transform.rotation = Quaternion.RotateTowards(bridge.transform.rotation, Quaternion.Euler(0, bridgeRotation, 0), 5);
+                    timer -= Time.deltaTime;
+
+                    Debug.Log(bridge.transform.childCount);
+
+                    if (timer > 0)
+                    {
+                        if (bridge.transform.childCount == 0)
+                        {
+                            bridge.GetComponent<StartShaderAnimation>().StartAnim();
+                        }
+
+                        if (bridge.transform.childCount > 0)
+                        {
+                            bridge.transform.GetChild(0).gameObject.GetComponent<Animator>().enabled = true;
+                        }
+                    }
+                    if (timer <= 0)
+                    {
+                        if (bridge.transform.childCount == 0)
+                        {
+                            bridge.GetComponent<StartShaderAnimation>().EndAnim();
+                        }
+                        if (bridge.transform.childCount > 0)
+                        {
+                            bridge.transform.GetChild(0).gameObject.GetComponent<Animator>().enabled = false;
+                        }
+                    }
                 }
 
                 if (!chatWon)
@@ -305,7 +317,8 @@ public class TwitchPollUI : MonoBehaviour
             winnerPrompt.text = (int)percentageOfVotes + "°/o du chat ont voté pour le code :" + codeWinner + "\n"
                                                         + "Bien joué! " + "\n" 
                                                         + "Vous avez trouver la bonne solution!" + "\n"
-                                                        + "Voici les " + namesOfWinners.Count + " personnes qui ont voté pour la solution";
+                                                        + "Voici les " + namesOfWinners.Count + "\n" 
+                                                        + " personnes qui ont voté pour la solution";
 
             bridge.transform.parent.tag = "Untagged";
             winnersTimeOnUI = winnersBaseTimeOnUI + (10 + winnersUsernames.Count) / (winnersUsernames.Count * 2 + 1);

@@ -202,10 +202,12 @@ public class Interaction : MonoBehaviour
 
     public void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Respawn" && rb.velocity.y < -11f)
+        if (other.tag == "Respawn")
         {
-            this.gameObject.transform.position = other.transform.GetChild(0).position;
+            this.gameObject.GetComponent<CharacterController>().enabled = false;
+            this.gameObject.transform.position = other.transform.GetChild(0).transform.position;
             IsRespawning?.Invoke(true);
+            this.gameObject.GetComponent<CharacterController>().enabled = true;
         }
     }
 

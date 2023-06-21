@@ -41,7 +41,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _FresnelColor: {r: 0, g: 4.4221697, b: 5.3403134, a: 1}
+    - _FresnelColor: {r: 0, g: 4.445601, b: 5.3403134, a: 1}
     - _InteriorColor: {r: 0, g: 0.4622083, b: 0.7264151, a: 1}
   m_BuildTextureStacks: []
 --- !u!114 &320647144842334165
