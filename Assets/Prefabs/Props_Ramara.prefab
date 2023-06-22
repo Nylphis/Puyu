@@ -241,7 +241,7 @@ GameObject:
   - component: {fileID: 7737652072013958409}
   - component: {fileID: 6687407862726656684}
   - component: {fileID: 8875052581041927782}
-  - component: {fileID: 5368857780129738980}
+  - component: {fileID: 1433540846109600840}
   m_Layer: 0
   m_Name: Props_Ramara
   m_TagString: Untagged
@@ -316,8 +316,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &5368857780129738980
-CapsuleCollider:
+--- !u!64 &1433540846109600840
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -326,7 +326,7 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 65
-  m_Height: 130
-  m_Direction: 1
-  m_Center: {x: 60, y: 215, z: 0}
+  serializedVersion: 4
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 1772815829546380459, guid: 32a7db68261f28745acba3c0a410d9cf, type: 3}

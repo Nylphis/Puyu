@@ -11399,6 +11399,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
+    - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
       propertyPath: m_fontStyle
       value: 1
       objectReference: {fileID: 0}
@@ -11417,6 +11423,12 @@ PrefabInstance:
       propertyPath: m_fontColor.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4090039935518933059, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
     - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_fontColor32.rgba
@@ -11472,6 +11484,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -87.591
       objectReference: {fileID: 0}
+    - target: {fileID: 5634007533342998294, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: -4090039935518933059, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
     - target: {fileID: 6733749765713925930, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_RootOrder
@@ -31674,6 +31692,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
+    - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
       propertyPath: m_fontStyle
       value: 1
       objectReference: {fileID: 0}
@@ -31692,6 +31716,12 @@ PrefabInstance:
       propertyPath: m_fontColor.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4090039935518933059, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
     - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_fontColor32.rgba
@@ -31747,6 +31777,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: 143.227
       objectReference: {fileID: 0}
+    - target: {fileID: 5634007533342998294, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: -4090039935518933059, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
     - target: {fileID: 6733749765713925930, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_RootOrder
@@ -44675,6 +44711,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
+    - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
       propertyPath: m_fontStyle
       value: 1
       objectReference: {fileID: 0}
@@ -44693,6 +44735,12 @@ PrefabInstance:
       propertyPath: m_fontColor.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4090039935518933059, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
     - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_fontColor32.rgba
@@ -44773,6 +44821,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 12.475
       objectReference: {fileID: 0}
+    - target: {fileID: 5634007533342998294, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: -4090039935518933059, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
     - target: {fileID: 6733749765713925930, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_RootOrder
@@ -48994,6 +49048,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
+    - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
       propertyPath: m_fontStyle
       value: 1
       objectReference: {fileID: 0}
@@ -49012,6 +49072,12 @@ PrefabInstance:
       propertyPath: m_fontColor.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4090039935518933059, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
     - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_fontColor32.rgba
@@ -49067,6 +49133,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 9.501
       objectReference: {fileID: 0}
+    - target: {fileID: 5634007533342998294, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: -4090039935518933059, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
     - target: {fileID: 6733749765713925930, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_RootOrder
@@ -82765,6 +82837,18 @@ PrefabInstance:
       propertyPath: m_text
       value: 1234
       objectReference: {fileID: 0}
+    - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
+    - target: {fileID: 5634007533342998288, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4090039935518933059, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
     - target: {fileID: 5634007533342998289, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -82803,13 +82887,19 @@ PrefabInstance:
     - target: {fileID: 5634007533342998289, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.468
+      value: 0.4834515
       objectReference: {fileID: 0}
     - target: {fileID: 5634007533342998289, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: -184.5
       objectReference: {fileID: 0}
+    - target: {fileID: 5634007533342998294, guid: 972f9d699ccd8974698920c0ade665d3,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: -4090039935518933059, guid: 944f343afac6ad14bad994a1b9e2cd8a,
+        type: 2}
     - target: {fileID: 6114651657765067183, guid: 972f9d699ccd8974698920c0ade665d3,
         type: 3}
       propertyPath: m_StaticEditorFlags
