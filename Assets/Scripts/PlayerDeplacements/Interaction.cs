@@ -110,9 +110,12 @@ public class Interaction : MonoBehaviour
 
             if (outlinedGameObject == hitColliders[0].gameObject)
             {
-                if(hitColliders[0].transform.tag == "PollTrigger") replacementMaterial = outlineMaterial;
-                if(hitColliders[0].transform.tag == "Torch" && !hitColliders[0].transform.GetChild(0).gameObject.activeInHierarchy) replacementMaterial = outlineMaterial;
+                if (hitColliders[0].transform.tag == "PollTrigger") replacementMaterial = outlineMaterial;
+                if (hitColliders[0].transform.tag == "Torch" && !hitColliders[0].transform.GetChild(0).gameObject.activeInHierarchy) replacementMaterial = outlineMaterial;
                 if (hitColliders[0].transform.tag == "Fountain" && followerTimer <= 0) replacementMaterial = outlineMaterial;
+
+                interactUI.enabled = true;
+                if (hitColliders[0].transform.tag == "Fountain" && followerTimer > 0) interactUI.enabled = false;
             }
         }
 
@@ -135,15 +138,6 @@ public class Interaction : MonoBehaviour
                 materials[0] = outlinedGameObject.transform.GetChild(i).GetComponent<Renderer>().material;
                 if (replacementMaterial != null) materials[1] = replacementMaterial;
                 outlinedGameObject.transform.GetChild(i).GetComponent<Renderer>().materials = materials;
-            }
-        }
-
-        if (hitColliders.Length > 0)
-        {
-            if (hitColliders[0].gameObject == outlinedGameObject)
-            {
-                isOutlined = true;
-                interactUI.enabled = true;
             }
         }
     }
