@@ -12,7 +12,7 @@ public class NewTPSController : MonoBehaviour
     [SerializeField] private LayerMask groundMask;
     [SerializeField] private float groundCheckSphereRadius = 0.1f;
     [SerializeField] private GameObject groundCheck;
-    [SerializeField] [Range(0,100)] private float mouseSensivityMultiplier = 10f;
+    [Range(0,30)] public float mouseSensivityMultiplier = 10f;
 
 
     [Header("Movement values")]
