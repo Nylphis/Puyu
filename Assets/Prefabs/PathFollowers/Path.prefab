@@ -69,7 +69,7 @@ MonoBehaviour:
       - 0
       globalNormalsAngle: 0
       flipNormals: 0
-    vertexPathUpToDate: 1
+    vertexPathUpToDate: 0
     vertexPathMaxAngleError: 0.3
     vertexPathMinVertexSpacing: 0.01
     showTransformTool: 1
@@ -102,6 +102,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 674abad56a84c5b41b8b6600f5ec0f31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  follower: {fileID: 5408899976564297532, guid: b6f125acaf02fa0499a7592264e08e1a,
+  follower: {fileID: 1900951390874086416, guid: b6f125acaf02fa0499a7592264e08e1a,
     type: 3}
   followerSpeed: 2
