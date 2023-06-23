@@ -47,7 +47,7 @@ public class NewTPSController : MonoBehaviour
 
     private void Awake() 
     {
-        Cursor.lockState = CursorLockMode.Locked;
+        //Cursor.lockState = CursorLockMode.Locked;
         defaultSpeed = speed;
         baseSensivityX = cinemachineFreelook.m_XAxis.m_MaxSpeed;
         baseSensivityY = cinemachineFreelook.m_YAxis.m_MaxSpeed;

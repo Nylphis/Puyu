@@ -219,11 +219,11 @@ namespace GreatArcStudios
             {
                 if (PauseManager.readUseSimpleTerrain)
                 {
-                    terrainHeightMapLOD = PauseManager.readTerrain.heightmapMaximumLOD;
+                    //terrainHeightMapLOD = PauseManager.readTerrain.heightmapMaximumLOD;
                 }
                 else
                 {
-                    terrainHeightMapLOD = PauseManager.readSimpleTerrain.heightmapMaximumLOD;
+                    //terrainHeightMapLOD = PauseManager.readSimpleTerrain.heightmapMaximumLOD;
                 }
             }
             catch

@@ -44,7 +44,7 @@ public class ThirdPersonController : MonoBehaviour
 
     private void Awake() 
     {
-        Cursor.lockState = CursorLockMode.Locked;
+        //Cursor.lockState = CursorLockMode.Locked;
         defaultSpeed = movementForce;
         rb = this.GetComponent<Rigidbody>();
         playerActionsAsset = new ThirdPersonActionsAsset();

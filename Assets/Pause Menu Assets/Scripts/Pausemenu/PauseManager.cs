@@ -281,7 +281,10 @@ namespace GreatArcStudios
         /// </summary>
         public void Start()
         {
-           
+            mainCamObj = GameObject.FindGameObjectWithTag("MainCamera").gameObject;
+            mainCam = mainCamObj.GetComponent<Camera>();
+            Cursor.lockState = CursorLockMode.Locked;
+
             readUseSimpleTerrain = useSimpleTerrain;
             if (useSimpleTerrain)
             {
@@ -355,7 +358,6 @@ namespace GreatArcStudios
             blurEffect = (Blur)mainCamObj.GetComponent(typeof(Blur));
             blurEffect.blurShader = blurEffectShader;
             blurEffect.enabled = false;  */
-
         }
         /// <summary>
         /// Restart the level by loading the loaded level.
@@ -370,6 +372,8 @@ namespace GreatArcStudios
         /// </summary>
         public void Resume()
         {
+            Cursor.lockState = CursorLockMode.Locked;
+
             isMainPanelActive = false;
 
             Time.timeScale = timeScale;
@@ -392,6 +396,7 @@ namespace GreatArcStudios
                  //if you want to add in your own stuff do so here
                  return;
              } */
+
         }
         /// <summary>
         /// All the methods relating to quitting should be called here.
@@ -439,6 +444,7 @@ namespace GreatArcStudios
             readUseSimpleTerrain = useSimpleTerrain;
             useSimpleTerrain = readUseSimpleTerrain;
             //colorCrossfade();
+
             if (vidPanel.active == true)
             {
                 pauseMenu.text = "Video Menu";
@@ -450,6 +456,7 @@ namespace GreatArcStudios
             else if (mainPanel.active == true)
             {
                 pauseMenu.text = "Pause Menu";
+                Cursor.lockState = CursorLockMode.None;
             }
 
             if (Input.GetKeyDown(KeyCode.Escape) && mainPanel.active == false && isMainPanelActive == false)
@@ -846,6 +853,7 @@ namespace GreatArcStudios
         /// <returns></returns>
         internal IEnumerator applyVideo()
         {
+            simpleTerrain = terrain;
             vidPanelAnimator.Play("Video Panel Out");
             yield return StartCoroutine(CoroutineUtilities.WaitForRealTime((float)vidPanelAnimator.GetCurrentAnimatorClipInfo(0).Length));
             mainPanel.SetActive(true);
@@ -1052,7 +1060,7 @@ namespace GreatArcStudios
             try
             {
 
-                tempScript = (MonoBehaviour)mainCamObj.GetComponent(AOScriptName);
+                //tempScript = (MonoBehaviour)mainCamObj.GetComponent(AOScriptName);
 
                 if (b == true)
                 {
