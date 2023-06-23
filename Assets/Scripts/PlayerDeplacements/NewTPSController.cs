@@ -74,6 +74,11 @@ public class NewTPSController : MonoBehaviour
         {
             verticalVelocity.y = 0;
         }
+        if (!isGrounded)
+        {
+            stopWalkSound();
+            stopRunSound();
+        }
 
         horizontalVelocity = (GetCameraRight(playerCamera) * horizontalInput.x + GetCameraForward(playerCamera) * horizontalInput.y) * speed;
         controller.Move(horizontalVelocity * Time.deltaTime);
