@@ -74,12 +74,6 @@ public class EnigmaScript : MonoBehaviour
 
     public void Update()
     {
-        if (Input.GetKeyDown(KeyCode.X) && Input.GetKey(KeyCode.LeftControl))
-        {
-            hasFailed = false;
-            if (door != null) door.GetComponent<Animator>().enabled = true;
-        }
-
         for (int i = 0; i < torches.Count; i++)
         {
             if (torches[i].transform.GetChild(0).gameObject.activeInHierarchy && !activatedTorches.Contains(torches[i]))
