@@ -206,7 +206,7 @@ public class DialogueUpdateSystem : MonoBehaviour
 
             if (textTime <= 0)
             {
-                textTime += Time.deltaTime * textSpeed * 3;
+                textTime += Time.deltaTime * textSpeed * 2;
             }
 
             j = textToBeDisplayed[0].Length - textToBeDisplayed[1].Length;

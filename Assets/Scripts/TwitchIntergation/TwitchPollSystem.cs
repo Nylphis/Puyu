@@ -113,9 +113,9 @@ public class TwitchPollSystem : MonoBehaviour
        //-------------------------------------------------------
         for (int j = votePlace.Count - 1; j >= 0; j--)
         {
-            Debug.Log(j);
-            Debug.Log(voteValue[voteIndex] + " " + voteCount[voteIndex]);
-            Debug.Log(voteValue[votePlace[j]] + " " + voteCount[votePlace[j]]);
+            //Debug.Log(j);
+            //Debug.Log(voteValue[voteIndex] + " " + voteCount[voteIndex]);
+            //Debug.Log(voteValue[votePlace[j]] + " " + voteCount[votePlace[j]]);
 
             if (j >= votePlace.Count) 
             {
@@ -125,7 +125,7 @@ public class TwitchPollSystem : MonoBehaviour
 
             if (voteCount[voteIndex] > voteCount[votePlace[j]]) 
             {
-                Debug.Log("more than");
+                //Debug.Log("more than");
                 if (j == 0)
                 {
                     isInFirst = true;
@@ -137,11 +137,16 @@ public class TwitchPollSystem : MonoBehaviour
 
             if (voteCount[voteIndex] <= voteCount[votePlace[j]] && voteIndex != votePlace[j])
             {
-                Debug.Log("less than");
+                //Debug.Log("less than");
 
                 if (!isInFirst)
                 {
                     j++;
+
+                    if(j == votePlace.Count)
+                    {
+                        break;
+                    }
 
                     newVoteIndex = votePlace[j];
                     votePlace[j] = voteIndex;
@@ -173,9 +178,9 @@ public class TwitchPollSystem : MonoBehaviour
     {
         if (voteCount[voteIndex] <= voteCount[votePlace[j]] || j == 0 && voteIndex != votePlace[j])
         {
-            Debug.Log("hello :)");
-            Debug.Log(voteValue[voteIndex] + " " + voteCount[voteIndex]);
-            Debug.Log(voteValue[votePlace[j]] + " " + voteCount[votePlace[j]]);
+            //Debug.Log("hello :)");
+            //Debug.Log(voteValue[voteIndex] + " " + voteCount[voteIndex]);
+            //Debug.Log(voteValue[votePlace[j]] + " " + voteCount[votePlace[j]]);
             newVoteIndex = votePlace[j];
             votePlace[j] = voteIndex;
             voteIndex = newVoteIndex;
