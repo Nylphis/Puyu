@@ -129,7 +129,7 @@ public class TwitchPollSystem : MonoBehaviour
                 if (j == 0)
                 {
                     isInFirst = true;
-                    Debug.Log("top");
+                    //Debug.Log("top");
                     PollUpdate(j);
                     j++;
                 }
