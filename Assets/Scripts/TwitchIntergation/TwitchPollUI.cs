@@ -60,14 +60,16 @@ public class TwitchPollUI : MonoBehaviour
     float intensity;
 
     bool triggered;
-    bool debugMode;
 
     public float speed;
+    public bool animStarted;
 
     public List<string> winnersUsernames = new List<string>();
 
     public GameObject ready;
     public GameObject go;
+
+    public AudioClip bridgeApearingAudio;
 
     public void Start()
     {
@@ -80,6 +82,7 @@ public class TwitchPollUI : MonoBehaviour
     public void InitializePoll()
     {
         timer = 5;
+        animStarted = false;
         state = 0;
         UI.alpha = 0f;
         alpha = 0f;
@@ -205,9 +208,11 @@ public class TwitchPollUI : MonoBehaviour
 
                     if (timer > 0)
                     {
-                        if (bridge.transform.childCount == 0)
+                        if (bridge.transform.childCount == 0 && !animStarted)
                         {
                             bridge.GetComponent<StartShaderAnimation>().StartAnim();
+                            AudioSource.PlayClipAtPoint(bridgeApearingAudio, bridge.transform.position);
+                            animStarted = true;
                         }
 
                         if (bridge.transform.childCount > 0)
@@ -217,9 +222,10 @@ public class TwitchPollUI : MonoBehaviour
                     }
                     if (timer <= 0)
                     {
-                        if (bridge.transform.childCount == 0)
+                        if (bridge.transform.childCount == 0 && animStarted)
                         {
                             bridge.GetComponent<StartShaderAnimation>().EndAnim();
+                            animStarted = false;
                         }
                         if (bridge.transform.childCount > 0)
                         {

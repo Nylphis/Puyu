@@ -35,6 +35,17 @@ public class EnigmaScript : MonoBehaviour
 
     public float timer;
 
+    public GameObject player;
+
+    public AudioClip enigmaSuccess;
+    public AudioClip enigmaFail;
+    public AudioClip torchDeactivate;
+
+    public void Awake()
+    {
+        player = GameObject.FindGameObjectWithTag("Player").gameObject;
+    }
+
     public void Initialize()
     {
         timer = 5;
@@ -105,6 +116,9 @@ public class EnigmaScript : MonoBehaviour
                 {
                     timer -= Time.deltaTime;
                     door.gameObject.GetComponent<Animator>().enabled = true;
+
+                    AudioSource.PlayClipAtPoint(enigmaSuccess, player.transform.position);
+
                 }
             }
 
@@ -122,8 +136,11 @@ public class EnigmaScript : MonoBehaviour
 
         if (intensity == 0)
         {
+            AudioSource.PlayClipAtPoint(enigmaFail, player.transform.position);
+
             for (int k = 0; k < torches.Count; k++)
             {
+                AudioSource.PlayClipAtPoint(torchDeactivate, torches[k].transform.position);
                 torches[k].transform.GetChild(0).gameObject.SetActive(false);
                 torches[k].transform.GetChild(1).gameObject.SetActive(false);
                 order[k] = 0;

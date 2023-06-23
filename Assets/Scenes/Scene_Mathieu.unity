@@ -41213,9 +41213,11 @@ MonoBehaviour:
   chatWon: 0
   waitTimeBetweenUsernames: 0
   speed: 1.5
+  animStarted: 0
   winnersUsernames: []
   ready: {fileID: 2069918298}
   go: {fileID: 1213842748}
+  bridgeApearingAudio: {fileID: 8300000, guid: 17673114c844bb24ca2e3af976b002df, type: 3}
 --- !u!1001 &1142395311
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64662,7 +64664,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1683952947}
   - component: {fileID: 1683952943}
-  - component: {fileID: 1683952946}
   - component: {fileID: 1683952945}
   - component: {fileID: 1683952944}
   m_Layer: 0
@@ -64783,14 +64784,6 @@ MonoBehaviour:
   m_CameraActivatedEvent:
     m_PersistentCalls:
       m_Calls: []
---- !u!81 &1683952946
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1683952942}
-  m_Enabled: 1
 --- !u!4 &1683952947
 Transform:
   m_ObjectHideFlags: 0
@@ -72393,6 +72386,10 @@ MonoBehaviour:
   intensity: 5.5
   speed: 1
   timer: 0
+  player: {fileID: 0}
+  enigmaSuccess: {fileID: 8300000, guid: b1eabbad6a5f69945bede5fcfe3cf1f3, type: 3}
+  enigmaFail: {fileID: 8300000, guid: 53d65f5d23fd1084ea90656e7b519d0e, type: 3}
+  torchDeactivate: {fileID: 8300000, guid: 17673114c844bb24ca2e3af976b002df, type: 3}
 --- !u!1001 &1857046908
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -81272,6 +81269,17 @@ MonoBehaviour:
   isTorch: 0
   followerBaseTime: 5
   followerTimer: 0
+  torchInteract: {fileID: 8300000, guid: fa5d15c1f759b8d41b4c2feac8c30740, type: 3}
+  platformInteract: {fileID: 8300000, guid: 6805711d7a3186343ba9d4d8bcc5fc50, type: 3}
+  fountainInteract: {fileID: 8300000, guid: fe5493c359c1f864d8fe80a9267efdb2, type: 3}
+--- !u!81 &2106961758
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106961750}
+  m_Enabled: 1
 --- !u!1001 &2111052618
 PrefabInstance:
   m_ObjectHideFlags: 0

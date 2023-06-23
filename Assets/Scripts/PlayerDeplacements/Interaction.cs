@@ -41,6 +41,11 @@ public class Interaction : MonoBehaviour
 
     public float followerBaseTime;
     public float followerTimer;
+
+    public AudioClip torchInteract;
+    public AudioClip platformInteract;
+    public AudioClip fountainInteract;
+
     private void Awake()
     {
         playerActionsAsset = new ThirdPersonActionsAsset();
@@ -113,9 +118,6 @@ public class Interaction : MonoBehaviour
                 if (hitColliders[0].transform.tag == "PollTrigger") replacementMaterial = outlineMaterial;
                 if (hitColliders[0].transform.tag == "Torch" && !hitColliders[0].transform.GetChild(0).gameObject.activeInHierarchy) replacementMaterial = outlineMaterial;
                 if (hitColliders[0].transform.tag == "Fountain" && followerTimer <= 0) replacementMaterial = outlineMaterial;
-
-                interactUI.enabled = true;
-                if (hitColliders[0].transform.tag == "Fountain" && followerTimer > 0) interactUI.enabled = false;
             }
         }
 
@@ -140,6 +142,9 @@ public class Interaction : MonoBehaviour
                 outlinedGameObject.transform.GetChild(i).GetComponent<Renderer>().materials = materials;
             }
         }
+
+        if (isOutlined) interactUI.enabled = true;
+        if (!isOutlined) interactUI.enabled = false;
     }
 
     public void OnInteractUI()
@@ -207,6 +212,7 @@ public class Interaction : MonoBehaviour
             pollAnswer = int.Parse(hitColliders[0].transform.name);
             isOutlined = false;
             interactUI.enabled = false;
+            AudioSource.PlayClipAtPoint(platformInteract, outlinedGameObject.transform.position);
         }
 
         if (hitColliders[0].transform.tag == "Torch")
@@ -215,6 +221,7 @@ public class Interaction : MonoBehaviour
             hitColliders[0].transform.GetChild(1).gameObject.SetActive(true);
             isOutlined = false;
             interactUI.enabled = false;
+            AudioSource.PlayClipAtPoint(torchInteract, outlinedGameObject.transform.position);
         }
 
         if (hitColliders[0].transform.tag == "Fountain")
@@ -227,6 +234,7 @@ public class Interaction : MonoBehaviour
             isOutlined = false;
             interactUI.enabled = false;
             followerTimer = followerBaseTime;
+            AudioSource.PlayClipAtPoint(fountainInteract, outlinedGameObject.transform.position);
         }
     }
 

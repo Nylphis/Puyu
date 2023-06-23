@@ -22,7 +22,7 @@ public class Commands : MonoBehaviour
     {
         player = GameObject.FindGameObjectsWithTag("Player")[0];
     }
-
+    /*  -----------------D E B U G----------------------
     public void Update()
     {
         if (Input.GetKey(KeyCode.G))
@@ -39,7 +39,7 @@ public class Commands : MonoBehaviour
             cheatString = null;
         }
     }
-
+    */
     public void OnChatMessage(string pChatter, string pMessage)
     {
 
