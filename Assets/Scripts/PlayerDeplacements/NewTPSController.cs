@@ -109,10 +109,14 @@ public class NewTPSController : MonoBehaviour
         if (!isRunning)
         {
             speed = Mathf.Lerp(speed, defaultSpeed, Time.deltaTime * runAcceleration);
+            playWalkSound();
+            stopRunSound();
         }
         else
         {
             speed = Mathf.Lerp(speed, runSpeed, Time.deltaTime * runAcceleration);
+            playRunSound();
+            stopWalkSound();
         }
     }
 
@@ -195,14 +199,10 @@ public class NewTPSController : MonoBehaviour
         if (horizontalInput.magnitude != 0f)
         {
             blendThreshold = Mathf.Lerp(blendThreshold, 0.5f, Time.deltaTime * blendSpeed);
-            playWalkSound();
-            stopRunSound();
 
             if (isRunning)
             {
                 blendThreshold = Mathf.Lerp(blendThreshold, 1.25f, Time.deltaTime * blendSpeed);
-                playRunSound();
-                stopWalkSound();
             }
         }
         else
