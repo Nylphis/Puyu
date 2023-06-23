@@ -33,8 +33,11 @@ public class EnigmaScript : MonoBehaviour
     public float intensity;
     public float speed;
 
+    public float timer;
+
     public void Initialize()
     {
+        timer = 5;
         order.Clear();
         activatedTorches.Clear();
 
@@ -104,7 +107,11 @@ public class EnigmaScript : MonoBehaviour
             if (rightOrderCheck == torches.Count)
             {
                 hasFailed = false;
-                if (door != null) door.gameObject.GetComponent<Animator>().enabled = true;
+                if (door != null && timer > 0)
+                {
+                    timer -= Time.deltaTime;
+                    door.gameObject.GetComponent<Animator>().enabled = true;
+                }
             }
 
             if (rightOrderCheck != torches.Count)
