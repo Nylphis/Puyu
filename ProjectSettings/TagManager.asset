@@ -9,6 +9,7 @@ TagManager:
   - Mirror
   - DialogueBox
   - EnigmaBox
+  - Fountain
   layers:
   - Default
   - TransparentFX

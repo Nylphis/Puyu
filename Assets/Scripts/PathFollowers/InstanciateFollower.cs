@@ -9,14 +9,6 @@ public class InstanciateFollower : MonoBehaviour
     public GameObject follower;
     public float followerSpeed;
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Y))
-        {
-            SpawnFollower();
-        }
-    }
-
     public void SpawnFollower()
     {
         Instantiate(follower);

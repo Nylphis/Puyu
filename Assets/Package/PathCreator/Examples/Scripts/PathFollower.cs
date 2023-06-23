@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace PathCreation.Examples
 {
@@ -34,14 +35,18 @@ namespace PathCreation.Examples
                 transform.rotation = pathCreator.path.GetRotationAtDistance(distanceTravelled, endOfPathInstruction);
             }
 
-            if (endOfPathInstruction == EndOfPathInstruction.Destroy && transform.position == pathCreator.path.GetPoint(pathCreator.path.NumPoints - 1))
+            try
             {
-                if (doOnce == false)
+                if (endOfPathInstruction == EndOfPathInstruction.Destroy && transform.position == pathCreator.path.GetPoint(pathCreator.path.NumPoints - 1))
                 {
-                    doOnce = true;
-                    Destroy(gameObject);
+                    if (doOnce == false)
+                    {
+                        doOnce = true;
+                        Destroy(gameObject);
+                    }
                 }
-            }
+            } catch (NullReferenceException) { }
+
         }
 
         // If the path changes during the game, update the distance travelled so that the follower's position on the new path

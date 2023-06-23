@@ -38,6 +38,9 @@ public class Interaction : MonoBehaviour
     public Material replacementMaterial;
     public bool isOutlined;
     public bool isTorch;
+
+    public float followerBaseTime;
+    public float followerTimer;
     private void Awake()
     {
         playerActionsAsset = new ThirdPersonActionsAsset();
@@ -73,6 +76,7 @@ public class Interaction : MonoBehaviour
 
         if (outlinedGameObject == null || hitColliders.Length == 0)
         {
+            isOutlined = false;
             interactUI.enabled = false;
         }
 
@@ -80,6 +84,8 @@ public class Interaction : MonoBehaviour
         {
             OnInteractUI();
         }
+
+        followerTimer -= Time.deltaTime;
     }
 
     public void OutlineUpdate()
@@ -106,6 +112,7 @@ public class Interaction : MonoBehaviour
             {
                 if(hitColliders[0].transform.tag == "PollTrigger") replacementMaterial = outlineMaterial;
                 if(hitColliders[0].transform.tag == "Torch" && !hitColliders[0].transform.GetChild(0).gameObject.activeInHierarchy) replacementMaterial = outlineMaterial;
+                if (hitColliders[0].transform.tag == "Fountain" && followerTimer <= 0) replacementMaterial = outlineMaterial;
             }
         }
 
@@ -147,10 +154,10 @@ public class Interaction : MonoBehaviour
         {
             if (hitColliders[0].gameObject != outlinedGameObject)
             {
-                interactUI.text = "Maintenir la touche [i] pour plus d'informations" + "\n" + 
+                interactUI.text = "Maintenir la touche [i] pour plus d'informations" + "\n" +
                                   "\n" +
-                                  "Permet de tourner la plateforme pour accéder à la torche" + "\n" +
-                                  "Interagir permet d'activer un strawpoll" + "\n" +
+                                  "Permet d'activer la plateforme pour accéder à la torche" + "\n" +
+                                  "Interagir permet d'activer un sondage" + "\n" +
                                   "Les Esprits doivent voter le bon code à la majorité";
 
                 outlinedGameObject = hitColliders[0].gameObject;
@@ -165,13 +172,30 @@ public class Interaction : MonoBehaviour
             if (hitColliders[0].gameObject != outlinedGameObject)
             {
                 interactUI.text = "Maintenir la touche [i] pour plus d'informations" + "\n" +
-                                  "\n" + 
-                                  "Permet d'allumer la torche | Appuyer sur R pour éteindre toutes les torches" + "\n" +
-                                  "Les torches ont un ordre d'activation pour resoudre l'enigme" + "\n" +
-                                  "Demander aux Esprits dans quel ordre les torches doivent etre allumé celon le symbole";
+                                  "\n" +
+                                  "Permet d'allumer la torche | Appuyez sur R pour éteindre toutes les torches" + "\n" +
+                                  "Les torches ont un ordre d'activation pour résoudre l'énigme" + "\n" +
+                                  "Demandez aux Esprits dans quel ordre les torches doivent être allumées selon le symbole lumineux";
 
                 outlinedGameObject = hitColliders[0].gameObject;
                 isTorch = true;
+            }
+
+            CanInteractUI?.Invoke(hitColliders[0].gameObject);
+        }
+
+        if (hitColliders[0].transform.tag == "Fountain" && followerTimer <= 0)
+        {
+            if (hitColliders[0].gameObject != outlinedGameObject)
+            {
+                interactUI.text = "Maintenir la touche [i] pour plus d'informations" + "\n" +
+                                  "\n" +
+                                  "Permet d'invoquer des petites fées qui vous guident aux cristaux" + "\n" +
+                                  "Activer la fontaine envoie les fées uniquement sur les cristaux liés à cet étage" + "\n" +
+                                  "Cependant, après activation, les fontaines ont un temps pendant lequel vous ne pouvez plus les réactiver";
+
+                outlinedGameObject = hitColliders[0].gameObject;
+                isTorch = false;
             }
 
             CanInteractUI?.Invoke(hitColliders[0].gameObject);
@@ -199,6 +223,17 @@ public class Interaction : MonoBehaviour
             interactUI.enabled = false;
         }
 
+        if (hitColliders[0].transform.tag == "Fountain")
+        {
+            for (int i = 0; i < hitColliders[0].transform.GetChild(1).transform.childCount; i++)
+            {
+                hitColliders[0].transform.GetChild(1).GetChild(i).GetComponent<InstanciateFollower>().SpawnFollower();
+            }
+
+            isOutlined = false;
+            interactUI.enabled = false;
+            followerTimer = followerBaseTime;
+        }
     }
 
     public void OnTriggerEnter(Collider other)
