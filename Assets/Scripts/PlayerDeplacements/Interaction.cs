@@ -87,6 +87,7 @@ public class Interaction : MonoBehaviour
         if (hitColliders.Length == 0)
         {
             isOutlined = false;
+            interactUI.enabled = false;
         }
 
         materials = new Material[2];
@@ -98,6 +99,7 @@ public class Interaction : MonoBehaviour
             if (outlinedGameObject != hitColliders[0].gameObject)
             {
                 isOutlined = false;
+                interactUI.enabled = false;
             }
 
             if (outlinedGameObject == hitColliders[0].gameObject)
@@ -134,6 +136,7 @@ public class Interaction : MonoBehaviour
             if (hitColliders[0].gameObject == outlinedGameObject)
             {
                 isOutlined = true;
+                interactUI.enabled = true;
             }
         }
     }
@@ -155,7 +158,6 @@ public class Interaction : MonoBehaviour
             }
 
             CanInteractUI?.Invoke(hitColliders[0].gameObject);
-            interactUI.enabled = true;
         }
 
         if (hitColliders[0].transform.tag == "Torch" && !hitColliders[0].transform.GetChild(0).gameObject.activeInHierarchy)
@@ -173,7 +175,6 @@ public class Interaction : MonoBehaviour
             }
 
             CanInteractUI?.Invoke(hitColliders[0].gameObject);
-            interactUI.enabled = true;
         }
     }
 
