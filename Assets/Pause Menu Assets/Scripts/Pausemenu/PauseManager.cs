@@ -364,6 +364,7 @@ namespace GreatArcStudios
         /// </summary>
         public void Restart()
         {
+            Time.timeScale = 1;
             Application.LoadLevel(Application.loadedLevel);
             uiEventSystem.firstSelectedGameObject = defualtSelectedMain;
         }
@@ -448,10 +449,12 @@ namespace GreatArcStudios
             if (vidPanel.active == true)
             {
                 pauseMenu.text = "Video Menu";
+                Cursor.lockState = CursorLockMode.None;
             }
             else if (audioPanel.active == true)
             {
                 pauseMenu.text = "Audio Menu";
+                Cursor.lockState = CursorLockMode.None;
             }
             else if (mainPanel.active == true)
             {
