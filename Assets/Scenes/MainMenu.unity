@@ -2437,7 +2437,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Allummez toutes les torches dans le bon ordre pour acceder \xE0 l'etage
+  m_text: "Allumez toutes les torches dans le bon ordre pour acceder \xE0 l'etage
     suivant"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 944f343afac6ad14bad994a1b9e2cd8a, type: 2}
