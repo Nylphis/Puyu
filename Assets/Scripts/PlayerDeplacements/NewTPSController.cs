@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -33,6 +34,13 @@ public class NewTPSController : MonoBehaviour
     [Range(0f, 10f)] public float  blendSpeed = 1f;
     private float blendThreshold;
 
+    [Header("Sound Reference")]
+    public AudioSource walkSound;
+    public AudioSource runSound;
+    public AudioSource jumpSound;
+
+    private bool playWalk;
+    private bool playRun;
     private Vector2 horizontalInput;
     private Vector3 horizontalVelocity;
     private Vector3 verticalVelocity = Vector3.zero;
@@ -75,6 +83,7 @@ public class NewTPSController : MonoBehaviour
             if(isGrounded)
             {
                 verticalVelocity.y = Mathf.Sqrt(-2f * jumpHeight * gravity);
+                playJumpSound();
             }
             isJumping = false;
         }
@@ -186,15 +195,21 @@ public class NewTPSController : MonoBehaviour
         if (horizontalInput.magnitude != 0f)
         {
             blendThreshold = Mathf.Lerp(blendThreshold, 0.5f, Time.deltaTime * blendSpeed);
+            playWalkSound();
+            stopRunSound();
 
             if (isRunning)
             {
                 blendThreshold = Mathf.Lerp(blendThreshold, 1.25f, Time.deltaTime * blendSpeed);
+                playRunSound();
+                stopWalkSound();
             }
         }
         else
         {
             blendThreshold = Mathf.Lerp(blendThreshold, 0f, Time.deltaTime * blendSpeed);
+            stopWalkSound();
+            stopRunSound();
         }
 
         animator.SetFloat("Blend", blendThreshold);
@@ -208,5 +223,46 @@ public class NewTPSController : MonoBehaviour
         cinemachineFreelook.m_YAxis.m_MaxSpeed = (baseSensivityY * mouseSensivityMultiplier / 10);
         //print(cinemachineFreelook.m_XAxis.m_MaxSpeed);
         //print(cinemachineFreelook.m_YAxis.m_MaxSpeed);
+    }
+    public void playWalkSound()
+    {
+        if(playWalk == true)
+        {
+            walkSound.Play();
+            print("play walk");
+            playWalk = false;
+        }
+    }
+    public void playRunSound()
+    {
+        if (playRun == true)
+        {
+            runSound.Play();
+            print("play run");
+            playRun = false;
+        }
+    }
+    public void playJumpSound()
+    {
+        jumpSound.Play();
+        print("play jump");
+    }
+    
+    public void stopWalkSound()
+    {
+        walkSound.Stop();
+        print("stop walk");
+        playWalk = true;
+    }
+    public void stopRunSound()
+    {
+        runSound.Stop();
+        print("stop run");
+        playRun = true;
+    }
+    public void stopJumpSound()
+    {
+        jumpSound.Stop();
+        print("stop jump");
     }
 }
