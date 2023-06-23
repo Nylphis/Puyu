@@ -44,7 +44,7 @@ public class EnigmaScript : MonoBehaviour
         hasFailed = false;
         intensity = baseIntensity;
         torchColor = new Vector4(torchBaseColor.r, torchBaseColor.g, torchBaseColor.b);
-        torchMaterial.SetColor("_EmissionColor", torchBaseColor * intensity);
+        torchMaterial.SetColor("_EmissionColor", torchBaseColor * intensity * 8);
 
         for (int i = 0; i < torches.Count; i++)
         {
@@ -138,7 +138,7 @@ public class EnigmaScript : MonoBehaviour
             hasFailed = false;
             intensity = baseIntensity;
             torchColor = new Vector4(torchBaseColor.r, torchBaseColor.g, torchBaseColor.b);
-            torchMaterial.SetColor("_EmissionColor", torchBaseColor);
+            torchMaterial.SetColor("_EmissionColor", torchBaseColor * intensity * 8);
         }
     }
 
