@@ -6506,21 +6506,111 @@ PrefabInstance:
       propertyPath: m_Name
       value: Video Panel
       objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364307715, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Textures anisotropes
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364307715, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364307715, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364310829, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Graphismes
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364315725, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364316017, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Occlusion ambiante
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364316017, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364316017, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364317571, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: "Plein \xE9cran"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364317571, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364317571, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364317805, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364322543, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: "Qualit\xE9 d'ombre"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364322543, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364322543, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364323041, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364325507, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Profile 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364327707, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Haute
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364327723, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: "Densit\xE9 du terrain"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364327723, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364327723, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364328363, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -6536,6 +6626,11 @@ PrefabInstance:
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364339243, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Profile
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364341199, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -6546,6 +6641,21 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364343355, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Distance de rendu
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364343355, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364343355, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364344255, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -6566,6 +6676,21 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364346405, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Profondeur de champ
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364346405, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364346405, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364347051, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -6576,6 +6701,11 @@ PrefabInstance:
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364349685, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: "Qualit\xE9 visuel"
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364349809, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -6591,6 +6721,11 @@ PrefabInstance:
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364355139, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Champ de vision
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364360561, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -6606,6 +6741,21 @@ PrefabInstance:
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364365911, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Terrain simple
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364365911, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364365911, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364368387, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -6616,6 +6766,31 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364370187, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: "Qualit\xE9 de texture"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364370187, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364370187, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364374229, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Annuler
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364374907, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: "Qualit\xE9: arbres"
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364375915, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_TargetGraphic
@@ -6636,6 +6811,31 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364381655, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: "R\xE9solution\n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364384863, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: "Synchronisation verticale\r"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364385111, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: "Anti-cr\xE9nelage"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364385111, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364385111, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364388239, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -6646,11 +6846,41 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364392997, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: "Qualit\xE9: terrain"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364393057, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Distance des ombres
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364393057, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364393057, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364393121, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1523998757}
+    - target: {fileID: 2581595536364394337, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Appliquer
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536364394605, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_Text
+      value: Options
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536364397977, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -6726,6 +6956,16 @@ PrefabInstance:
       propertyPath: m_AnchorMin.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2581595536373228115, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -31.38
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536373228625, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -71.9
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536373230155, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_AnchorMax.x
@@ -6740,6 +6980,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchorMin.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536373230705, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 297
       objectReference: {fileID: 0}
     - target: {fileID: 2581595536373231767, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
@@ -6765,6 +7010,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchorMin.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536373243977, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 17.6
       objectReference: {fileID: 0}
     - target: {fileID: 2581595536373254453, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
@@ -6801,6 +7051,16 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2581595536373266241, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -80.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536373266241, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -27.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2581595536373270751, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_AnchorMax.x
@@ -6825,6 +7085,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536373276793, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 283.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 2581595536373276793, guid: a4d61861b3a084740915c28f6a3e4124,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 59.3
       objectReference: {fileID: 0}
     - target: {fileID: 2581595536373283067, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
@@ -6984,7 +7254,7 @@ PrefabInstance:
     - target: {fileID: 2581595536373306887, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.000032424927
+      value: 0.00004386902
       objectReference: {fileID: 0}
     - target: {fileID: 2581595536373307707, guid: a4d61861b3a084740915c28f6a3e4124,
         type: 3}

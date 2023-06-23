@@ -57,6 +57,7 @@ public class EnigmaScript : MonoBehaviour
     {
         if (!enigmasAlreadyTriggered.Contains(enigmaTrigger[0]))
         {
+            Initialize();
 
             enigmasAlreadyTriggered.Add(enigmaTrigger[0]);
             torches = newTorches;

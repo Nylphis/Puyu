@@ -144,7 +144,7 @@ public class Interaction : MonoBehaviour
         {
             if (hitColliders[0].gameObject != outlinedGameObject)
             {
-                interactUI.text = "Appuye Sur [i] pour plus d'informations" + "\n" + 
+                interactUI.text = "Maintenir la touche [i] pour plus d'informations" + "\n" + 
                                   "\n" +
                                   "Permet de tourner la plateforme pour accéder à la torche" + "\n" +
                                   "Interagir permet d'activer un strawpoll" + "\n" +
@@ -162,7 +162,7 @@ public class Interaction : MonoBehaviour
         {
             if (hitColliders[0].gameObject != outlinedGameObject)
             {
-                interactUI.text = "Appuye Sur [i] pour plus d'informations" + "\n" +
+                interactUI.text = "Maintenir la touche [i] pour plus d'informations" + "\n" +
                                   "\n" + 
                                   "Permet d'allumer la torche | Appuyer sur R pour éteindre toutes les torches" + "\n" +
                                   "Les torches ont un ordre d'activation pour resoudre l'enigme" + "\n" +
