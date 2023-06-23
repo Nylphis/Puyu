@@ -13864,7 +13864,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 1. trouver le code
+  m_text: 1. trouver le code de la plateforme
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 944f343afac6ad14bad994a1b9e2cd8a, type: 2}
   m_sharedMaterial: {fileID: -4090039935518933059, guid: 944f343afac6ad14bad994a1b9e2cd8a,
