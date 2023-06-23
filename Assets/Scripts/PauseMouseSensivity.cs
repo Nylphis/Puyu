@@ -22,7 +22,7 @@ public class PauseMouseSensivity : MonoBehaviour
         else
         {
             player.GetComponent<NewTPSController>().mouseSensivityMultiplier = mouseSensivity.value;
-            print(mouseSensivity.value);
+            //print(mouseSensivity.value);
         }
     }
 }

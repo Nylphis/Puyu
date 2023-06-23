@@ -306,8 +306,8 @@ public class TwitchPollUI : MonoBehaviour
         {
             winnerPrompt.text = (int)percentageOfVotes + " °/o du chat ont voté pour le code " + codeWinner + "\n"
                                                         + "Malheureusement," + "\n"
-                                                        + "vous n'avez pas trouver la solution" + "\n"
-                                                        + "Essayer encore une fois!";
+                                                        + "vous n'avez pas trouvé la solution" + "\n"
+                                                        + "Essayez encore une fois!";
 
             if(codeWinner < 0 && percentageOfVotes < 0) winnerPrompt.text = "Malheureusement" + "\n" + "personne n'a voté" + "\n" + ":'(";
         }
@@ -316,7 +316,7 @@ public class TwitchPollUI : MonoBehaviour
         {
             winnerPrompt.text = (int)percentageOfVotes + "°/o du chat ont voté pour le code :" + codeWinner + "\n"
                                                         + "Bien joué! " + "\n" 
-                                                        + "Vous avez trouver la bonne solution!" + "\n"
+                                                        + "Vous avez trouvé la bonne solution!" + "\n"
                                                         + "Voici les " + namesOfWinners.Count + "\n" 
                                                         + " personnes qui ont voté pour la solution";
 
